@@ -92,15 +92,17 @@
   }
 
   /* ---------- Suivi des erreurs ---------- */
-  function markWrong(ruleId) {
+  function markWrong(ruleId, qid) {
     if (!ruleId) return;
     const e = S.err[ruleId] || { count: 0, streak: 0 };
     e.count += 1; e.streak = 0; e.last = now();
+    if (qid) { e.missed = e.missed || []; if (!e.missed.includes(qid)) e.missed.push(qid); }
     S.err[ruleId] = e;
   }
-  function markRight(ruleId) {
+  function markRight(ruleId, qid) {
     const e = S.err[ruleId];
     if (!e) return;
+    if (qid && e.missed) e.missed = e.missed.filter(x => x !== qid);
     e.streak += 1;
     if (e.streak >= 3) delete S.err[ruleId];
   }
@@ -157,7 +159,7 @@
     const h = S.q[q.id] || { seen: 0, ok: 0 };
     h.seen += 1; if (ok) h.ok += 1; h.lastWrong = !ok; h.last = now();
     S.q[q.id] = h;
-    if (ok) markRight(q.regle); else markWrong(q.regle);
+    if (ok) markRight(q.regle, q.id); else markWrong(q.regle, q.id);
     save(); updateBadge();
   }
 
@@ -498,7 +500,7 @@
     startQuiz({ mode: 'Mini-QCM ' + id, pool: D.qcm[id], n: Math.min(12, D.qcm[id].length), chapter: id });
   }
   function startQuiz(o) {
-    const qs = pickQuestions(o.pool, Math.min(o.n, o.pool.length));
+    const qs = o.keepOrder ? o.pool.slice(0, o.n) : pickQuestions(o.pool, Math.min(o.n, o.pool.length));
     QS = { mode: o.mode, exam: !!o.exam, chapter: o.chapter, list: qs.map(q => ({ q, order: q.type === 'erreur' ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]) })), i: 0, answers: [], end: o.minutes ? now() + o.minutes * 60000 : 0 };
     if (location.hash === '#qcm-session') route(); else location.hash = '#qcm-session';
   }
@@ -634,9 +636,15 @@
         <span class="small muted" style="width:110px;text-align:right">${s.rate == null ? 'pas encore' : Math.round(s.rate * 100) + ' % (' + s.seen + ' rép.)'}</span></div>`).join('')}</div>`;
     $$('[data-rule]', v).forEach(b => b.addEventListener('click', () => openRule(b.dataset.rule)));
     const redoRules = list => {
-      const pool = allQuestions().filter(q => list.includes(q.regle));
+      // Les questions ratées reviennent telles quelles (même format) ;
+      // on complète uniquement avec des QCM à choix, jamais avec des phrases à trou.
+      const missed = new Set(list.flatMap(id => (S.err[id] && S.err[id].missed) || []));
+      const all = allQuestions().filter(q => list.includes(q.regle));
+      const first = shuffle(all.filter(q => missed.has(q.id)));
+      const extra = pickQuestions(all.filter(q => !missed.has(q.id) && q.type !== 'trou'), 15);
+      const pool = first.concat(extra).slice(0, Math.max(15, first.length));
       if (!pool.length) { openRule(list[0]); return; }
-      startQuiz({ mode: 'Reprise des erreurs', pool, n: Math.min(15, pool.length) });
+      startQuiz({ mode: 'Reprise des erreurs', pool, n: pool.length, keepOrder: true });
     };
     const all = $('#e-all', v);
     if (all) all.addEventListener('click', () => redoRules(ids));
