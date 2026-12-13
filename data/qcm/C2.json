@@ -1,253 +1,1350 @@
 {
-  "chapitre": "C2",
-  "titre": "Auxiliaires et verbes",
-  "questions": [
-    { "id": "C2-Q001", "regle": "C2-R02", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"I ___ the slightest clue how this catastrophic deficit occurred,\" the disgraced corporate treasurer confessed to the board.",
-      "options": ["haven't", "doesn't have", "am not having", "hasn't"], "reponse": 0,
-      "explication": "HAVE peut fonctionner comme un auxiliaire : négation directe avec NOT, sans DO (I haven't a clue). « Doesn't » et « hasn't » ne s'accordent pas avec I ; « am not having » est exclu avec un verbe d'état." },
-    { "id": "C2-Q002", "regle": "C2-R03", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "It is paramount that the newly appointed chief executive ___ immediate action to curb the plummeting stock value.",
-      "options": ["take", "takes", "took", "taking"], "reponse": 0,
-      "explication": "Après « It is paramount that », on emploie le subjonctif, qui utilise la forme V (base verbale), sans -s." },
-    { "id": "C2-Q003", "regle": "C2-R04", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "Why ___ over minor accounting discrepancies when the entire corporate ledger is fundamentally flawed?",
-      "options": ["obsess", "to obsess", "obsessing", "you obsess"], "reponse": 0,
-      "explication": "Dans une question elliptique avec why, on emploie l'infinitif sans to (Why worry?)." },
-    { "id": "C2-Q004", "regle": "C2-R04", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The seasoned shareholders are fiercely opposed ___ such perilous and speculative financial gambles.",
-      "options": ["to taking", "to take", "taking", "take"], "reponse": 0,
-      "explication": "Dans « be opposed to », TO est une préposition (mouvement vers un nom) : il est suivi de V-ING. « To take » est le piège classique." },
-    { "id": "C2-Q005", "regle": "C2-R03", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "Having ___ their lucrative stock options, the disgraced founders abruptly left the startup.",
-      "options": ["forsaken", "forsaked", "forsook", "foresaken"], "reponse": 0,
-      "explication": "Après HAVING, il faut V-EN. FORSAKE est irrégulier : forsake, forsook (V-ED), forsaken (V-EN)." },
-    { "id": "C2-Q006", "regle": "C2-R05", "type": "qcm", "source": "QCM GMZ (corrigée)",
-      "enonce": "The relentless pressure of inflation ___ the purchasing power of the middle class on a daily basis.",
-      "options": ["erodes", "are eroding", "erode", "has eroded"], "reponse": 0,
-      "explication": "V-s présente l'événement « en bloc » : un fait habituel (on a daily basis). Le sujet est « pressure », singulier : erodes." },
-    { "id": "C2-Q007", "regle": "C2-R05", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The beleaguered multinational is desperately attempting ___ a highly aggressive hostile takeover.",
-      "options": ["to thwart", "thwarting", "thwart", "to thwarting"], "reponse": 0,
-      "explication": "TO + V exprime un mouvement vers la réalisation d'un événement : attempt to do." },
-    { "id": "C2-Q008", "regle": "C2-R05", "type": "qcm", "source": "QCM GMZ (corrigée)",
-      "enonce": "As the unexpected market crash unfolded, the terrified brokers ___ frantically across the trading floor.",
-      "options": ["were yelling", "yell", "was yelling", "have yelled"], "reponse": 0,
-      "explication": "V-ING place l'énonciateur pendant l'événement : une action en cours dans le passé. Sujet pluriel (brokers) : were." },
-    { "id": "C2-Q009", "regle": "C2-R05", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The sweeping financial legislation, ___ by the ruling coalition last night, severely curtailed offshore tax evasion.",
-      "options": ["passed", "pass", "passing", "to pass"], "reponse": 0,
-      "explication": "V-EN se place après l'événement ; c'est ici une proposition passive réduite (which was passed)." },
-    { "id": "C2-Q010", "regle": "C2-R09", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The aggressive prosecutor thoroughly dismantled the defendant's convoluted alibi; he ___ a single word of it.",
-      "options": ["didn't believe", "didn't believed", "not believed", "don't believed"], "reponse": 0,
-      "explication": "Le temps n'est marqué qu'une fois, sur le premier élément (did) : « didn't believed » est un double marquage." },
-    { "id": "C2-Q011", "regle": "C2-R07", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The visionary founder ___, despite the board's vehement and vocal objections, utterly convinced of the product's impending success.",
-      "options": ["is", "'s", "does", "has"], "reponse": 0,
-      "explication": "La forme pleine est obligatoire quand une incise sépare l'auxiliaire du reste de la phrase." },
-    { "id": "C2-Q012", "regle": "C2-R07", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"They confidently assumed the upcoming merger wouldn't be profitable, but I can unequivocally assure you it ___.\"",
-      "options": ["is", "'s", "does", "has"], "reponse": 0,
-      "explication": "L'auxiliaire termine la phrase : forme pleine obligatoire. « 's » ne peut jamais finir une phrase." },
-    { "id": "C2-Q013", "regle": "C2-R07", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"___ you actually finished compiling the exhaustive fiscal report before the strictly enforced deadline?\"",
-      "options": ["Have", "'ve", "Did", "Do"], "reponse": 0,
-      "explication": "En tête de question, forme pleine. « Finished » est un V-EN : il faut HAVE, pas DO." },
-    { "id": "C2-Q014", "regle": "C2-R08", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The seasoned macroeconomic analyst knew perfectly well that the volatile tech bubble ___ inevitably burst.",
-      "options": ["would", "will", "should", "ought"], "reponse": 0,
-      "explication": "Le récit est au prétérit (knew) : on emploie WOULD, prétérit du modal WILL." },
-    { "id": "C2-Q015", "regle": "C2-R09", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "A meticulous and seasoned auditor never ___ even the most minuscule anomaly in the annual corporate accounts.",
-      "options": ["overlooks", "overlook", "is overlooking", "do overlook"], "reponse": 0,
-      "explication": "Le premier élément du groupe verbal porte l'accord : -s à la 3e personne du singulier." },
-    { "id": "C2-Q016", "regle": "C2-R06", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The newly drafted compliance protocol ___ absolutely not be bypassed or violated under any circumstances.",
-      "options": ["must", "musts", "do must", "is must"], "reponse": 0,
-      "explication": "Les modaux sont invariables (jamais de -s) et ne prennent jamais DO." },
-    { "id": "C2-Q017", "regle": "C2-R10", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "By the time the federal authorities finally intervened, the corrupt banking officials ___ laundering money for over a decade.",
-      "options": ["must have been", "must been have", "have must been", "must be having"], "reponse": 0,
-      "explication": "Ordre strict : modal + HAVE + -EN + BE + -ING + V." },
-    { "id": "C2-Q018", "regle": "C2-R06", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "To survive this brutal global recession, the struggling manufacturing firm ___ to ruthlessly downsize its workforce.",
-      "options": ["will have", "will must", "shall must", "must will"], "reponse": 0,
-      "explication": "Un modal ne peut pas suivre un autre modal : on remplace MUST par la périphrase HAVE TO (will have to)." },
-    { "id": "C2-Q019", "regle": "C2-R11", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The highly sensitive corporate blueprints ___ to the rival syndicate by a high-ranking mole last week.",
-      "options": ["were leaked", "was leaked", "leaked", "have leaked"], "reponse": 0,
-      "explication": "Passif (by a mole) : BE + -EN. BE s'accorde avec le sujet pluriel (blueprints) et last week impose le prétérit." },
-    { "id": "C2-Q020", "regle": "C2-R12", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The determined compliance officer ___ thoroughly investigating the systemic fraud when the anonymous tip abruptly arrived.",
-      "options": ["was", "did was", "did", "does was"], "reponse": 0,
-      "explication": "DO exclut tout autre auxiliaire : avec BE + -ING, pas de DO." },
-    { "id": "C2-Q021", "regle": "C2-R12", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"Exactly what ___ to proactively mitigate this unprecedented public relations disaster?\" the furious stakeholders demanded.",
-      "options": ["did you do", "did you", "you did", "you have done"], "reponse": 0,
-      "explication": "Il faut l'auxiliaire DID pour la question et le verbe lexical DO (faire)." },
-    { "id": "C2-Q022", "regle": "C2-R13", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "___ the catastrophic and sudden collapse of the global supply chain during the third quarter?",
-      "options": ["What triggered", "What did trigger", "Who did trigger", "What has triggered"], "reponse": 0,
-      "explication": "WHAT est sujet : on garde l'ordre déclaratif, sans DO. « During the third quarter » (période révolue) exclut le present perfect." },
-    { "id": "C2-Q023", "regle": "C2-R14", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The enigmatic billionaire and venture capitalist ___ his secretive philanthropic endeavors to the mainstream press.",
-      "options": ["never reveals", "doesn't never reveal", "does never reveal", "never reveal"], "reponse": 0,
-      "explication": "NEVER ne déclenche pas DO : verbe au présent simple avec -s." },
-    { "id": "C2-Q024", "regle": "C2-R15", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "I am currently the most qualified candidate to spearhead this ambitious joint venture across Asian markets, ___?",
-      "options": ["aren't I", "amn't I", "don't I", "am I"], "reponse": 0,
-      "explication": "Avec I + BE, la forme interro-négative courante est « aren't I »." },
-    { "id": "C2-Q025", "regle": "C2-R15", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "___ unequivocally proven by recent empirical studies that raising minimum wages stimulates local economic growth?",
-      "options": ["Is it not", "Isn't it not", "Does it not", "Has it not"], "reponse": 0,
-      "explication": "Forme interro-négative pleine (registre soutenu) : Is it not. « Isn't it not » est une double négation ; « proven » est ici passif : BE." },
-    { "id": "C2-Q026", "regle": "C2-R16", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "Although she initially struggled to comprehend the intricate econometric models, the dedicated student ___ eventually master them.",
-      "options": ["did", "has", "had", "was"], "reponse": 0,
-      "explication": "Construction emphatique : DID + base verbale pour marquer le contraste avec la concession (although)." },
-    { "id": "C2-Q027", "regle": "C2-R17", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "There has seldom been such a unanimous and resounding consensus among the deeply divided board members, ___?",
-      "options": ["has there", "hasn't there", "hasn't it", "has it"], "reponse": 0,
-      "explication": "THERE est le sujet repris. SELDOM donne une valeur négative à la phrase : le tag est positif." },
-    { "id": "C2-Q028", "regle": "C2-R17", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "Absolutely nobody truly comprehends the dizzying and obscure complexities of quantitative easing, ___?",
-      "options": ["do they", "does he", "don't they", "doesn't nobody"], "reponse": 0,
-      "explication": "NOBODY est repris par THEY avec un auxiliaire pluriel ; la phrase est négative, donc le tag est positif." },
-    { "id": "C2-Q029", "regle": "C2-R17", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"The incumbent CEO isn't entirely thrilled about the prospective hostile takeover bid.\" \"Why ___?\"",
-      "options": ["should he be", "would he", "should he", "does he"], "reponse": 0,
-      "explication": "BE suivi d'un attribut ne s'omet pas après le premier auxiliaire de la reprise : Why should he be?" },
-    { "id": "C2-Q030", "regle": "C2-R19", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"Look! The stubbornly entrenched labor unions have finally ratified the collective bargaining agreement!\" \"Well, so ___! It's an absolute miracle.\"",
-      "options": ["they have", "did they", "have they", "they did"], "reponse": 0,
-      "explication": "Confirmation étonnée : So + sujet + auxiliaire, sans inversion ; on reprend l'auxiliaire HAVE." },
-    { "id": "C2-Q031", "regle": "C2-R20", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The relentless and myopic pursuit of short-term quarterly profits invariably jeopardizes a firm's long-term stability, ___?",
-      "options": ["doesn't it", "does it", "don't it", "isn't it"], "reponse": 0,
-      "explication": "Phrase positive au présent simple → tag négatif avec DO ; sujet singulier (pursuit) → doesn't it." },
-    { "id": "C2-Q032", "regle": "C2-R20", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "\"So you've unilaterally decided to embezzle the employees' pension funds, ___?\" the cynical detective smirked during the interrogation.",
-      "options": ["have you", "haven't you", "didn't you", "don't you"], "reponse": 0,
-      "explication": "Same way tag : même orientation (positive) pour marquer l'ironie, introduit par « So you've… »." },
-    { "id": "C2-Q033", "regle": "C2-R21", "type": "qcm", "source": "QCM GMZ (corrigée)",
-      "enonce": "\"I stringently and categorically refuse to engage in predatory pricing tactics to eliminate competitors. ___?\"",
-      "options": ["Don't you", "Did you", "Refuse you", "Won't you"], "reponse": 0,
-      "explication": "Question avec changement de sujet, l'équivalent de « Et vous ? » : Don't YOU? Le présent (refuse) impose DO au présent." },
-    { "id": "C2-Q034", "regle": "C2-R21", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The highly principled investigative journalist has never disclosed her anonymous corporate sources, and she unequivocally never ___.",
-      "options": ["will", "does", "has", "would"], "reponse": 0,
-      "explication": "Ajout d'une remarque : on change d'auxiliaire pour se projeter (and I never WILL)." },
-    { "id": "C2-Q035", "regle": "C2-R22", "type": "qcm", "source": "QCM GMZ (corrigée)",
-      "enonce": "The aggressive central bank unexpectedly hiked the interest rates by fifty basis points, and ___.",
-      "options": ["so did the ECB", "so the ECB did", "so the ECB has", "neither did the ECB"], "reponse": 0,
-      "explication": "« Moi aussi » : so + auxiliaire + sujet, avec inversion obligatoire. Phrase au prétérit simple → DID." },
-    { "id": "C2-Q036", "regle": "C2-R22", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "The heavily entrenched tech oligopolies haven't yielded to the sweeping new antitrust regulations, and ___.",
-      "options": ["neither have the monopolies", "neither the monopolies have", "nor the monopolies haven't", "the monopolies haven't neither"], "reponse": 0,
-      "explication": "« Moi non plus » : neither + auxiliaire + sujet, avec inversion obligatoire." },
-    { "id": "C2-Q037", "regle": "C2-R22", "type": "qcm", "source": "QCM GMZ (corrigée)",
-      "enonce": "The bullish institutional investors ruthlessly capitalized on the fleeting market anomaly, and the rogue hedge funds ___.",
-      "options": ["did too", "too did", "did either", "done too"], "reponse": 0,
-      "explication": "Sujet + auxiliaire + too, sans inversion. « Either » ne s'emploie qu'après une phrase négative." },
-    { "id": "C2-Q038", "regle": "C2-R23", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "In the informal sentence \"He's barely spoken to the investigative press since the scandal broke,\" what does the \"'s\" grammatically transcribe?",
-      "options": ["has", "is", "does", "as"], "reponse": 0,
-      "explication": "'s devant un V-EN (spoken) à la voix active transcrit HAS (present perfect)." },
-    { "id": "C2-Q039", "regle": "C2-R23", "type": "qcm", "source": "QCM GMZ",
-      "enonce": "In the conditional clause \"If the regulators'd known about the impending fraud...\", the \"'d\" strictly operates as the contracted form for:",
-      "options": ["had", "would", "did", "could"], "reponse": 0,
-      "explication": "'d devant un V-EN (known) transcrit HAD (past perfect)." },
-    { "id": "C2-Q040", "regle": "C2-R01", "type": "qcm", "source": "QCM GMZ (corrigée)",
-      "enonce": "\"___ the ambitious applicant effortlessly swim through the rigorous layers of the corporate interview process?\"",
-      "options": ["Can", "Has", "Do", "Is"], "reponse": 0,
-      "explication": "Un auxiliaire modal s'inverse seul avec le sujet (Can your brother swim?), suivi de la base verbale." },
-
-    { "id": "C2-Q041", "regle": "C2-R01", "type": "trou", "source": "Nouvelle",
-      "enonce": "___ your sister speak Spanish fluently? — Yes, she can.",
-      "reponses": ["Can"],
-      "explication": "La réponse « she can » reprend l'auxiliaire CAN : la question se forme par inversion de CAN, sans DO." },
-    { "id": "C2-Q042", "regle": "C2-R04", "type": "trou", "source": "Nouvelle",
-      "enonce": "I really look forward to ___ (meet) the new managing director.",
-      "reponses": ["meeting"],
-      "explication": "Dans « look forward to », TO est une préposition : il faut V-ING." },
-    { "id": "C2-Q043", "regle": "C2-R03", "type": "trou", "source": "Nouvelle",
-      "enonce": "By noon, the auditors had already ___ (write) the final report.",
-      "reponses": ["written"],
-      "explication": "Après HAD, il faut V-EN. WRITE est irrégulier : write, wrote, written." },
-    { "id": "C2-Q044", "regle": "C2-R13", "type": "trou", "source": "Nouvelle",
-      "enonce": "Who ___ (call) you so late last night? — My boss, unfortunately.",
-      "reponses": ["called"],
-      "explication": "WHO est sujet : ordre déclaratif, sans DO. Prétérit simple : called." },
-    { "id": "C2-Q045", "regle": "C2-R15", "type": "trou", "source": "Nouvelle",
-      "enonce": "I'm invited to the charity gala tonight, ___ I?",
-      "reponses": ["aren't"],
-      "explication": "Tag négatif après « I am » : aren't I (amn't n'existe pas en anglais standard)." },
-    { "id": "C2-Q046", "regle": "C2-R17", "type": "trou", "source": "Nouvelle",
-      "enonce": "Nobody noticed the accounting error, ___ they?",
-      "reponses": ["did"],
-      "explication": "NOBODY → they ; phrase au prétérit simple → DID ; phrase négative (nobody) → tag positif." },
-    { "id": "C2-Q047", "regle": "C2-R22", "type": "trou", "source": "Nouvelle",
-      "enonce": "She can't stand financial speculation, and I can't ___.",
-      "reponses": ["either"],
-      "explication": "Sujet + auxiliaire + EITHER après une phrase négative (moi non plus), sans inversion." },
-    { "id": "C2-Q048", "regle": "C2-R10", "type": "trou", "source": "Nouvelle",
-      "enonce": "The data ___ (must / have / be / leak) for months before anyone noticed.",
-      "reponses": ["must have been leaking"],
-      "explication": "Ordre strict : modal + HAVE + -EN + BE + -ING : must have been leaking." },
-    { "id": "C2-Q049", "regle": "C2-R09", "type": "erreur", "source": "Nouvelle",
-      "enonce": "The CFO didn't realised that the figures had been altered.",
-      "options": ["didn't realised", "that", "the figures", "had been altered"], "reponse": 0,
-      "correction": "The CFO didn't realise that the figures had been altered.",
-      "explication": "Double marquage du temps : après DIDN'T, base verbale (realise)." },
-    { "id": "C2-Q050", "regle": "C2-R14", "type": "erreur", "source": "Nouvelle",
-      "enonce": "The board doesn't never approve risky mergers.",
-      "options": ["The board", "doesn't never approve", "risky", "mergers"], "reponse": 1,
-      "correction": "The board never approves risky mergers.",
-      "explication": "NEVER ne déclenche pas DO, et « doesn't never » est une double négation." },
-    { "id": "C2-Q051", "regle": "C2-R06", "type": "erreur", "source": "Nouvelle",
-      "enonce": "Next year, the start-up will can expand into Asia.",
-      "options": ["Next year", "will can expand", "into", "Asia"], "reponse": 1,
-      "correction": "Next year, the start-up will be able to expand into Asia.",
-      "explication": "Deux modaux ne se suivent jamais : CAN devient BE ABLE TO." },
-    { "id": "C2-Q052", "regle": "C2-R07", "type": "erreur", "source": "Nouvelle",
-      "enonce": "I'm not sure the merger is profitable, but my partner thinks it's.",
-      "options": ["I'm not sure", "is profitable", "my partner thinks", "it's"], "reponse": 3,
-      "correction": "I'm not sure the merger is profitable, but my partner thinks it is.",
-      "explication": "L'auxiliaire termine la phrase : forme pleine obligatoire." },
-    { "id": "C2-Q053", "regle": "C2-R12", "type": "erreur", "source": "Nouvelle",
-      "enonce": "Did the auditors were checking the accounts when the scandal broke?",
-      "options": ["Did the auditors were checking", "the accounts", "when", "the scandal broke"], "reponse": 0,
-      "correction": "Were the auditors checking the accounts when the scandal broke?",
-      "explication": "DO exclut tout autre auxiliaire : avec BE + -ING, on inverse BE." },
-    { "id": "C2-Q054", "regle": "C2-R17", "type": "erreur", "source": "Nouvelle",
-      "enonce": "Everybody has signed the contract, hasn't he?",
-      "options": ["Everybody", "has signed", "the contract", "hasn't he"], "reponse": 3,
-      "correction": "Everybody has signed the contract, haven't they?",
-      "explication": "Un indéfini singulier est repris par THEY, avec un auxiliaire au pluriel." },
-    { "id": "C2-Q055", "regle": "C2-R19", "type": "qcm", "source": "Nouvelle",
-      "enonce": "\"Look, the share price has doubled!\" \"___! I can hardly believe it.\"",
-      "options": ["So it has", "So has it", "So it did", "Neither has it"], "reponse": 0,
-      "explication": "Confirmation étonnée : So + sujet + auxiliaire, sans inversion ; on reprend HAS." },
-    { "id": "C2-Q056", "regle": "C2-R18", "type": "qcm", "source": "Nouvelle",
-      "enonce": "\"I've resigned from the bank.\" \"___? Since when?\"",
-      "options": ["Have you", "Did you", "Do you", "Are you"], "reponse": 0,
-      "explication": "La question de l'interlocuteur reprend l'auxiliaire de la phrase (HAVE) pour marquer la surprise." },
-    { "id": "C2-Q057", "regle": "C2-R21", "type": "qcm", "source": "Nouvelle",
-      "enonce": "\"I find this new tax policy deeply unfair. ___?\"",
-      "options": ["Don't you", "Do I", "Isn't it", "Find you"], "reponse": 0,
-      "explication": "Pour renvoyer la question (« Et toi ? »), on change de sujet : Don't YOU?" },
-    { "id": "C2-Q058", "regle": "C2-R23", "type": "qcm", "source": "Nouvelle",
-      "enonce": "In \"I'd rather stay at home tonight\", the \"'d\" stands for:",
-      "options": ["would", "had", "did", "could"], "reponse": 0,
-      "explication": "'d suivi d'une base verbale ou de rather transcrit WOULD (I would rather)." },
-    { "id": "C2-Q059", "regle": "C2-R08", "type": "qcm", "source": "Nouvelle",
-      "enonce": "Last year, the analysts predicted that the euro ___ fall below parity.",
-      "options": ["would", "will", "shall", "must"], "reponse": 0,
-      "explication": "Après un verbe introducteur au prétérit (predicted), WILL passe au prétérit : WOULD." },
-    { "id": "C2-Q060", "regle": "C2-R11", "type": "qcm", "source": "Nouvelle",
-      "enonce": "The new banking regulations ___ by Parliament next month.",
-      "options": ["will be approved", "will approve", "will be approving", "will have approve"], "reponse": 0,
-      "explication": "Le complément d'agent (by Parliament) impose le passif : BE + -EN après le modal (will be approved)." }
-  ]
+ "chapitre": "C2",
+ "titre": "Auxiliaires et verbes",
+ "questions": [
+  {
+   "id": "C2-Q001",
+   "regle": "C2-R02",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"I ___ the slightest clue how this catastrophic deficit occurred,\" the disgraced corporate treasurer confessed to the board.",
+   "options": [
+    "haven't",
+    "doesn't have",
+    "am not having",
+    "hasn't"
+   ],
+   "reponse": 0,
+   "explication": "HAVE peut fonctionner comme un auxiliaire : négation directe avec NOT, sans DO (I haven't a clue). « Doesn't » et « hasn't » ne s'accordent pas avec I ; « am not having » est exclu avec un verbe d'état.",
+   "phrase": "\"I **haven't** the slightest clue how this catastrophic deficit occurred,\" the disgraced corporate treasurer confessed to the board.",
+   "reperer": "Le sujet I et l'expression figée « have a clue ».",
+   "regle_courte": "HAVE peut se comporter comme un auxiliaire : négation directe avec NOT, sans DO.",
+   "traduction": "« Je n'ai pas la moindre idée de la façon dont ce déficit catastrophique s'est produit », avoua au conseil le trésorier déchu.",
+   "pourquoi": {
+    "doesn't have": "Mauvais accord : avec I, on dirait « don't », jamais « doesn't ».",
+    "am not having": "HAVE de possession est un verbe d'état : pas de BE + -ING.",
+    "hasn't": "« Has » ne s'emploie qu'à la 3e personne du singulier."
+   }
+  },
+  {
+   "id": "C2-Q002",
+   "regle": "C2-R03",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "It is paramount that the newly appointed chief executive ___ immediate action to curb the plummeting stock value.",
+   "options": [
+    "take",
+    "takes",
+    "took",
+    "taking"
+   ],
+   "reponse": 0,
+   "explication": "Après « It is paramount that », on emploie le subjonctif, qui utilise la forme V (base verbale), sans -s.",
+   "phrase": "It is paramount that the newly appointed chief executive **take** immediate action to curb the plummeting stock value.",
+   "reperer": "« It is paramount that » : une exigence, qui appelle le subjonctif.",
+   "regle_courte": "Subjonctif = base verbale (V), sans -s, même à la 3e personne.",
+   "traduction": "Il est primordial que le nouveau PDG prenne des mesures immédiates pour enrayer la chute de l'action.",
+   "pourquoi": {
+    "takes": "Indicatif présent : le -s n'apparaît pas au subjonctif.",
+    "took": "Prétérit : rien ne place l'action dans le passé.",
+    "taking": "V-ING ne peut pas être le seul verbe d'une proposition conjuguée."
+   }
+  },
+  {
+   "id": "C2-Q003",
+   "regle": "C2-R04",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "Why ___ over minor accounting discrepancies when the entire corporate ledger is fundamentally flawed?",
+   "options": [
+    "obsess",
+    "to obsess",
+    "obsessing",
+    "you obsess"
+   ],
+   "reponse": 0,
+   "explication": "Dans une question elliptique avec why, on emploie l'infinitif sans to (Why worry?).",
+   "phrase": "Why **obsess** over minor accounting discrepancies when the entire corporate ledger is fundamentally flawed?",
+   "reperer": "Une question elliptique introduite par Why, sans sujet.",
+   "regle_courte": "Why + infinitif sans to (Why worry?).",
+   "traduction": "Pourquoi s'obséder sur de petites anomalies comptables quand tout le grand livre est fondamentalement faussé ?",
+   "pourquoi": {
+    "to obsess": "Après why elliptique, pas de TO.",
+    "obsessing": "V-ING ne s'emploie pas dans cette structure.",
+    "you obsess": "Une vraie question avec sujet exigerait DO : Why do you obsess?"
+   }
+  },
+  {
+   "id": "C2-Q004",
+   "regle": "C2-R04",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The seasoned shareholders are fiercely opposed ___ such perilous and speculative financial gambles.",
+   "options": [
+    "to taking",
+    "to take",
+    "taking",
+    "take"
+   ],
+   "reponse": 0,
+   "explication": "Dans « be opposed to », TO est une préposition (mouvement vers un nom) : il est suivi de V-ING. « To take » est le piège classique.",
+   "phrase": "The seasoned shareholders are fiercely opposed **to taking** such perilous and speculative financial gambles.",
+   "reperer": "« Be opposed to » : TO est une préposition (on peut dire « opposed to the idea »).",
+   "regle_courte": "TO préposition + V-ING.",
+   "traduction": "Les actionnaires chevronnés sont farouchement opposés à de tels paris financiers risqués et spéculatifs.",
+   "pourquoi": {
+    "to take": "Piège classique : TO est ici une préposition, pas la particule de l'infinitif.",
+    "taking": "La préposition TO exigée par « opposed » manque.",
+    "take": "Base verbale impossible après un adjectif suivi d'une préposition."
+   }
+  },
+  {
+   "id": "C2-Q005",
+   "regle": "C2-R03",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "Having ___ their lucrative stock options, the disgraced founders abruptly left the startup.",
+   "options": [
+    "forsaken",
+    "forsaked",
+    "forsook",
+    "foresaken"
+   ],
+   "reponse": 0,
+   "explication": "Après HAVING, il faut V-EN. FORSAKE est irrégulier : forsake, forsook (V-ED), forsaken (V-EN).",
+   "phrase": "Having **forsaken** their lucrative stock options, the disgraced founders abruptly left the startup.",
+   "reperer": "HAVING : il faut un participe passé (V-EN).",
+   "regle_courte": "Verbe irrégulier forsake : forsook (V-ED), forsaken (V-EN).",
+   "traduction": "Ayant renoncé à leurs lucratives stock-options, les fondateurs déchus quittèrent brusquement la start-up.",
+   "pourquoi": {
+    "forsaked": "Forme régulière inventée : forsake est irrégulier.",
+    "forsook": "C'est le prétérit (V-ED), pas le participe passé.",
+    "foresaken": "Faute d'orthographe : pas de « e » après « for »."
+   }
+  },
+  {
+   "id": "C2-Q006",
+   "regle": "C2-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (corrigée)",
+   "enonce": "The relentless pressure of inflation ___ the purchasing power of the middle class on a daily basis.",
+   "options": [
+    "erodes",
+    "are eroding",
+    "erode",
+    "has eroded"
+   ],
+   "reponse": 0,
+   "explication": "V-s présente l'événement « en bloc » : un fait habituel (on a daily basis). Le sujet est « pressure », singulier : erodes.",
+   "phrase": "The relentless pressure of inflation **erodes** the purchasing power of the middle class on a daily basis.",
+   "reperer": "« On a daily basis » : un fait habituel. Le sujet est « pressure », singulier.",
+   "regle_courte": "Fait habituel ou général : présent simple (point de vue « en bloc »), -s à la 3e personne.",
+   "traduction": "La pression implacable de l'inflation érode chaque jour le pouvoir d'achat des classes moyennes.",
+   "pourquoi": {
+    "are eroding": "Accord faux (pressure est singulier) et BE + -ING décrit une action en cours, pas une habitude.",
+    "erode": "Il manque le -s de la 3e personne.",
+    "has eroded": "Le present perfect fait un bilan ; ici on décrit une habitude."
+   }
+  },
+  {
+   "id": "C2-Q007",
+   "regle": "C2-R05",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The beleaguered multinational is desperately attempting ___ a highly aggressive hostile takeover.",
+   "options": [
+    "to thwart",
+    "thwarting",
+    "thwart",
+    "to thwarting"
+   ],
+   "reponse": 0,
+   "explication": "TO + V exprime un mouvement vers la réalisation d'un événement : attempt to do.",
+   "phrase": "The beleaguered multinational is desperately attempting **to thwart** a highly aggressive hostile takeover.",
+   "reperer": "« Attempt » : une visée, un effort tendu vers un but.",
+   "regle_courte": "TO + V exprime le mouvement vers la réalisation de l'action.",
+   "traduction": "La multinationale assiégée tente désespérément de contrer une OPA hostile très agressive.",
+   "pourquoi": {
+    "thwarting": "Attempt se construit avec TO + V.",
+    "thwart": "Il manque TO.",
+    "to thwarting": "TO est ici la particule de l'infinitif : pas de -ING."
+   }
+  },
+  {
+   "id": "C2-Q008",
+   "regle": "C2-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (corrigée)",
+   "enonce": "As the unexpected market crash unfolded, the terrified brokers ___ frantically across the trading floor.",
+   "options": [
+    "were yelling",
+    "yell",
+    "was yelling",
+    "have yelled"
+   ],
+   "reponse": 0,
+   "explication": "V-ING place l'énonciateur pendant l'événement : une action en cours dans le passé. Sujet pluriel (brokers) : were.",
+   "phrase": "As the unexpected market crash unfolded, the terrified brokers **were yelling** frantically across the trading floor.",
+   "reperer": "« As … unfolded » : on décrit une scène en cours. Brokers est pluriel.",
+   "regle_courte": "BE + -ING au prétérit : on se place pendant l'action passée.",
+   "traduction": "Pendant que le krach inattendu se déroulait, les courtiers terrifiés hurlaient frénétiquement dans la salle des marchés.",
+   "pourquoi": {
+    "yell": "Présent : le récit est au passé (unfolded).",
+    "was yelling": "Accord faux : brokers est pluriel.",
+    "have yelled": "Present perfect incompatible avec un récit au prétérit."
+   }
+  },
+  {
+   "id": "C2-Q009",
+   "regle": "C2-R05",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The sweeping financial legislation, ___ by the ruling coalition last night, severely curtailed offshore tax evasion.",
+   "options": [
+    "passed",
+    "pass",
+    "passing",
+    "to pass"
+   ],
+   "reponse": 0,
+   "explication": "V-EN se place après l'événement ; c'est ici une proposition passive réduite (which was passed).",
+   "phrase": "The sweeping financial legislation, **passed** by the ruling coalition last night, severely curtailed offshore tax evasion.",
+   "reperer": "« By the ruling coalition » : complément d'agent, donc sens passif.",
+   "regle_courte": "V-EN : participiale passive (= which was passed).",
+   "traduction": "La vaste loi financière, votée hier soir par la coalition au pouvoir, a fortement réduit l'évasion fiscale offshore.",
+   "pourquoi": {
+    "pass": "Base verbale impossible dans une incise.",
+    "passing": "V-ING aurait un sens actif : la loi ne vote pas.",
+    "to pass": "TO + V marquerait une visée, pas une action accomplie."
+   }
+  },
+  {
+   "id": "C2-Q010",
+   "regle": "C2-R09",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The aggressive prosecutor thoroughly dismantled the defendant's convoluted alibi; he ___ a single word of it.",
+   "options": [
+    "didn't believe",
+    "didn't believed",
+    "not believed",
+    "don't believed"
+   ],
+   "reponse": 0,
+   "explication": "Le temps n'est marqué qu'une fois, sur le premier élément (did) : « didn't believed » est un double marquage.",
+   "phrase": "The aggressive prosecutor thoroughly dismantled the defendant's convoluted alibi; he **didn't believe** a single word of it.",
+   "reperer": "DID porte déjà le prétérit.",
+   "regle_courte": "Le temps n'est marqué qu'une fois, sur le premier élément du groupe verbal.",
+   "traduction": "Le procureur offensif a démoli l'alibi alambiqué de l'accusé ; il n'en a pas cru un seul mot.",
+   "pourquoi": {
+    "didn't believed": "Double marquage du prétérit (did + -ed).",
+    "not believed": "NOT doit s'appuyer sur un auxiliaire.",
+    "don't believed": "Présent + -ed : deux erreurs, et le récit est au passé."
+   }
+  },
+  {
+   "id": "C2-Q011",
+   "regle": "C2-R07",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The visionary founder ___, despite the board's vehement and vocal objections, utterly convinced of the product's impending success.",
+   "options": [
+    "is",
+    "'s",
+    "does",
+    "has"
+   ],
+   "reponse": 0,
+   "explication": "La forme pleine est obligatoire quand une incise sépare l'auxiliaire du reste de la phrase.",
+   "phrase": "The visionary founder **is**, despite the board's vehement and vocal objections, utterly convinced of the product's impending success.",
+   "reperer": "Une incise entre virgules sépare l'auxiliaire du reste.",
+   "regle_courte": "Forme pleine obligatoire en cas de rupture par une incise.",
+   "traduction": "Le fondateur visionnaire est, malgré les objections véhémentes du conseil, absolument convaincu du succès imminent du produit.",
+   "pourquoi": {
+    "'s": "Une forme contractée ne peut pas être suivie d'une incise.",
+    "does": "« Convinced » est un attribut : il faut BE.",
+    "has": "« Has convinced » serait actif : le fondateur serait celui qui convainc."
+   }
+  },
+  {
+   "id": "C2-Q012",
+   "regle": "C2-R07",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"They confidently assumed the upcoming merger wouldn't be profitable, but I can unequivocally assure you it ___.\"",
+   "options": [
+    "is",
+    "'s",
+    "does",
+    "has"
+   ],
+   "reponse": 0,
+   "explication": "L'auxiliaire termine la phrase : forme pleine obligatoire. « 's » ne peut jamais finir une phrase.",
+   "phrase": "\"They confidently assumed the upcoming merger wouldn't be profitable, but I can unequivocally assure you it **is**.\"",
+   "reperer": "L'auxiliaire termine la phrase.",
+   "regle_courte": "Forme pleine obligatoire quand l'auxiliaire n'est pas suivi du reste du groupe verbal.",
+   "traduction": "« Ils supposaient que la fusion ne serait pas rentable, mais je peux vous assurer sans équivoque qu'elle l'est. »",
+   "pourquoi": {
+    "'s": "Une forme contractée ne peut jamais finir une phrase.",
+    "does": "On reprend « be profitable » : il faut BE.",
+    "has": "Aucun participe passé à reprendre."
+   }
+  },
+  {
+   "id": "C2-Q013",
+   "regle": "C2-R07",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"___ you actually finished compiling the exhaustive fiscal report before the strictly enforced deadline?\"",
+   "options": [
+    "Have",
+    "'ve",
+    "Did",
+    "Do"
+   ],
+   "reponse": 0,
+   "explication": "En tête de question, forme pleine. « Finished » est un V-EN : il faut HAVE, pas DO.",
+   "phrase": "\"**Have** you actually finished compiling the exhaustive fiscal report before the strictly enforced deadline?\"",
+   "reperer": "Début de question, et « finished » est un V-EN.",
+   "regle_courte": "Forme pleine en tête de phrase ; V-EN appelle HAVE.",
+   "traduction": "« As-tu vraiment fini de compiler le rapport fiscal exhaustif avant la date limite ? »",
+   "pourquoi": {
+    "'ve": "Pas de forme contractée en tête de phrase.",
+    "Did": "« Did you finished » : DO exige la base verbale.",
+    "Do": "Même problème, et le temps ne convient pas."
+   }
+  },
+  {
+   "id": "C2-Q014",
+   "regle": "C2-R08",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The seasoned macroeconomic analyst knew perfectly well that the volatile tech bubble ___ inevitably burst.",
+   "options": [
+    "would",
+    "will",
+    "should",
+    "ought"
+   ],
+   "reponse": 0,
+   "explication": "Le récit est au prétérit (knew) : on emploie WOULD, prétérit du modal WILL.",
+   "phrase": "The seasoned macroeconomic analyst knew perfectly well that the volatile tech bubble **would** inevitably burst.",
+   "reperer": "« Knew » : le récit est au prétérit.",
+   "regle_courte": "WOULD est le prétérit de WILL (concordance des temps).",
+   "traduction": "L'analyste chevronné savait parfaitement que la bulle technologique éclaterait inévitablement.",
+   "pourquoi": {
+    "will": "Présent : ne concorde pas avec « knew ».",
+    "should": "Sens de conseil ou de probabilité, pas de futur dans le passé.",
+    "ought": "OUGHT exige TO (ought to)."
+   }
+  },
+  {
+   "id": "C2-Q015",
+   "regle": "C2-R09",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "A meticulous and seasoned auditor never ___ even the most minuscule anomaly in the annual corporate accounts.",
+   "options": [
+    "overlooks",
+    "overlook",
+    "is overlooking",
+    "do overlook"
+   ],
+   "reponse": 0,
+   "explication": "Le premier élément du groupe verbal porte l'accord : -s à la 3e personne du singulier.",
+   "phrase": "A meticulous and seasoned auditor never **overlooks** even the most minuscule anomaly in the annual corporate accounts.",
+   "reperer": "Sujet singulier (an auditor) et NEVER.",
+   "regle_courte": "Never ne déclenche pas DO ; le verbe garde le -s de la 3e personne.",
+   "traduction": "Un auditeur méticuleux ne laisse jamais passer la moindre anomalie dans les comptes annuels.",
+   "pourquoi": {
+    "overlook": "Il manque le -s de la 3e personne.",
+    "is overlooking": "Vérité générale : pas de BE + -ING.",
+    "do overlook": "Accord faux, et never n'appelle pas DO."
+   }
+  },
+  {
+   "id": "C2-Q016",
+   "regle": "C2-R06",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The newly drafted compliance protocol ___ absolutely not be bypassed or violated under any circumstances.",
+   "options": [
+    "must",
+    "musts",
+    "do must",
+    "is must"
+   ],
+   "reponse": 0,
+   "explication": "Les modaux sont invariables (jamais de -s) et ne prennent jamais DO.",
+   "phrase": "The newly drafted compliance protocol **must** absolutely not be bypassed or violated under any circumstances.",
+   "reperer": "Un modal suivi de « not be bypassed ».",
+   "regle_courte": "Les modaux sont invariables et ne prennent jamais DO.",
+   "traduction": "Le nouveau protocole de conformité ne doit en aucun cas être contourné ou violé.",
+   "pourquoi": {
+    "musts": "Jamais de -s sur un modal.",
+    "do must": "Un modal ne prend jamais DO.",
+    "is must": "Un modal ne suit pas BE."
+   }
+  },
+  {
+   "id": "C2-Q017",
+   "regle": "C2-R10",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "By the time the federal authorities finally intervened, the corrupt banking officials ___ laundering money for over a decade.",
+   "options": [
+    "must have been",
+    "must been have",
+    "have must been",
+    "must be having"
+   ],
+   "reponse": 0,
+   "explication": "Ordre strict : modal + HAVE + -EN + BE + -ING + V.",
+   "phrase": "By the time the federal authorities finally intervened, the corrupt banking officials **must have been** laundering money for over a decade.",
+   "reperer": "Une déduction (must) sur une action qui a duré (for over a decade).",
+   "regle_courte": "Ordre strict : modal + HAVE + -EN + BE + -ING.",
+   "traduction": "Quand les autorités fédérales sont enfin intervenues, les banquiers corrompus devaient blanchir de l'argent depuis plus de dix ans.",
+   "pourquoi": {
+    "must been have": "HAVE doit précéder BE.",
+    "have must been": "Le modal se place toujours en tête.",
+    "must be having": "Il manque HAVE + -EN pour le retour en arrière."
+   }
+  },
+  {
+   "id": "C2-Q018",
+   "regle": "C2-R06",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "To survive this brutal global recession, the struggling manufacturing firm ___ to ruthlessly downsize its workforce.",
+   "options": [
+    "will have",
+    "will must",
+    "shall must",
+    "must will"
+   ],
+   "reponse": 0,
+   "explication": "Un modal ne peut pas suivre un autre modal : on remplace MUST par la périphrase HAVE TO (will have to).",
+   "phrase": "To survive this brutal global recession, the struggling manufacturing firm **will have** to ruthlessly downsize its workforce.",
+   "reperer": "Futur + obligation, et « to » après le blanc.",
+   "regle_courte": "Deux modaux ne se suivent jamais : MUST devient HAVE TO.",
+   "traduction": "Pour survivre à cette récession, l'entreprise en difficulté devra réduire impitoyablement ses effectifs.",
+   "pourquoi": {
+    "will must": "Deux modaux à la suite.",
+    "shall must": "Deux modaux à la suite.",
+    "must will": "Deux modaux, et dans un ordre impossible."
+   }
+  },
+  {
+   "id": "C2-Q019",
+   "regle": "C2-R11",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The highly sensitive corporate blueprints ___ to the rival syndicate by a high-ranking mole last week.",
+   "options": [
+    "were leaked",
+    "was leaked",
+    "leaked",
+    "have leaked"
+   ],
+   "reponse": 0,
+   "explication": "Passif (by a mole) : BE + -EN. BE s'accorde avec le sujet pluriel (blueprints) et last week impose le prétérit.",
+   "phrase": "The highly sensitive corporate blueprints **were leaked** to the rival syndicate by a high-ranking mole last week.",
+   "reperer": "« By a mole » (agent) et « last week » (passé). Blueprints est pluriel.",
+   "regle_courte": "Passif = BE + V-EN ; BE porte le temps et l'accord.",
+   "traduction": "Les plans confidentiels ont été divulgués au syndicat rival par une taupe haut placée la semaine dernière.",
+   "pourquoi": {
+    "was leaked": "Accord faux : blueprints est pluriel.",
+    "leaked": "Actif : les plans n'ont pas fait fuiter quelque chose eux-mêmes.",
+    "have leaked": "Actif, et le present perfect exclut « last week »."
+   }
+  },
+  {
+   "id": "C2-Q020",
+   "regle": "C2-R12",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The determined compliance officer ___ thoroughly investigating the systemic fraud when the anonymous tip abruptly arrived.",
+   "options": [
+    "was",
+    "did was",
+    "did",
+    "does was"
+   ],
+   "reponse": 0,
+   "explication": "DO exclut tout autre auxiliaire : avec BE + -ING, pas de DO.",
+   "phrase": "The determined compliance officer **was** thoroughly investigating the systemic fraud when the anonymous tip abruptly arrived.",
+   "reperer": "« Investigating » : une forme BE + -ING.",
+   "regle_courte": "DO exclut tout autre auxiliaire.",
+   "traduction": "La responsable de la conformité enquêtait minutieusement sur la fraude quand le tuyau anonyme est arrivé.",
+   "pourquoi": {
+    "did was": "DO et BE ne se combinent jamais.",
+    "did": "DO + V-ING est impossible.",
+    "does was": "Deux auxiliaires incompatibles, et deux temps."
+   }
+  },
+  {
+   "id": "C2-Q021",
+   "regle": "C2-R12",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"Exactly what ___ to proactively mitigate this unprecedented public relations disaster?\" the furious stakeholders demanded.",
+   "options": [
+    "did you do",
+    "did you",
+    "you did",
+    "you have done"
+   ],
+   "reponse": 0,
+   "explication": "Il faut l'auxiliaire DID pour la question et le verbe lexical DO (faire).",
+   "phrase": "\"Exactly what **did you do** to proactively mitigate this unprecedented public relations disaster?\" the furious stakeholders demanded.",
+   "reperer": "Il faut à la fois l'auxiliaire de la question et le verbe « faire ».",
+   "regle_courte": "DID (auxiliaire) + sujet + DO (verbe lexical).",
+   "traduction": "« Qu'avez-vous fait exactement pour limiter ce désastre d'image sans précédent ? » exigèrent les parties prenantes furieuses.",
+   "pourquoi": {
+    "did you": "Il manque le verbe lexical DO (faire).",
+    "you did": "Pas d'inversion : ce n'est plus une question.",
+    "you have done": "Pas d'inversion, et le present perfect ne convient pas."
+   }
+  },
+  {
+   "id": "C2-Q022",
+   "regle": "C2-R13",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "___ the catastrophic and sudden collapse of the global supply chain during the third quarter?",
+   "options": [
+    "What triggered",
+    "What did trigger",
+    "Who did trigger",
+    "What has triggered"
+   ],
+   "reponse": 0,
+   "explication": "WHAT est sujet : on garde l'ordre déclaratif, sans DO. « During the third quarter » (période révolue) exclut le present perfect.",
+   "phrase": "**What triggered** the catastrophic and sudden collapse of the global supply chain during the third quarter?",
+   "reperer": "WHAT est sujet de « triggered » ; « during the third quarter » est révolu.",
+   "regle_courte": "Mot interrogatif sujet : ordre déclaratif, sans DO.",
+   "traduction": "Qu'est-ce qui a provoqué l'effondrement soudain de la chaîne d'approvisionnement au troisième trimestre ?",
+   "pourquoi": {
+    "What did trigger": "DO est inutile quand what est sujet (sauf emphase).",
+    "Who did trigger": "Who renvoie à une personne, et DO est inutile.",
+    "What has triggered": "Present perfect incompatible avec une période révolue."
+   }
+  },
+  {
+   "id": "C2-Q023",
+   "regle": "C2-R14",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The enigmatic billionaire and venture capitalist ___ his secretive philanthropic endeavors to the mainstream press.",
+   "options": [
+    "never reveals",
+    "doesn't never reveal",
+    "does never reveal",
+    "never reveal"
+   ],
+   "reponse": 0,
+   "explication": "NEVER ne déclenche pas DO : verbe au présent simple avec -s.",
+   "phrase": "The enigmatic billionaire and venture capitalist **never reveals** his secretive philanthropic endeavors to the mainstream press.",
+   "reperer": "NEVER et un sujet à la 3e personne du singulier.",
+   "regle_courte": "Never ne déclenche pas DO : présent simple avec -s.",
+   "traduction": "Le milliardaire énigmatique ne révèle jamais ses œuvres philanthropiques secrètes à la grande presse.",
+   "pourquoi": {
+    "doesn't never reveal": "Double négation.",
+    "does never reveal": "Never ne s'appuie pas sur DO.",
+    "never reveal": "Il manque le -s de la 3e personne."
+   }
+  },
+  {
+   "id": "C2-Q024",
+   "regle": "C2-R15",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "I am currently the most qualified candidate to spearhead this ambitious joint venture across Asian markets, ___?",
+   "options": [
+    "aren't I",
+    "amn't I",
+    "don't I",
+    "am I"
+   ],
+   "reponse": 0,
+   "explication": "Avec I + BE, la forme interro-négative courante est « aren't I ».",
+   "phrase": "I am currently the most qualified candidate to spearhead this ambitious joint venture across Asian markets, **aren't I**?",
+   "reperer": "Phrase positive avec I + BE.",
+   "regle_courte": "Tag négatif de « I am » : aren't I.",
+   "traduction": "Je suis actuellement le candidat le plus qualifié pour piloter cette coentreprise en Asie, n'est-ce pas ?",
+   "pourquoi": {
+    "amn't I": "N'existe pas en anglais standard.",
+    "don't I": "La phrase contient BE : on reprend BE, pas DO.",
+    "am I": "Après une phrase positive, le tag est négatif."
+   }
+  },
+  {
+   "id": "C2-Q025",
+   "regle": "C2-R15",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "___ unequivocally proven by recent empirical studies that raising minimum wages stimulates local economic growth?",
+   "options": [
+    "Is it not",
+    "Isn't it not",
+    "Does it not",
+    "Has it not"
+   ],
+   "reponse": 0,
+   "explication": "Forme interro-négative pleine (registre soutenu) : Is it not. « Isn't it not » est une double négation ; « proven » est ici passif : BE.",
+   "phrase": "**Is it not** unequivocally proven by recent empirical studies that raising minimum wages stimulates local economic growth?",
+   "reperer": "« Proven by » : passif, donc BE. Registre soutenu.",
+   "regle_courte": "Interro-négative pleine : auxiliaire + sujet + NOT.",
+   "traduction": "N'est-il pas prouvé sans équivoque par des études récentes que hausser le salaire minimum stimule la croissance locale ?",
+   "pourquoi": {
+    "Isn't it not": "Double négation.",
+    "Does it not": "« Proven » est passif : il faut BE.",
+    "Has it not": "« Has it proven » serait actif : il manquerait « been »."
+   }
+  },
+  {
+   "id": "C2-Q026",
+   "regle": "C2-R16",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "Although she initially struggled to comprehend the intricate econometric models, the dedicated student ___ eventually master them.",
+   "options": [
+    "did",
+    "has",
+    "had",
+    "was"
+   ],
+   "reponse": 0,
+   "explication": "Construction emphatique : DID + base verbale pour marquer le contraste avec la concession (although).",
+   "phrase": "Although she initially struggled to comprehend the intricate econometric models, the dedicated student **did** eventually master them.",
+   "reperer": "« Although » : une concession, puis une affirmation à renforcer.",
+   "regle_courte": "DO emphatique (did) + base verbale pour marquer le contraste.",
+   "traduction": "Même si elle a d'abord eu du mal à comprendre les modèles économétriques, l'étudiante a bel et bien fini par les maîtriser.",
+   "pourquoi": {
+    "has": "« Has master » : HAVE exige V-EN.",
+    "had": "« Had master » : même erreur.",
+    "was": "« Was master » : BE n'est pas suivi d'une base verbale."
+   }
+  },
+  {
+   "id": "C2-Q027",
+   "regle": "C2-R17",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "There has seldom been such a unanimous and resounding consensus among the deeply divided board members, ___?",
+   "options": [
+    "has there",
+    "hasn't there",
+    "hasn't it",
+    "has it"
+   ],
+   "reponse": 0,
+   "explication": "THERE est le sujet repris. SELDOM donne une valeur négative à la phrase : le tag est positif.",
+   "phrase": "There has seldom been such a unanimous and resounding consensus among the deeply divided board members, **has there**?",
+   "reperer": "THERE est le sujet ; SELDOM rend la phrase négative.",
+   "regle_courte": "Phrase négative → tag positif ; on reprend there.",
+   "traduction": "Il y a rarement eu un consensus aussi unanime parmi les membres très divisés du conseil, n'est-ce pas ?",
+   "pourquoi": {
+    "hasn't there": "Seldom a déjà une valeur négative : le tag doit être positif.",
+    "hasn't it": "Le sujet repris est there, pas it.",
+    "has it": "Le sujet repris est there, pas it."
+   }
+  },
+  {
+   "id": "C2-Q028",
+   "regle": "C2-R17",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "Absolutely nobody truly comprehends the dizzying and obscure complexities of quantitative easing, ___?",
+   "options": [
+    "do they",
+    "does he",
+    "don't they",
+    "doesn't nobody"
+   ],
+   "reponse": 0,
+   "explication": "NOBODY est repris par THEY avec un auxiliaire pluriel ; la phrase est négative, donc le tag est positif.",
+   "phrase": "Absolutely nobody truly comprehends the dizzying and obscure complexities of quantitative easing, **do they**?",
+   "reperer": "NOBODY : indéfini, et phrase négative.",
+   "regle_courte": "Indéfini → they + auxiliaire pluriel ; phrase négative → tag positif.",
+   "traduction": "Personne ne comprend vraiment les complexités vertigineuses de l'assouplissement quantitatif, si ?",
+   "pourquoi": {
+    "does he": "Un indéfini est repris par they, pas he.",
+    "don't they": "Nobody rend la phrase négative : le tag est positif.",
+    "doesn't nobody": "On ne reprend jamais nobody, et c'est une double négation."
+   }
+  },
+  {
+   "id": "C2-Q029",
+   "regle": "C2-R17",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"The incumbent CEO isn't entirely thrilled about the prospective hostile takeover bid.\" \"Why ___?\"",
+   "options": [
+    "should he be",
+    "would he",
+    "should he",
+    "does he"
+   ],
+   "reponse": 0,
+   "explication": "BE suivi d'un attribut ne s'omet pas après le premier auxiliaire de la reprise : Why should he be?",
+   "phrase": "\"The incumbent CEO isn't entirely thrilled about the prospective hostile takeover bid.\" \"Why **should he be**?\"",
+   "reperer": "« Thrilled » est un attribut du sujet introduit par BE.",
+   "regle_courte": "Dans une reprise, BE attributif ne s'efface pas après le modal.",
+   "traduction": "« Le PDG sortant n'est pas ravi de cette offre de rachat hostile. » « Pourquoi le serait-il ? »",
+   "pourquoi": {
+    "would he": "BE attributif ne peut pas être omis.",
+    "should he": "BE attributif ne peut pas être omis.",
+    "does he": "La phrase contient BE : on ne reprend pas avec DO."
+   }
+  },
+  {
+   "id": "C2-Q030",
+   "regle": "C2-R19",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"Look! The stubbornly entrenched labor unions have finally ratified the collective bargaining agreement!\" \"Well, so ___! It's an absolute miracle.\"",
+   "options": [
+    "they have",
+    "did they",
+    "have they",
+    "they did"
+   ],
+   "reponse": 0,
+   "explication": "Confirmation étonnée : So + sujet + auxiliaire, sans inversion ; on reprend l'auxiliaire HAVE.",
+   "phrase": "\"Look! The stubbornly entrenched labor unions have finally ratified the collective bargaining agreement!\" \"Well, so **they have**! It's an absolute miracle.\"",
+   "reperer": "« Look! » : on constate avec surprise un fait sur le même sujet.",
+   "regle_courte": "Confirmation étonnée : So + sujet + auxiliaire, sans inversion.",
+   "traduction": "« Regarde ! Les syndicats ont enfin ratifié la convention collective ! » « Ah ben oui, c'est vrai ! C'est un miracle. »",
+   "pourquoi": {
+    "did they": "Inversion = « moi aussi » ; et l'auxiliaire est HAVE.",
+    "have they": "Inversion = « eux aussi », or c'est le même sujet.",
+    "they did": "L'auxiliaire de la phrase est HAVE, pas DO."
+   }
+  },
+  {
+   "id": "C2-Q031",
+   "regle": "C2-R20",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The relentless and myopic pursuit of short-term quarterly profits invariably jeopardizes a firm's long-term stability, ___?",
+   "options": [
+    "doesn't it",
+    "does it",
+    "don't it",
+    "isn't it"
+   ],
+   "reponse": 0,
+   "explication": "Phrase positive au présent simple → tag négatif avec DO ; sujet singulier (pursuit) → doesn't it.",
+   "phrase": "The relentless and myopic pursuit of short-term quarterly profits invariably jeopardizes a firm's long-term stability, **doesn't it**?",
+   "reperer": "Phrase positive au présent simple ; sujet singulier (pursuit).",
+   "regle_courte": "Phrase positive → tag négatif ; sans auxiliaire, on reprend avec DO.",
+   "traduction": "La quête aveugle des profits trimestriels menace toujours la stabilité à long terme d'une entreprise, n'est-ce pas ?",
+   "pourquoi": {
+    "does it": "Après une phrase positive, le tag est négatif.",
+    "don't it": "Accord faux : it prend does.",
+    "isn't it": "Pas de BE dans la phrase : on reprend avec DO."
+   }
+  },
+  {
+   "id": "C2-Q032",
+   "regle": "C2-R20",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "\"So you've unilaterally decided to embezzle the employees' pension funds, ___?\" the cynical detective smirked during the interrogation.",
+   "options": [
+    "have you",
+    "haven't you",
+    "didn't you",
+    "don't you"
+   ],
+   "reponse": 0,
+   "explication": "Same way tag : même orientation (positive) pour marquer l'ironie, introduit par « So you've… ».",
+   "phrase": "\"So you've unilaterally decided to embezzle the employees' pension funds, **have you**?\" the cynical detective smirked during the interrogation.",
+   "reperer": "« So you've… » et un ton ironique.",
+   "regle_courte": "Same way tag : même orientation positive pour marquer l'ironie.",
+   "traduction": "« Alors comme ça, vous avez décidé de détourner les fonds de pension des employés ? » ricana le détective.",
+   "pourquoi": {
+    "haven't you": "Tag ordinaire de confirmation : il perd l'ironie.",
+    "didn't you": "L'auxiliaire de la phrase est HAVE.",
+    "don't you": "L'auxiliaire de la phrase est HAVE."
+   }
+  },
+  {
+   "id": "C2-Q033",
+   "regle": "C2-R21",
+   "type": "qcm",
+   "source": "QCM GMZ (corrigée)",
+   "enonce": "\"I stringently and categorically refuse to engage in predatory pricing tactics to eliminate competitors. ___?\"",
+   "options": [
+    "Don't you",
+    "Did you",
+    "Refuse you",
+    "Won't you"
+   ],
+   "reponse": 0,
+   "explication": "Question avec changement de sujet, l'équivalent de « Et vous ? » : Don't YOU? Le présent (refuse) impose DO au présent.",
+   "phrase": "\"I stringently and categorically refuse to engage in predatory pricing tactics to eliminate competitors. **Don't you**?\"",
+   "reperer": "Le locuteur renvoie la question à son interlocuteur (« Et vous ? »).",
+   "regle_courte": "Question avec changement de sujet : Don't YOU?",
+   "traduction": "« Je refuse catégoriquement d'avoir recours à des prix prédateurs pour éliminer mes concurrents. Pas vous ? »",
+   "pourquoi": {
+    "Did you": "La phrase est au présent (refuse).",
+    "Refuse you": "Un verbe lexical ne s'inverse pas.",
+    "Won't you": "Rien ne justifie WILL ici."
+   }
+  },
+  {
+   "id": "C2-Q034",
+   "regle": "C2-R21",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The highly principled investigative journalist has never disclosed her anonymous corporate sources, and she unequivocally never ___.",
+   "options": [
+    "will",
+    "does",
+    "has",
+    "would"
+   ],
+   "reponse": 0,
+   "explication": "Ajout d'une remarque : on change d'auxiliaire pour se projeter (and I never WILL).",
+   "phrase": "The highly principled investigative journalist has never disclosed her anonymous corporate sources, and she unequivocally never **will**.",
+   "reperer": "La remarque se projette vers l'avenir.",
+   "regle_courte": "Ajout d'une remarque : on change d'auxiliaire (and I never WILL).",
+   "traduction": "La journaliste n'a jamais révélé ses sources anonymes, et ne le fera jamais.",
+   "pourquoi": {
+    "does": "Ne projette pas vers l'avenir.",
+    "has": "Simple répétition, sans la projection attendue.",
+    "would": "Hypothétique ou passé : ne convient pas."
+   }
+  },
+  {
+   "id": "C2-Q035",
+   "regle": "C2-R22",
+   "type": "qcm",
+   "source": "QCM GMZ (corrigée)",
+   "enonce": "The aggressive central bank unexpectedly hiked the interest rates by fifty basis points, and ___.",
+   "options": [
+    "so did the ECB",
+    "so the ECB did",
+    "so the ECB has",
+    "neither did the ECB"
+   ],
+   "reponse": 0,
+   "explication": "« Moi aussi » : so + auxiliaire + sujet, avec inversion obligatoire. Phrase au prétérit simple → DID.",
+   "phrase": "The aggressive central bank unexpectedly hiked the interest rates by fifty basis points, and **so did the ECB**.",
+   "reperer": "Phrase positive au prétérit simple ; « et la BCE aussi ».",
+   "regle_courte": "So + auxiliaire + sujet, avec inversion ; prétérit simple → DID.",
+   "traduction": "La banque centrale a relevé ses taux de cinquante points de base, et la BCE aussi.",
+   "pourquoi": {
+    "so the ECB did": "Sans inversion, ce serait une confirmation (c'est vrai !).",
+    "so the ECB has": "Pas d'inversion, et le mauvais auxiliaire.",
+    "neither did the ECB": "Neither suit une phrase négative."
+   }
+  },
+  {
+   "id": "C2-Q036",
+   "regle": "C2-R22",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "The heavily entrenched tech oligopolies haven't yielded to the sweeping new antitrust regulations, and ___.",
+   "options": [
+    "neither have the monopolies",
+    "neither the monopolies have",
+    "nor the monopolies haven't",
+    "the monopolies haven't neither"
+   ],
+   "reponse": 0,
+   "explication": "« Moi non plus » : neither + auxiliaire + sujet, avec inversion obligatoire.",
+   "phrase": "The heavily entrenched tech oligopolies haven't yielded to the sweeping new antitrust regulations, and **neither have the monopolies**.",
+   "reperer": "Phrase négative ; « et les monopoles non plus ».",
+   "regle_courte": "Neither + auxiliaire + sujet, avec inversion obligatoire.",
+   "traduction": "Les oligopoles technologiques n'ont pas cédé aux nouvelles règles antitrust, et les monopoles non plus.",
+   "pourquoi": {
+    "neither the monopolies have": "Il manque l'inversion.",
+    "nor the monopolies haven't": "Pas d'inversion, et double négation.",
+    "the monopolies haven't neither": "Avec ce modèle, il faut either."
+   }
+  },
+  {
+   "id": "C2-Q037",
+   "regle": "C2-R22",
+   "type": "qcm",
+   "source": "QCM GMZ (corrigée)",
+   "enonce": "The bullish institutional investors ruthlessly capitalized on the fleeting market anomaly, and the rogue hedge funds ___.",
+   "options": [
+    "did too",
+    "too did",
+    "did either",
+    "done too"
+   ],
+   "reponse": 0,
+   "explication": "Sujet + auxiliaire + too, sans inversion. « Either » ne s'emploie qu'après une phrase négative.",
+   "phrase": "The bullish institutional investors ruthlessly capitalized on the fleeting market anomaly, and the rogue hedge funds **did too**.",
+   "reperer": "Sujet en tête, sans inversion, après une phrase positive.",
+   "regle_courte": "Sujet + auxiliaire + too.",
+   "traduction": "Les investisseurs institutionnels ont profité de l'anomalie passagère, et les fonds spéculatifs aussi.",
+   "pourquoi": {
+    "too did": "Too se place en fin.",
+    "did either": "Either ne suit qu'une phrase négative.",
+    "done too": "Il faut l'auxiliaire conjugué did."
+   }
+  },
+  {
+   "id": "C2-Q038",
+   "regle": "C2-R23",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "In the informal sentence \"He's barely spoken to the investigative press since the scandal broke,\" what does the \"'s\" grammatically transcribe?",
+   "options": [
+    "has",
+    "is",
+    "does",
+    "as"
+   ],
+   "reponse": 0,
+   "explication": "'s devant un V-EN (spoken) à la voix active transcrit HAS (present perfect).",
+   "phrase": "\"He**'s** (= has) barely spoken to the investigative press since the scandal broke.\"",
+   "reperer": "'s est suivi de « spoken », un V-EN, à la voix active.",
+   "regle_courte": "'s + V-EN actif = HAS (present perfect).",
+   "traduction": "Il a à peine parlé à la presse d'investigation depuis que le scandale a éclaté.",
+   "pourquoi": {
+    "is": "« He is spoken » serait un passif, sans sens ici.",
+    "does": "DO n'est jamais suivi d'un V-EN.",
+    "as": "« As » ne peut pas être verbe."
+   }
+  },
+  {
+   "id": "C2-Q039",
+   "regle": "C2-R23",
+   "type": "qcm",
+   "source": "QCM GMZ",
+   "enonce": "In the conditional clause \"If the regulators'd known about the impending fraud...\", the \"'d\" strictly operates as the contracted form for:",
+   "options": [
+    "had",
+    "would",
+    "did",
+    "could"
+   ],
+   "reponse": 0,
+   "explication": "'d devant un V-EN (known) transcrit HAD (past perfect).",
+   "phrase": "\"If the regulators**'d** (= had) known about the impending fraud…\"",
+   "reperer": "'d est suivi de « known », un V-EN.",
+   "regle_courte": "'d + V-EN = HAD (past perfect).",
+   "traduction": "« Si les régulateurs avaient eu connaissance de la fraude imminente… »",
+   "pourquoi": {
+    "would": "WOULD est suivi d'une base verbale, pas d'un V-EN.",
+    "did": "DID n'est jamais suivi d'un V-EN.",
+    "could": "COULD ne se contracte jamais en 'd."
+   }
+  },
+  {
+   "id": "C2-Q040",
+   "regle": "C2-R01",
+   "type": "qcm",
+   "source": "QCM GMZ (corrigée)",
+   "enonce": "\"___ the ambitious applicant effortlessly swim through the rigorous layers of the corporate interview process?\"",
+   "options": [
+    "Can",
+    "Has",
+    "Do",
+    "Is"
+   ],
+   "reponse": 0,
+   "explication": "Un auxiliaire modal s'inverse seul avec le sujet (Can your brother swim?), suivi de la base verbale.",
+   "phrase": "\"**Can** the ambitious applicant effortlessly swim through the rigorous layers of the corporate interview process?\"",
+   "reperer": "Le verbe « swim » est à la base verbale après le sujet.",
+   "regle_courte": "Un modal s'inverse seul avec le sujet, suivi de la base verbale.",
+   "traduction": "« Le candidat ambitieux peut-il traverser sans effort toutes les étapes du processus de recrutement ? »",
+   "pourquoi": {
+    "Has": "HAS serait suivi d'un V-EN (swum).",
+    "Do": "Accord faux : the applicant est singulier (does).",
+    "Is": "IS serait suivi de V-ING (swimming)."
+   }
+  },
+  {
+   "id": "C2-Q041",
+   "regle": "C2-R01",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "___ your sister speak Spanish fluently? — Yes, she can.",
+   "reponses": [
+    "Can"
+   ],
+   "explication": "La réponse « she can » reprend l'auxiliaire CAN : la question se forme par inversion de CAN, sans DO.",
+   "phrase": "**Can** your sister speak Spanish fluently? — Yes, she can.",
+   "reperer": "La réponse « she can » reprend l'auxiliaire de la question.",
+   "regle_courte": "Question par inversion de CAN, sans DO.",
+   "traduction": "Ta sœur parle-t-elle couramment espagnol ? — Oui."
+  },
+  {
+   "id": "C2-Q042",
+   "regle": "C2-R04",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "I really look forward to ___ (meet) the new managing director.",
+   "reponses": [
+    "meeting"
+   ],
+   "explication": "Dans « look forward to », TO est une préposition : il faut V-ING.",
+   "phrase": "I really look forward to **meeting** the new managing director.",
+   "reperer": "« Look forward to » : TO est une préposition.",
+   "regle_courte": "TO préposition + V-ING.",
+   "traduction": "J'ai vraiment hâte de rencontrer le nouveau directeur général."
+  },
+  {
+   "id": "C2-Q043",
+   "regle": "C2-R03",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "By noon, the auditors had already ___ (write) the final report.",
+   "reponses": [
+    "written"
+   ],
+   "explication": "Après HAD, il faut V-EN. WRITE est irrégulier : write, wrote, written.",
+   "phrase": "By noon, the auditors had already **written** the final report.",
+   "reperer": "HAD : il faut un participe passé.",
+   "regle_courte": "HAD + V-EN ; write est irrégulier : write, wrote, written.",
+   "traduction": "À midi, les auditeurs avaient déjà rédigé le rapport final."
+  },
+  {
+   "id": "C2-Q044",
+   "regle": "C2-R13",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "Who ___ (call) you so late last night? — My boss, unfortunately.",
+   "reponses": [
+    "called"
+   ],
+   "explication": "WHO est sujet : ordre déclaratif, sans DO. Prétérit simple : called.",
+   "phrase": "Who **called** you so late last night? — My boss, unfortunately.",
+   "reperer": "WHO est le sujet de « call » (la réponse est le patron).",
+   "regle_courte": "Mot interrogatif sujet : ordre déclaratif, sans DO.",
+   "traduction": "Qui t'a appelé si tard hier soir ? — Mon patron, malheureusement."
+  },
+  {
+   "id": "C2-Q045",
+   "regle": "C2-R15",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "I'm invited to the charity gala tonight, ___ I?",
+   "reponses": [
+    "aren't"
+   ],
+   "explication": "Tag négatif après « I am » : aren't I (amn't n'existe pas en anglais standard).",
+   "phrase": "I'm invited to the charity gala tonight, **aren't** I?",
+   "reperer": "Phrase positive avec I am.",
+   "regle_courte": "Tag négatif de « I am » : aren't I.",
+   "traduction": "Je suis invité au gala de charité ce soir, n'est-ce pas ?"
+  },
+  {
+   "id": "C2-Q046",
+   "regle": "C2-R17",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "Nobody noticed the accounting error, ___ they?",
+   "reponses": [
+    "did"
+   ],
+   "explication": "NOBODY → they ; phrase au prétérit simple → DID ; phrase négative (nobody) → tag positif.",
+   "phrase": "Nobody noticed the accounting error, **did** they?",
+   "reperer": "NOBODY : indéfini, phrase négative, prétérit simple.",
+   "regle_courte": "Indéfini → they ; phrase négative → tag positif ; prétérit simple → DID.",
+   "traduction": "Personne n'a remarqué l'erreur comptable, si ?"
+  },
+  {
+   "id": "C2-Q047",
+   "regle": "C2-R22",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "She can't stand financial speculation, and I can't ___.",
+   "reponses": [
+    "either"
+   ],
+   "explication": "Sujet + auxiliaire + EITHER après une phrase négative (moi non plus), sans inversion.",
+   "phrase": "She can't stand financial speculation, and I can't **either**.",
+   "reperer": "Phrase négative et sujet + auxiliaire en fin, sans inversion.",
+   "regle_courte": "Sujet + auxiliaire + EITHER (moi non plus).",
+   "traduction": "Elle ne supporte pas la spéculation financière, et moi non plus."
+  },
+  {
+   "id": "C2-Q048",
+   "regle": "C2-R10",
+   "type": "trou",
+   "source": "Nouvelle",
+   "enonce": "The data ___ (must / have / be / leak) for months before anyone noticed.",
+   "reponses": [
+    "must have been leaking"
+   ],
+   "explication": "Ordre strict : modal + HAVE + -EN + BE + -ING : must have been leaking.",
+   "phrase": "The data **must have been leaking** for months before anyone noticed.",
+   "reperer": "Une déduction sur une action qui a duré (for months).",
+   "regle_courte": "Modal + HAVE + -EN + BE + -ING.",
+   "traduction": "Les données devaient fuiter depuis des mois avant que quelqu'un ne s'en aperçoive."
+  },
+  {
+   "id": "C2-Q049",
+   "regle": "C2-R09",
+   "type": "erreur",
+   "source": "Nouvelle",
+   "enonce": "The CFO didn't realised that the figures had been altered.",
+   "options": [
+    "didn't realised",
+    "that",
+    "the figures",
+    "had been altered"
+   ],
+   "reponse": 0,
+   "correction": "The CFO didn't realise that the figures had been altered.",
+   "explication": "Double marquage du temps : après DIDN'T, base verbale (realise).",
+   "phrase": "The CFO **didn't realise** that the figures had been altered.",
+   "reperer": "DIDN'T porte déjà le prétérit.",
+   "regle_courte": "Le temps n'est marqué qu'une fois : did + base verbale.",
+   "traduction": "Le directeur financier ne s'est pas rendu compte que les chiffres avaient été modifiés."
+  },
+  {
+   "id": "C2-Q050",
+   "regle": "C2-R14",
+   "type": "erreur",
+   "source": "Nouvelle",
+   "enonce": "The board doesn't never approve risky mergers.",
+   "options": [
+    "The board",
+    "doesn't never approve",
+    "risky",
+    "mergers"
+   ],
+   "reponse": 1,
+   "correction": "The board never approves risky mergers.",
+   "explication": "NEVER ne déclenche pas DO, et « doesn't never » est une double négation.",
+   "phrase": "The board **never approves** risky mergers.",
+   "reperer": "NEVER est déjà une négation.",
+   "regle_courte": "Never ne déclenche pas DO ; présent simple avec -s.",
+   "traduction": "Le conseil n'approuve jamais les fusions risquées."
+  },
+  {
+   "id": "C2-Q051",
+   "regle": "C2-R06",
+   "type": "erreur",
+   "source": "Nouvelle",
+   "enonce": "Next year, the start-up will can expand into Asia.",
+   "options": [
+    "Next year",
+    "will can expand",
+    "into",
+    "Asia"
+   ],
+   "reponse": 1,
+   "correction": "Next year, the start-up will be able to expand into Asia.",
+   "explication": "Deux modaux ne se suivent jamais : CAN devient BE ABLE TO.",
+   "phrase": "Next year, the start-up **will be able to expand** into Asia.",
+   "reperer": "Deux modaux se suivent (will + can).",
+   "regle_courte": "Un modal ne suit jamais un autre modal : CAN devient BE ABLE TO.",
+   "traduction": "L'an prochain, la start-up pourra se développer en Asie."
+  },
+  {
+   "id": "C2-Q052",
+   "regle": "C2-R07",
+   "type": "erreur",
+   "source": "Nouvelle",
+   "enonce": "I'm not sure the merger is profitable, but my partner thinks it's.",
+   "options": [
+    "I'm not sure",
+    "is profitable",
+    "my partner thinks",
+    "it's"
+   ],
+   "reponse": 3,
+   "correction": "I'm not sure the merger is profitable, but my partner thinks it is.",
+   "explication": "L'auxiliaire termine la phrase : forme pleine obligatoire.",
+   "phrase": "I'm not sure the merger is profitable, but my partner thinks it **is**.",
+   "reperer": "L'auxiliaire termine la phrase.",
+   "regle_courte": "Forme pleine obligatoire en fin de phrase.",
+   "traduction": "Je ne suis pas sûr que la fusion soit rentable, mais mon associé pense que si."
+  },
+  {
+   "id": "C2-Q053",
+   "regle": "C2-R12",
+   "type": "erreur",
+   "source": "Nouvelle",
+   "enonce": "Did the auditors were checking the accounts when the scandal broke?",
+   "options": [
+    "Did the auditors were checking",
+    "the accounts",
+    "when",
+    "the scandal broke"
+   ],
+   "reponse": 0,
+   "correction": "Were the auditors checking the accounts when the scandal broke?",
+   "explication": "DO exclut tout autre auxiliaire : avec BE + -ING, on inverse BE.",
+   "phrase": "**Were the auditors checking** the accounts when the scandal broke?",
+   "reperer": "« Checking » : une forme BE + -ING, donc pas de DO.",
+   "regle_courte": "DO exclut tout autre auxiliaire ; on inverse BE.",
+   "traduction": "Les auditeurs vérifiaient-ils les comptes quand le scandale a éclaté ?"
+  },
+  {
+   "id": "C2-Q054",
+   "regle": "C2-R17",
+   "type": "erreur",
+   "source": "Nouvelle",
+   "enonce": "Everybody has signed the contract, hasn't he?",
+   "options": [
+    "Everybody",
+    "has signed",
+    "the contract",
+    "hasn't he"
+   ],
+   "reponse": 3,
+   "correction": "Everybody has signed the contract, haven't they?",
+   "explication": "Un indéfini singulier est repris par THEY, avec un auxiliaire au pluriel.",
+   "phrase": "Everybody has signed the contract, **haven't they**?",
+   "reperer": "EVERYBODY : un indéfini singulier.",
+   "regle_courte": "Indéfini → they + auxiliaire au pluriel.",
+   "traduction": "Tout le monde a signé le contrat, n'est-ce pas ?"
+  },
+  {
+   "id": "C2-Q055",
+   "regle": "C2-R19",
+   "type": "qcm",
+   "source": "Nouvelle",
+   "enonce": "\"Look, the share price has doubled!\" \"___! I can hardly believe it.\"",
+   "options": [
+    "So it has",
+    "So has it",
+    "So it did",
+    "Neither has it"
+   ],
+   "reponse": 0,
+   "explication": "Confirmation étonnée : So + sujet + auxiliaire, sans inversion ; on reprend HAS.",
+   "phrase": "\"Look, the share price has doubled!\" \"**So it has**! I can hardly believe it.\"",
+   "reperer": "« Look! » : on constate avec surprise un fait sur le même sujet.",
+   "regle_courte": "Confirmation étonnée : So + sujet + auxiliaire, sans inversion.",
+   "traduction": "« Regarde, le cours de l'action a doublé ! » « Mais oui, c'est vrai ! Je n'en reviens pas. »",
+   "pourquoi": {
+    "So has it": "L'inversion voudrait dire « lui aussi ».",
+    "So it did": "L'auxiliaire de la phrase est HAS.",
+    "Neither has it": "Neither suit une phrase négative."
+   }
+  },
+  {
+   "id": "C2-Q056",
+   "regle": "C2-R18",
+   "type": "qcm",
+   "source": "Nouvelle",
+   "enonce": "\"I've resigned from the bank.\" \"___? Since when?\"",
+   "options": [
+    "Have you",
+    "Did you",
+    "Do you",
+    "Are you"
+   ],
+   "reponse": 0,
+   "explication": "La question de l'interlocuteur reprend l'auxiliaire de la phrase (HAVE) pour marquer la surprise.",
+   "phrase": "\"I've resigned from the bank.\" \"**Have you**? Since when?\"",
+   "reperer": "On réagit avec surprise à « I've resigned ».",
+   "regle_courte": "On reprend l'auxiliaire de la phrase (HAVE).",
+   "traduction": "« J'ai démissionné de la banque. » « Ah bon ? Depuis quand ? »",
+   "pourquoi": {
+    "Did you": "La phrase contient HAVE : on le reprend.",
+    "Do you": "Mauvais temps et mauvais auxiliaire.",
+    "Are you": "Il n'y a pas de BE dans la phrase."
+   }
+  },
+  {
+   "id": "C2-Q057",
+   "regle": "C2-R21",
+   "type": "qcm",
+   "source": "Nouvelle",
+   "enonce": "\"I find this new tax policy deeply unfair. ___?\"",
+   "options": [
+    "Don't you",
+    "Do I",
+    "Isn't it",
+    "Find you"
+   ],
+   "reponse": 0,
+   "explication": "Pour renvoyer la question (« Et toi ? »), on change de sujet : Don't YOU?",
+   "phrase": "\"I find this new tax policy deeply unfair. **Don't you**?\"",
+   "reperer": "On renvoie la question à l'interlocuteur (« Et toi ? »).",
+   "regle_courte": "Question avec changement de sujet : Don't YOU?",
+   "traduction": "« Je trouve cette nouvelle politique fiscale profondément injuste. Pas toi ? »",
+   "pourquoi": {
+    "Do I": "Le sujet doit changer : on interroge l'autre.",
+    "Isn't it": "Il n'y a pas de BE à reprendre ; on parle de l'avis de l'autre.",
+    "Find you": "Un verbe lexical ne s'inverse pas."
+   }
+  },
+  {
+   "id": "C2-Q058",
+   "regle": "C2-R23",
+   "type": "qcm",
+   "source": "Nouvelle",
+   "enonce": "In \"I'd rather stay at home tonight\", the \"'d\" stands for:",
+   "options": [
+    "would",
+    "had",
+    "did",
+    "could"
+   ],
+   "reponse": 0,
+   "explication": "'d suivi d'une base verbale ou de rather transcrit WOULD (I would rather).",
+   "phrase": "\"I**'d** (= would) rather stay at home tonight.\"",
+   "reperer": "'d est suivi de « rather » puis d'une base verbale.",
+   "regle_courte": "'d + base verbale (ou rather) = WOULD.",
+   "traduction": "Je préférerais rester à la maison ce soir.",
+   "pourquoi": {
+    "had": "« Had rather » existe mais est vieilli ; 'd + base verbale se lit would.",
+    "did": "DID ne se contracte pas devant rather.",
+    "could": "COULD ne se contracte jamais en 'd."
+   }
+  },
+  {
+   "id": "C2-Q059",
+   "regle": "C2-R08",
+   "type": "qcm",
+   "source": "Nouvelle",
+   "enonce": "Last year, the analysts predicted that the euro ___ fall below parity.",
+   "options": [
+    "would",
+    "will",
+    "shall",
+    "must"
+   ],
+   "reponse": 0,
+   "explication": "Après un verbe introducteur au prétérit (predicted), WILL passe au prétérit : WOULD.",
+   "phrase": "Last year, the analysts predicted that the euro **would** fall below parity.",
+   "reperer": "« Predicted » : le verbe introducteur est au prétérit.",
+   "regle_courte": "Concordance des temps : WILL devient WOULD.",
+   "traduction": "L'an dernier, les analystes ont prédit que l'euro passerait sous la parité.",
+   "pourquoi": {
+    "will": "Ne concorde pas avec « predicted ».",
+    "shall": "Ne concorde pas, et SHALL ne s'emploie guère qu'avec I et we.",
+    "must": "Obligation ou déduction : ce n'est pas une prévision."
+   }
+  },
+  {
+   "id": "C2-Q060",
+   "regle": "C2-R11",
+   "type": "qcm",
+   "source": "Nouvelle",
+   "enonce": "The new banking regulations ___ by Parliament next month.",
+   "options": [
+    "will be approved",
+    "will approve",
+    "will be approving",
+    "will have approve"
+   ],
+   "reponse": 0,
+   "explication": "Le complément d'agent (by Parliament) impose le passif : BE + -EN après le modal (will be approved).",
+   "phrase": "The new banking regulations **will be approved** by Parliament next month.",
+   "reperer": "« By Parliament » : complément d'agent, donc passif.",
+   "regle_courte": "Passif après un modal : modal + BE + V-EN.",
+   "traduction": "Les nouvelles règles bancaires seront approuvées par le Parlement le mois prochain.",
+   "pourquoi": {
+    "will approve": "Actif : les règles n'approuvent rien.",
+    "will be approving": "Actif en -ING, même problème.",
+    "will have approve": "HAVE exige un V-EN, et le sens est actif."
+   }
+  }
+ ]
 }

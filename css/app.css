@@ -411,3 +411,35 @@ table.xt { border-collapse: collapse; width: 100%; font-size: 14px; }
   background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px;
   font-size: 14px; z-index: 60; box-shadow: var(--shadow);
 }
+
+/* QCM — format énoncé + correction */
+.qbox { max-width: 980px; }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.qcard .qtext { font-family: var(--sans); font-size: 18px; line-height: 1.45; margin: 6px 0 14px; }
+.consigne { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+.opts { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.opt { font-size: 16px; padding: 14px 16px; border-radius: 8px; border-width: 1px; }
+.opt.good { border-width: 2px; }
+.opt.bad { border-width: 2px; }
+.corr-box { margin-top: 16px; border-left: 5px solid var(--ok); padding: 6px 0 4px 18px; }
+.corr-box.bad { border-left-color: var(--ko); }
+.verdict { font-size: 15px; }
+.verdict .vd { font-weight: 800; color: var(--ok); margin-right: 6px; }
+.corr-box.bad .vd { color: var(--ko); }
+.phrase { font-size: 19px; margin: 10px 0 14px; line-height: 1.5; }
+.phrase mark { background: #FFE600; color: #1C1F26; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+.tag-corr { font-size: 12px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; margin-right: 4px; }
+.corr-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px 20px; margin: 0 0 14px; }
+.corr-grid dt { color: var(--ink-3); font-weight: 600; }
+.corr-grid dd { margin: 0; }
+.why-title { color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
+.why { margin: 0 0 12px; padding-left: 20px; }
+.why li { margin: 6px 0; }
+.corr-foot { margin-top: 6px; }
+.corr-foot .linkbtn { color: #2457C5; font-weight: 500; text-align: left; }
+[data-theme="dark"] .corr-foot .linkbtn { color: #8FB0F5; }
+@media (max-width: 620px) {
+  .corr-grid { grid-template-columns: 1fr; gap: 2px; }
+  .corr-grid dd { margin-bottom: 8px; }
+  .opts { grid-template-columns: 1fr 1fr; }
+}

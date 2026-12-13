@@ -499,7 +499,7 @@
   }
   function startQuiz(o) {
     const qs = pickQuestions(o.pool, Math.min(o.n, o.pool.length));
-    QS = { mode: o.mode, exam: !!o.exam, chapter: o.chapter, list: qs.map(q => ({ q, order: shuffle([0, 1, 2, 3]) })), i: 0, answers: [], end: o.minutes ? now() + o.minutes * 60000 : 0 };
+    QS = { mode: o.mode, exam: !!o.exam, chapter: o.chapter, list: qs.map(q => ({ q, order: q.type === 'erreur' ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]) })), i: 0, answers: [], end: o.minutes ? now() + o.minutes * 60000 : 0 };
     if (location.hash === '#qcm-session') route(); else location.hash = '#qcm-session';
   }
   function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
@@ -508,17 +508,18 @@
     if (QS.i >= QS.list.length) return quizEnd(v);
     const { q, order } = QS.list[QS.i];
     const answered = QS.answers[QS.i];
+    const L = i => 'ABCD'[i] + ')';
     let body = '';
     if (q.type === 'trou') {
       body = `<div class="fill"><input id="fill" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse"><button class="btn primary" id="fill-ok">Valider</button></div>`;
     } else {
-      body = `<div class="opts">${order.map((k, i) => `<button class="opt" data-k="${k}"><span class="k">${'ABCD'[i]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>`;
+      body = `<div class="opts">${order.map((k, i) => `<button class="opt" data-k="${k}"><b>${L(i)}</b>&nbsp;${esc(q.options[k])}</button>`).join('')}</div>`;
     }
-    const prompt = q.type === 'erreur' ? `${esc(q.enonce)}<div class="small muted" style="font-family:var(--sans);margin-top:6px">Quel passage contient l'erreur ?</div>` : esc(q.enonce);
+    const consigne = q.type === 'erreur' ? `<div class="consigne">Une seule partie de cette phrase contient une faute. Laquelle ?</div>` : q.type === 'trou' ? `<div class="consigne">Écris le mot ou la forme qui manque.</div>` : '';
     v.innerHTML = `<div class="qbox">
       <div class="qhead"><span>${esc(QS.mode)} · question ${QS.i + 1} sur ${QS.list.length}</span><span class="timer" id="timer"></span><a class="small" href="#qcm" id="q-stop">Arrêter</a></div>
       <div class="progress"><i style="width:${Math.round(QS.i / QS.list.length * 100)}%"></i></div>
-      <div class="panel"><div class="qtype">${TYPE_LABEL[q.type]} · ${esc(q.chapitre)}</div><div class="qtext">${prompt}</div>${body}<div id="fb"></div></div>
+      <div class="qcard"><div class="qtype">${TYPE_LABEL[q.type]} · ${esc(q.chapitre)}</div>${consigne}<div class="qtext"><b>${QS.i + 1}.</b> ${esc(q.enonce)}</div>${body}<div id="fb"></div></div>
     </div>`;
     if (QS.end) {
       stopTimer();
@@ -537,12 +538,21 @@
     const finish = ok => {
       QS.answers[QS.i] = ok;
       recordAnswer(q, ok);
-      const good = q.type === 'trou' ? q.reponses[0] : q.options[q.reponse];
-      $('#fb', v).innerHTML = `<div class="feedback ${ok ? 'good' : 'bad'}">
-        <b class="v">${ok ? 'Bonne réponse.' : 'Réponse attendue : ' + esc(good)}</b>
-        ${q.correction ? `<div class="corr">${esc(q.correction)}</div>` : ''}
-        <div>${esc(q.explication)}</div>
-        <div class="row" style="margin-top:10px"><button class="linkbtn" id="see-rule">Voir la règle</button><span class="spacer"></span><button class="btn primary" id="next">${QS.i + 1 < QS.list.length ? 'Question suivante' : 'Voir le résultat'}</button></div></div>`;
+      const pos = k => order.indexOf(k);
+      const hl = esc(q.phrase || '').replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
+      const r = D.rules[q.regle];
+      let head;
+      if (q.type === 'trou') head = `Bonne réponse : <b>${esc(q.reponses[0])}</b>`;
+      else if (q.type === 'erreur') head = `Partie fautive : <b>${L(pos(q.reponse))} ${esc(q.options[q.reponse])}</b>`;
+      else head = `Bonne réponse : <b>${L(pos(q.reponse))} ${esc(q.options[q.reponse])}</b>`;
+      const rows = [['Ce qu\'il fallait repérer', q.reperer], ['La règle', q.regle_courte], ['Traduction', q.traduction]].filter(x => x[1]);
+      const others = q.type === 'qcm' && q.pourquoi ? order.filter(k => k !== q.reponse).map(k => `<li><b>${L(pos(k))} ${esc(q.options[k])}</b> : ${esc(q.pourquoi[q.options[k]] || '')}</li>`).join('') : '';
+      $('#fb', v).innerHTML = `<div class="corr-box ${ok ? 'good' : 'bad'}">
+        <div class="verdict"><span class="vd">${ok ? 'Juste' : 'Faux'}</span> ${head}</div>
+        ${hl ? `<div class="phrase">${q.type === 'erreur' ? '<span class="tag-corr">Phrase corrigée</span> ' : ''}${hl}</div>` : ''}
+        <dl class="corr-grid">${rows.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+        ${others ? `<div class="why-title">Pourquoi pas les autres</div><ul class="why">${others}</ul>` : ''}
+        <div class="row corr-foot"><button class="linkbtn" id="see-rule">Revoir la règle : Ch. ${esc(String(q.chapitre).slice(1))} · ${esc(r ? r.intitule : '')}</button><span class="spacer"></span><button class="btn primary" id="next">${QS.i + 1 < QS.list.length ? 'Question suivante' : 'Voir le résultat'}</button></div></div>`;
       $('#see-rule', v).addEventListener('click', () => openRule(q.regle));
       $('#next', v).addEventListener('click', () => { QS.i++; viewQuiz(v); window.scrollTo(0, 0); });
       $('#next', v).focus();
