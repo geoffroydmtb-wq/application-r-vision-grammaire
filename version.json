@@ -1,10 +1,9 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "date": "2026-12-13",
   "notes": [
-    "Mode « Parcourir » dans Cartes : toutes les règles d'un chapitre, à dérouler une par une",
-    "Transitions fluides et pastille de verre dans la barre d'onglets",
-    "Version de l'app visible dans Réglages et alerte de mise à jour à l'ouverture",
-    "Couleur des titres des blocs dans Réglages"
+    "La taille du texte s'applique aux cartes, aux QCM, à Express et à Parcourir",
+    "Nouveau thème « Perso » qui garde tes propres couleurs",
+    "Couleurs GMZ revues : règle en rouge, explication gris clair, erreur à éviter en orange"
   ]
 }

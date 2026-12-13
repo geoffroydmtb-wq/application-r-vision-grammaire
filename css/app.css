@@ -593,3 +593,20 @@ details.blk > summary svg, .acc .chev { transition: transform .3s cubic-bezier(.
 .upd-notes li + li { margin-top: 6px; }
 .modal.center .sheet { max-width: 420px; }
 @media (min-width: 900px) { #fc-mode { max-width: 420px; } }
+
+/* Taille du texte réglable (Réglages) : cartes, questions, express, parcourir */
+.card-q h2 { font-size: calc(var(--card-font) * 1.85); }
+@media (min-width: 900px) { .card-q h2 { font-size: calc(var(--card-font) * 2.1); } }
+.qcard .q { font-size: calc(var(--card-font) * 1.3); }
+.qcard .k, .qcard .cons { font-size: calc(var(--card-font) * .94); }
+.opt, .fill input { font-size: calc(var(--card-font) * 1.12); }
+.fb { font-size: var(--card-font); }
+.fb .ans, .fb .ph { font-size: calc(var(--card-font) * 1.06); }
+.fb .v { font-size: calc(var(--card-font) * 1.3); }
+.tint { font-size: var(--card-font); }
+.tint .lab { font-size: calc(var(--card-font) * .88); }
+.xi h3, .acc > summary { font-size: calc(var(--card-font) * 1.1); }
+.xi .f, .xi .e, .xi .p, .reveal { font-size: var(--card-font); }
+.fs-sample { flex-basis: 100%; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--hair); font-size: var(--card-font); line-height: 1.45; transition: font-size .2s ease; }
+.seg.presets button { font-size: 14px; padding: 10px 2px; }
+@media (max-width: 420px) { .seg.presets button { font-size: 13px; } }

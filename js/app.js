@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.4.0';
+  const APP_VERSION = '1.4.1';
   const APP_DATE = '13 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -91,10 +91,14 @@
   const TITLE_COLORS = ['#2F5BEA', '#D23A2E', '#1C8545', '#D26A16', '#7A3FD1', '#0E8A8A'];
   const PRESETS = {
     'Défaut': { regle: '#E3DBFB', explication: '#FFFFFF', exemples: '#D3EBD6', erreurs: '#F8D3CC', piege: '#EEF0B3', declencheurs: '#D3E3FA' },
-    'GMZ': { regle: '#FFE5E5', explication: '#FFFFFF', exemples: '#CFE2F3', erreurs: '#FFE5E5', piege: '#FFF2CC', declencheurs: '#E4F3E6' },
+    'GMZ': { regle: '#FFD9D9', explication: '#F2F2F2', exemples: '#CFE2F3', erreurs: '#FFE2C6', piege: '#FFF2CC', declencheurs: '#E4F3E6' },
     'Pastel': { regle: '#EEE8FB', explication: '#F8F6F1', exemples: '#E6F2E8', erreurs: '#FBE7E2', piege: '#F6F3DA', declencheurs: '#E5EEFB' },
     'Contraste': { regle: '#C7B5FF', explication: '#FFFFFF', exemples: '#A6DBB1', erreurs: '#F5AA9E', piege: '#E2E676', declencheurs: '#A6C6F6' }
   };
+  // Couleur des titres imposée par certains thèmes (sinon couleur par défaut).
+  const PRESET_TITLES = { 'GMZ': { regle: '#D23A2E', erreurs: '#D26A16' } };
+  const PRESET_NAMES = ['Défaut', 'GMZ', 'Pastel', 'Contraste', 'Perso'];
+  const snapshot = blocks => { const o = {}; blocks.forEach(b => { o[b.key] = { fill: b.fill, title: b.title || null }; }); return o; };
   const BLOCKS = [
     { key: 'regle', label: 'Règle', collapsed: false, hidden: false },
     { key: 'explication', label: 'Explication', collapsed: false, hidden: false },
@@ -115,6 +119,7 @@
     s = s || {};
     s.srs = s.srs || {}; s.q = s.q || {}; s.err = s.err || {}; s.daily = s.daily || {};
     if (!s.settings || s.settings.v !== 2) s.settings = defaultSettings();
+    if (!s.settings.custom) s.settings.custom = snapshot(s.settings.blocks);
     return s;
   }
   let S = load();
@@ -122,7 +127,9 @@
 
   /* ---------- Thème ---------- */
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyFont() { document.documentElement.style.setProperty('--card-font', (S.settings.fontSize || 16) + 'px'); }
   function applyTheme() {
+    applyFont();
     const t = S.settings.theme === 'light' || S.settings.theme === 'dark' ? S.settings.theme : (mq.matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = t;
   }
@@ -309,7 +316,7 @@
     if (b.collapsed) return `<details class="${cls}"${st}><summary>${lab}${icon('down')}</summary><div class="dc"><div class="dci">${body}</div></div></details>`;
     return `<div class="${cls}"${st}><div class="lab${tc}">${esc(b.label)}${count ? ` <span class="cnt" style="color:var(--ink-3);font-weight:400">${count}</span>` : ''}</div>${body}</div>`;
   }
-  const blocksHTML = (r, cols) => `<div class="blocks${cols ? ' cols' : ''}" style="--card-font:${S.settings.fontSize}px">${S.settings.blocks.filter(b => !b.hidden).map(b => blockHTML(b, r)).join('')}</div>`;
+  const blocksHTML = (r, cols) => `<div class="blocks${cols ? ' cols' : ''}">${S.settings.blocks.filter(b => !b.hidden).map(b => blockHTML(b, r)).join('')}</div>`;
   function openRule(id) {
     const r = D.rules[id];
     if (!r) return;
@@ -793,7 +800,8 @@
       <div class="section-label" style="margin-top:4px">Style des blocs</div>
       ${seg('s-style', [['glass', 'Verre'], ['flat', 'Aplats de couleur']], st.style)}
       <div class="section-label">Thème prêt</div>
-      ${seg('s-preset', Object.keys(PRESETS).map(p => [p, p]), st.preset)}
+      ${seg('s-preset', PRESET_NAMES.map(p => [p, p]), st.preset, 'presets')}
+      <p class="note" style="margin-top:8px">« Perso » garde tes propres couleurs : toute couleur que tu changes dans un bloc y est enregistrée.</p>
       <div class="section-label">Blocs de la carte</div>
       <div class="glass sgroup" id="blocks">${st.blocks.map((b, i) => `<div class="bitem${openBlock === b.key ? ' open' : ''}" data-i="${i}">
         <button class="bhead"><span class="bchip" style="background:${st.style === 'flat' ? esc(b.fill) : 'var(--glass-2)'};color:${b.title ? esc(b.title) : st.style === 'flat' ? '#14161F' : 'var(--ink)'}">${esc(b.label)}</span><span class="bstate">${state(b)}</span>${icon('right', 'chev')}</button>
@@ -809,7 +817,8 @@
       <div class="section-label">Application</div>
       <div class="glass sgroup">
         <div class="srow"><span class="lbl">Thème</span>${seg('s-theme', [['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Auto']], st.theme, 'sm')}</div>
-        <div class="srow" style="flex-wrap:wrap"><span class="lbl">Taille du texte</span><b id="fsv" style="font-weight:500">${st.fontSize} px</b><input type="range" id="s-fs" min="13" max="22" value="${st.fontSize}" aria-label="Taille du texte"></div>
+        <div class="srow" style="flex-wrap:wrap"><span class="lbl">Taille du texte</span><b id="fsv" style="font-weight:500">${st.fontSize} px</b><input type="range" id="s-fs" min="13" max="22" value="${st.fontSize}" aria-label="Taille du texte">
+          <div class="fs-sample">Un auxiliaire fait sa négation avec NOT seul, sans DO.</div></div>
         <div class="srow"><span class="lbl">Nouvelles cartes par jour</span><div class="stepper"><button data-np="-5" aria-label="Moins">−</button><b id="npv">${st.newPerDay}</b><button data-np="5" aria-label="Plus">+</button></div></div>
       </div>
       <div class="section-label">Ma progression</div>
@@ -834,16 +843,18 @@
     $$('#s-style button', v).forEach(b => b.addEventListener('click', () => { st.style = b.dataset.v; save(); rerender(); }));
     $$('#s-preset button', v).forEach(b => b.addEventListener('click', () => {
       st.preset = b.dataset.v; st.style = 'flat';
-      st.blocks.forEach(x => { x.fill = PRESETS[st.preset][x.key]; });
+      if (st.preset === 'Perso') st.blocks.forEach(x => { const c = st.custom[x.key] || {}; x.fill = c.fill || PRESETS['Défaut'][x.key]; x.title = c.title || null; });
+      else st.blocks.forEach(x => { x.fill = PRESETS[st.preset][x.key]; x.title = (PRESET_TITLES[st.preset] || {})[x.key] || null; });
       save(); rerender();
     }));
     $$('#blocks .bitem', v).forEach(row => {
       const b = st.blocks[+row.dataset.i];
       $('.bhead', row).addEventListener('click', () => { openBlock = openBlock === b.key ? null : b.key; rerender(); });
-      $$('[data-fill]', row).forEach(sw => sw.addEventListener('click', () => { b.fill = sw.dataset.fill; st.style = 'flat'; save(); rerender(); }));
-      const ci = $('input[type=color]:not([data-tcustom])', row); if (ci) ci.addEventListener('change', () => { b.fill = ci.value.toUpperCase(); st.style = 'flat'; save(); rerender(); });
-      $$('[data-title]', row).forEach(sw => sw.addEventListener('click', () => { b.title = sw.dataset.title || null; save(); rerender(); }));
-      const tci = $('input[data-tcustom]', row); if (tci) tci.addEventListener('change', () => { b.title = tci.value.toUpperCase(); save(); rerender(); });
+      const toPerso = () => { st.preset = 'Perso'; st.custom = snapshot(st.blocks); save(); rerender(); };
+      $$('[data-fill]', row).forEach(sw => sw.addEventListener('click', () => { b.fill = sw.dataset.fill; st.style = 'flat'; toPerso(); }));
+      const ci = $('input[type=color]:not([data-tcustom])', row); if (ci) ci.addEventListener('change', () => { b.fill = ci.value.toUpperCase(); st.style = 'flat'; toPerso(); });
+      $$('[data-title]', row).forEach(sw => sw.addEventListener('click', () => { b.title = sw.dataset.title || null; toPerso(); }));
+      const tci = $('input[data-tcustom]', row); if (tci) tci.addEventListener('change', () => { b.title = tci.value.toUpperCase(); toPerso(); });
       $$('input[data-f]', row).forEach(t => t.addEventListener('change', () => {
         if (t.dataset.f === 'collapsed') b.collapsed = t.checked; else b.hidden = !t.checked;
         save(); rerender();
@@ -861,7 +872,7 @@
     $('#s-fs', v).addEventListener('input', e => {
       st.fontSize = +e.target.value; save();
       $('#fsv', v).textContent = st.fontSize + ' px';
-      const bl = $('.prev .blocks', v); if (bl) bl.style.setProperty('--card-font', st.fontSize + 'px');
+      applyFont();
     });
     $$('[data-np]', v).forEach(b => b.addEventListener('click', () => { st.newPerDay = Math.max(5, Math.min(200, st.newPerDay + (+b.dataset.np))); save(); $('#npv', v).textContent = st.newPerDay; }));
     $('#s-exp', v).addEventListener('click', () => {
@@ -882,7 +893,7 @@
       };
       rd.readAsText(f);
     });
-    $('#s-reset-look', v).addEventListener('click', () => { S.settings = defaultSettings(); save(); applyTheme(); openBlock = null; rerender(); toast('Apparence réinitialisée'); });
+    $('#s-reset-look', v).addEventListener('click', () => { S.settings = defaultSettings(); S.settings.custom = snapshot(S.settings.blocks); save(); applyTheme(); openBlock = null; rerender(); toast('Apparence réinitialisée'); });
     $('#s-reset-all', v).addEventListener('click', () => {
       const b = $('#s-reset-all', v);
       if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = 'Toucher encore pour tout effacer'; return; }
