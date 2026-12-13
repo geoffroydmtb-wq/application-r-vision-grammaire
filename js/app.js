@@ -3,6 +3,10 @@
 (function () {
   'use strict';
 
+  /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
+  const APP_VERSION = '1.4.0';
+  const APP_DATE = '13 décembre 2026';
+
   /* ---------- Utilitaires ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -30,6 +34,49 @@
   const logo = size => `<div class="logo" style="width:${size}px;height:${size}px"><div class="pane"></div><b style="font-size:${Math.round(size * 0.5)}px">G</b><small style="font-size:${Math.max(4, Math.round(size * 0.092))}px">GMZ</small></div>`;
   const markG = '<span class="mark-g">G<small>GMZ</small></span>';
   const pageTitle = (t, act) => `<div class="page-title">${markG}<h1>${esc(t)}</h1>${act ? `<div class="act">${act}</div>` : ''}</div>`;
+
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Fondu enchaîné natif (View Transitions) quand le navigateur le permet.
+  function withVT(fn) {
+    if (document.startViewTransition && !reduced()) document.startViewTransition(fn);
+    else fn();
+  }
+  // Entrée douce du contenu d'une page.
+  function animateIn(el) {
+    if (!el || reduced()) return;
+    el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+    clearTimeout(el._enterT);
+    el._enterT = setTimeout(() => el.classList.remove('enter'), 800);
+  }
+  // Ouverture et fermeture animées des blocs dépliables (<details> avec .dc).
+  function smoothDetails(root) {
+    $$('details', root).forEach(d => {
+      if (d.dataset.smooth) return;
+      d.dataset.smooth = '1';
+      const sum = $('summary', d), dc = $(':scope > .dc', d);
+      if (!sum || !dc) return;
+      sum.addEventListener('click', e => {
+        e.preventDefault();
+        if (reduced()) { d.open = !d.open; return; }
+        if (d.dataset.busy) return;
+        d.dataset.busy = '1';
+        const ease = 'cubic-bezier(.25,.8,.25,1)';
+        if (!d.open) {
+          d.open = true;
+          const h = dc.scrollHeight;
+          dc.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 320, easing: ease }).onfinish = () => { delete d.dataset.busy; };
+        } else {
+          const h = dc.scrollHeight;
+          dc.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: ease }).onfinish = () => { d.open = false; delete d.dataset.busy; };
+        }
+      });
+    });
+  }
+  function setOpen(d, open) {
+    if (d.open === open) return;
+    const sum = $('summary', d);
+    if (sum && d.dataset.smooth) sum.click(); else d.open = open;
+  }
 
   function toast(msg) {
     const t = document.createElement('div');
@@ -186,20 +233,52 @@
   /* ---------- Navigation ---------- */
   const TABS = [['fiches', 'Fiches'], ['flashcards', 'Cartes'], ['express', 'Express'], ['qcm', 'QCM'], ['erreurs', 'Erreurs'], ['reglages', 'Réglages']];
   function buildNav() {
-    $('#side').innerHTML = `<div class="brand">${logo(48)}<div class="nm"><b>Grammaire</b><span>anglaise</span></div></div>` +
-      TABS.map(([k, l]) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${l}</span>${k === 'erreurs' ? '<span class="n"></span>' : ''}</a>`).join('');
-    $('#tabbar').innerHTML = TABS.map(([k, l]) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${l}${k === 'erreurs' ? '<span class="n"></span>' : ''}</span></a>`).join('');
+    $('#side').innerHTML = `<div class="brand">${logo(48)}<div class="nm"><b>Grammaire</b><span>anglaise</span></div></div><div class="nav-links"><span class="pill" aria-hidden="true"></span>` +
+      TABS.map(([k, l]) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${l}</span>${k === 'erreurs' ? '<span class="n"></span>' : ''}</a>`).join('') + '</div>';
+    $('#tabbar').innerHTML = '<span class="pill" aria-hidden="true"></span>' + TABS.map(([k, l]) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${l}${k === 'erreurs' ? '<span class="n"></span>' : ''}</span></a>`).join('');
+    window.addEventListener('resize', () => placePills(false));
+  }
+  let curTab = null;
+  // Pastille de verre qui glisse sous l'onglet actif, avec un léger étirement « liquide ».
+  function placePills(animate) {
+    [['#tabbar', 'x'], ['#side .nav-links', 'y']].forEach(([sel, axis]) => {
+      const box = $(sel); if (!box) return;
+      const pill = $('.pill', box), a = $('a.active', box);
+      if (!pill || !a || !a.offsetWidth) { if (pill) pill.style.opacity = a ? pill.style.opacity : '0'; return; }
+      const x = a.offsetLeft, y = a.offsetTop, w = a.offsetWidth, h = a.offsetHeight;
+      const from = pill.dataset.pos ? JSON.parse(pill.dataset.pos) : null;
+      pill.style.width = w + 'px'; pill.style.height = h + 'px';
+      pill.style.transform = `translate(${x}px, ${y}px)`;
+      pill.style.opacity = '1';
+      pill.dataset.pos = JSON.stringify({ x, y });
+      if (animate && from && !reduced() && (from.x !== x || from.y !== y)) {
+        const mx = (from.x + x) / 2, my = (from.y + y) / 2;
+        const squish = axis === 'x' ? 'scale(1.22, .86)' : 'scale(.96, 1.18)';
+        pill.animate([
+          { transform: `translate(${from.x}px, ${from.y}px)` },
+          { transform: `translate(${mx}px, ${my}px) ${squish}`, offset: 0.45 },
+          { transform: `translate(${x}px, ${y}px)` }
+        ], { duration: 520, easing: 'cubic-bezier(.3,.85,.3,1)' });
+      }
+    });
   }
   function updateNav(tab) {
     const n = errCount();
     $$('.n').forEach(x => { x.textContent = n ? ' ' + n : ''; });
-    if (tab) $$('[data-tab]').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
+    if (tab) {
+      $$('[data-tab]').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
+      const changed = curTab !== tab;
+      curTab = tab;
+      requestAnimationFrame(() => placePills(changed));
+    }
   }
 
   /* ---------- Feuille modale ---------- */
-  function openSheet(html, onReady) {
+  function openSheet(html, onReady, center) {
     $('#sheet').innerHTML = html;
+    $('#modal').classList.toggle('center', !!center);
     $('#modal').hidden = false;
+    $('#modal').classList.remove('show'); void $('#modal').offsetWidth; $('#modal').classList.add('show');
     const c = $('#sheet .js-close'); if (c) c.addEventListener('click', closeSheet);
     if (onReady) onReady($('#sheet'));
   }
@@ -227,7 +306,7 @@
     }
     const tc = b.title ? ` tc" style="--tc:${esc(b.title)}` : '';
     const lab = `<span class="lab${tc}">${esc(b.label)}${count ? ` <span class="cnt">${count}</span>` : ''}</span>`;
-    if (b.collapsed) return `<details class="${cls}"${st}><summary>${lab}${icon('down')}</summary>${body}</details>`;
+    if (b.collapsed) return `<details class="${cls}"${st}><summary>${lab}${icon('down')}</summary><div class="dc"><div class="dci">${body}</div></div></details>`;
     return `<div class="${cls}"${st}><div class="lab${tc}">${esc(b.label)}${count ? ` <span class="cnt" style="color:var(--ink-3);font-weight:400">${count}</span>` : ''}</div>${body}</div>`;
   }
   const blocksHTML = (r, cols) => `<div class="blocks${cols ? ' cols' : ''}" style="--card-font:${S.settings.fontSize}px">${S.settings.blocks.filter(b => !b.hidden).map(b => blockHTML(b, r)).join('')}</div>`;
@@ -236,8 +315,14 @@
     if (!r) return;
     const c = chap(r.chapitre);
     openSheet(`${sheetHead(chapLabel(r.chapitre))}<div class="card-q"><h2>${esc(r.intitule)}</h2></div>${blocksHTML(r, false)}${c && c.fiche ? `<a class="btn glassy block" style="margin-top:16px" href="#fiche-${c.id}">Ouvrir la fiche du chapitre ${c.numero}</a>` : ''}`,
-      sh => $$('a', sh).forEach(a => a.addEventListener('click', closeSheet)));
+      sh => { $$('a', sh).forEach(a => a.addEventListener('click', closeSheet)); smoothDetails(sh); });
   }
+
+  // Contrôle segmenté : la pastille porte un nom de transition pour glisser d'une option à l'autre.
+  const seg = (id, opts, cur, cls) => {
+    const i = Math.max(0, opts.findIndex(o => o[0] === cur));
+    return `<div class="seg${cls ? ' ' + cls : ''}" id="${id}" style="--n:${opts.length}"><span class="thumb" style="grid-column:${i + 1};view-transition-name:thumb-${id}"></span>${opts.map(([val, l], k) => `<button data-v="${val}" class="${val === cur ? 'on' : ''}" style="grid-column:${k + 1}">${l}</button>`).join('')}</div>`;
+  };
 
   /* =========================================================
      FICHES
@@ -336,28 +421,50 @@
      CARTES (flashcards)
      ========================================================= */
   let fcSel = null, FS = null;
+  let fcMode = 'reviser';
   function viewFlashHome(v) {
     const chs = ruleChaps();
     if (!fcSel) fcSel = chs.map(c => c.id);
     const cur = fcSel.length === 1 ? fcSel[0] : 'all';
     const st = cardStats(fcSel);
     const can = st.due + st.newToday > 0;
-    v.innerHTML = `${pageTitle('Cartes')}
-      <div class="section-label" style="margin-top:6px">Chapitre</div>
-      <div class="select"><select id="fc-ch">${chs.length > 1 ? `<option value="all"${cur === 'all' ? ' selected' : ''}>Tous les chapitres</option>` : ''}${chs.map(c => `<option value="${c.id}"${cur === c.id ? ' selected' : ''}>${esc(chapLabel(c.id))}</option>`).join('')}</select></div>
-      <div class="glass list" style="margin-top:14px">
-        <div class="li"><span class="grow t">À revoir aujourd'hui</span><span class="val"><b>${st.due}</b></span></div>
-        <div class="li"><span class="grow t">Nouvelles du jour</span><span class="val"><b>${st.newToday}</b> sur ${st.fresh}</span></div>
-        <div class="li"><span class="grow t">Règles apprises</span><span class="val"><b>${st.learned}</b> sur ${st.total}</span></div>
-      </div>
-      <div class="stack" style="margin-top:16px">
-        <button class="btn blue block" id="fc-go"${can ? '' : ' disabled'}>${can ? 'Commencer la séance' : 'Rien à revoir pour l’instant'}</button>
-        <button class="btn glassy block" id="fc-all">Revoir tout ${fcSel.length === 1 ? 'le chapitre' : 'le programme'}</button>
-      </div>
-      <p class="note">Une carte que tu connais revient de plus en plus tard. Une carte ratée revient dans la séance.</p>`;
-    $('#fc-ch', v).addEventListener('change', e => { fcSel = e.target.value === 'all' ? chs.map(c => c.id) : [e.target.value]; viewFlashHome(v); });
-    $('#fc-go', v).addEventListener('click', () => startFlash(false));
-    $('#fc-all', v).addEventListener('click', () => startFlash(true));
+    const top = `${pageTitle('Cartes')}
+      ${seg('fc-mode', [['reviser', 'Réviser'], ['parcourir', 'Parcourir']], fcMode)}
+      <div class="section-label">Chapitre</div>
+      <div class="select"><select id="fc-ch">${chs.length > 1 ? `<option value="all"${cur === 'all' ? ' selected' : ''}>Tous les chapitres</option>` : ''}${chs.map(c => `<option value="${c.id}"${cur === c.id ? ' selected' : ''}>${esc(chapLabel(c.id))}</option>`).join('')}</select></div>`;
+    if (fcMode === 'parcourir') {
+      const groups = fcSel.map(id => ({ id, rules: D.regles[id] || [] }));
+      v.innerHTML = `${top}
+        <div class="row-btns"><button class="btn glassy sm" id="open-all">Tout ouvrir</button><button class="btn glassy sm" id="close-all">Tout fermer</button></div>
+        ${groups.map(g => `${groups.length > 1 ? `<div class="section-label">${esc(chapLabel(g.id))}</div>` : ''}
+          <div class="glass list browse">${g.rules.map((r, i) => `<details class="acc">
+            <summary><span class="num">${i + 1}</span><span class="grow">${esc(r.intitule)}</span>${icon('down', 'chev')}</summary>
+            <div class="dc"><div class="dci">${blocksHTML(r, false)}</div></div></details>`).join('')}</div>`).join('')}
+        <p class="note">Touche une règle pour dérouler sa carte. Ce mode ne compte pas dans la répétition espacée.</p>`;
+      smoothDetails(v);
+      $('#open-all', v).addEventListener('click', () => $$('details.acc', v).forEach((d, i) => setTimeout(() => setOpen(d, true), i * 40)));
+      $('#close-all', v).addEventListener('click', () => $$('details.acc', v).forEach(d => setOpen(d, false)));
+    } else {
+      v.innerHTML = `${top}
+        <div class="glass list" style="margin-top:14px">
+          <div class="li"><span class="grow t">À revoir aujourd'hui</span><span class="val"><b>${st.due}</b></span></div>
+          <div class="li"><span class="grow t">Nouvelles du jour</span><span class="val"><b>${st.newToday}</b> sur ${st.fresh}</span></div>
+          <div class="li"><span class="grow t">Règles apprises</span><span class="val"><b>${st.learned}</b> sur ${st.total}</span></div>
+        </div>
+        <div class="stack" style="margin-top:16px">
+          <button class="btn blue block" id="fc-go"${can ? '' : ' disabled'}>${can ? 'Commencer la séance' : 'Rien à revoir pour l’instant'}</button>
+          <button class="btn glassy block" id="fc-all">Revoir tout ${fcSel.length === 1 ? 'le chapitre' : 'le programme'}</button>
+        </div>
+        <p class="note">Une carte que tu connais revient de plus en plus tard. Une carte ratée revient dans la séance.</p>`;
+      $('#fc-go', v).addEventListener('click', () => startFlash(false));
+      $('#fc-all', v).addEventListener('click', () => startFlash(true));
+    }
+    $$('#fc-mode button', v).forEach(b => b.addEventListener('click', () => {
+      if (fcMode === b.dataset.v) return;
+      fcMode = b.dataset.v;
+      withVT(() => { viewFlashHome(v); });
+    }));
+    $('#fc-ch', v).addEventListener('change', e => { fcSel = e.target.value === 'all' ? chs.map(c => c.id) : [e.target.value]; withVT(() => viewFlashHome(v)); });
   }
   function startFlash(all) {
     const rules = allRules(fcSel);
@@ -379,12 +486,14 @@
     if (!FS.queue.length) return flashEnd(v);
     const id = FS.queue[0];
     const r = D.rules[id];
+    animateIn(v);
     v.innerHTML = `${sessHead(`Carte ${FS.done + 1} sur ${FS.total}`, FS.done / FS.total * 100, '#flashcards')}
       <div class="card-q"><div class="k">Chapitre ${chapNum(r.chapitre)}, ${esc(chap(r.chapitre).titre)}</div><h2>${esc(r.intitule)}</h2></div>
       <div id="fc-body"></div>
       <div class="dock" id="fc-dock"><button class="btn blue block" id="flip">Afficher la réponse</button></div>`;
     $('#flip', v).addEventListener('click', () => {
       $('#fc-body', v).innerHTML = blocksHTML(r, true);
+      smoothDetails($('#fc-body', v)); animateIn($('#fc-body', v));
       $('#fc-dock', v).innerHTML = `<div class="glass rate">${[['r1', 'À revoir', 1], ['r2', 'Difficile', 2], ['r3', 'Bien', 3], ['r4', 'Facile', 4]].map(([c, l, g]) => `<button class="${c}" data-g="${g}">${l}<small>${nextLabel(id, g)}</small></button>`).join('')}</div>`;
       $$('.rate button', v).forEach(b => b.addEventListener('click', () => {
         const g = +b.dataset.g;
@@ -544,6 +653,7 @@
     const answer = q.type === 'trou'
       ? `<div class="fill"><input id="fill" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse" aria-label="Ta réponse"><button class="btn blue" id="fill-ok">Valider</button></div>`
       : `<div class="opts${q.type === 'erreur' ? ' erreur' : ''}">${order.map(k => `<button class="opt" data-k="${k}"><span>${esc(q.options[k])}</span></button>`).join('')}</div>`;
+    animateIn(v);
     v.innerHTML = `${sessHead(label, QS.i / QS.list.length * 100, '#qcm', QS.end ? '<span class="timer" id="timer"></span>' : '')}
       <div class="qwrap no-fb" id="qwrap">
         <div><div class="glass qcard"><div class="k">${esc(QS.label)}</div><div class="q">${esc(quote(q.enonce))}</div>${cons ? `<div class="cons">${cons}</div>` : ''}</div>${answer}<div id="next-slot"></div></div>
@@ -570,6 +680,7 @@
       const hl = esc(q.phrase || '').replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
       const others = q.type === 'qcm' && q.pourquoi ? order.filter(k => k !== q.reponse).map(k => `<p><b>${esc(q.options[k])}</b> : ${esc(q.pourquoi[q.options[k]] || '')}</p>`).join('') : '';
       $('#qwrap', v).classList.remove('no-fb');
+      $('#fb-slot', v).classList.add('pop');
       $('#fb-slot', v).innerHTML = `<div class="glass fb">
         <div class="v ${ok ? 'ok' : 'ko'}">${ok ? 'Juste' : 'Faux'}</div>
         <div class="ans">${q.type === 'erreur' ? 'La partie fautive est' : 'La bonne réponse est'} <mark>${esc(good)}</mark>.</div>
@@ -678,7 +789,6 @@
     const st = S.settings;
     const sample = allRules()[0];
     const state = b => b.hidden ? 'Masqué' : b.collapsed ? 'Replié' : 'Ouvert';
-    const seg = (id, opts, cur, cls) => `<div class="seg${cls ? ' ' + cls : ''}" id="${id}">${opts.map(([val, l]) => `<button data-v="${val}" class="${val === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     v.innerHTML = `${pageTitle('Réglages')}<div class="set-cols"><div>
       <div class="section-label" style="margin-top:4px">Style des blocs</div>
       ${seg('s-style', [['glass', 'Verre'], ['flat', 'Aplats de couleur']], st.style)}
@@ -710,9 +820,17 @@
         <button class="rd" id="s-reset-all">Effacer la progression</button>
       </div>
       <p class="note">La progression reste sur cet appareil tant que tu ne l'exportes pas.</p>
+      <div class="section-label">À propos</div>
+      <div class="glass sgroup">
+        <div class="srow"><span class="lbl">Version</span><b style="font-weight:600">${APP_VERSION}</b></div>
+        <div class="srow"><span class="lbl">Publiée le</span><span style="color:var(--ink-2)">${APP_DATE}</span></div>
+        <div class="srow"><span class="lbl">Mises à jour</span><button class="btn soft" id="s-upd">Vérifier</button></div>
+      </div>
     </div>
     <div class="prev"><div class="section-label" style="margin-top:4px">Aperçu</div>${sample ? `<div class="card-q"><h2 style="font-size:24px">${esc(sample.intitule)}</h2></div>${blocksHTML(sample, false)}` : ''}</div></div>`;
-    const rerender = () => { const y = window.scrollY; viewReglages(v); window.scrollTo(0, y); };
+    const rerender = () => withVT(() => { const y = window.scrollY; viewReglages(v); window.scrollTo(0, y); });
+    smoothDetails($('.prev', v));
+    $('#s-upd', v).addEventListener('click', () => checkUpdate(true));
     $$('#s-style button', v).forEach(b => b.addEventListener('click', () => { st.style = b.dataset.v; save(); rerender(); }));
     $$('#s-preset button', v).forEach(b => b.addEventListener('click', () => {
       st.preset = b.dataset.v; st.style = 'flat';
@@ -736,7 +854,10 @@
         save(); rerender();
       }));
     });
-    $$('#s-theme button', v).forEach(b => b.addEventListener('click', () => { st.theme = b.dataset.v; save(); applyTheme(); rerender(); }));
+    $$('#s-theme button', v).forEach(b => b.addEventListener('click', () => {
+      st.theme = b.dataset.v; save();
+      withVT(() => { applyTheme(); const y = window.scrollY; viewReglages(v); window.scrollTo(0, y); });
+    }));
     $('#s-fs', v).addEventListener('input', e => {
       st.fontSize = +e.target.value; save();
       $('#fsv', v).textContent = st.fontSize + ' px';
@@ -769,6 +890,46 @@
     });
   }
 
+  /* ---------- Mises à jour ---------- */
+  const newer = (a, b) => {
+    const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); }
+    return false;
+  };
+  let lastCheck = 0;
+  async function checkUpdate(manual) {
+    lastCheck = now();
+    let info = null;
+    try { const r = await fetch('version.json?t=' + now(), { cache: 'no-store' }); if (r.ok) info = await r.json(); } catch (e) { info = null; }
+    if (!info) { if (manual) toast('Impossible de vérifier pour l’instant'); return; }
+    if (newer(info.version, APP_VERSION)) {
+      let skipped = null;
+      try { skipped = sessionStorage.getItem('gmz-skip'); } catch (e) { /* rien */ }
+      if (!manual && skipped === info.version) return;
+      showUpdate(info);
+    } else if (manual) toast('L’app est à jour (version ' + APP_VERSION + ')');
+  }
+  function showUpdate(info) {
+    const notes = Array.isArray(info.notes) ? info.notes : [];
+    openSheet(`<div class="upd">${logo(72)}<h2>Mise à jour disponible</h2>
+      <p class="upd-v">Version ${esc(info.version)} (tu as la ${APP_VERSION})</p>
+      ${notes.length ? `<ul class="upd-notes">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      <button class="btn blue block" id="upd-go">Mettre à jour</button>
+      <button class="btn glassy block" id="upd-later" style="margin-top:10px">Plus tard</button></div>`, sh => {
+      $('#upd-later', sh).addEventListener('click', () => { try { sessionStorage.setItem('gmz-skip', info.version); } catch (e) { /* rien */ } closeSheet(); });
+      $('#upd-go', sh).addEventListener('click', () => applyUpdate(info.version));
+    }, true);
+  }
+  async function applyUpdate(ver) {
+    $('#upd-go').textContent = 'Mise à jour…';
+    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) { /* rien */ }
+    try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } } catch (e) { /* rien */ }
+    location.replace(location.pathname + '?v=' + encodeURIComponent(ver) + location.hash);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && D.ready && now() - lastCheck > 5 * 60000) checkUpdate(false);
+  });
+
   /* ---------- Routeur ---------- */
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
   function route() {
@@ -782,6 +943,7 @@
     document.body.classList.toggle('session', session);
     updateNav(TABS.some(t => t[0] === tab) ? tab : 'fiches');
     window.scrollTo(0, 0);
+    animateIn(v);
     switch (parts[0]) {
       case 'fiche': return viewFiche(v, parts[1]);
       case 'flashcards':
@@ -814,6 +976,7 @@
     setTimeout(() => { const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, Math.max(350, 900 - (now() - t0)));
     window.addEventListener('hashchange', route);
     route();
+    setTimeout(() => checkUpdate(false), 1500);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignoré */ }
     }
