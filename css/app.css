@@ -51,17 +51,6 @@ h1 { font-size: 28px; }
 h2 { font-size: 20px; }
 h3 { font-size: 17px; }
 
-/* En-tête GMZ */
-.gmz {
-  position: fixed; top: 0; left: 0; z-index: 30;
-  padding: 3px 10px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 7pt; color: #595959;
-  background: var(--bg);
-  border-bottom-right-radius: 6px;
-}
-.gmz i { font-size: 6pt; }
-[data-theme="dark"] .gmz { color: #8A909B; }
 
 /* Structure */
 .shell { display: flex; min-height: 100vh; }
