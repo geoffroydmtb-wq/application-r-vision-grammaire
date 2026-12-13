@@ -1,8 +1,8 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "date": "2026-12-13",
   "notes": [
-    "Tutoriel complet au premier lancement, à revoir depuis Réglages",
-    "Rappel quotidien : choisis une heure et ajoute-le à ton calendrier"
+    "Nouveau tutoriel guidé : des flèches t'emmènent à chaque élément et tu avances en le touchant",
+    "Rappel quotidien retiré"
   ]
 }

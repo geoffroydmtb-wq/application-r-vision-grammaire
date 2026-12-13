@@ -627,34 +627,36 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .pdf-zoom button { display: grid; place-items: center; color: var(--ink); }
 .pdf-zoom svg.i { width: 20px; height: 20px; }
 
-/* ---------- Tutoriel ---------- */
-.tuto { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
-.tuto-dim { position: absolute; inset: 0; background: rgba(10, 12, 30, .32); pointer-events: auto; animation: fadein .3s ease both; }
+/* ---------- Tutoriel guidé ---------- */
+.tuto { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
 .tuto.out { opacity: 0; transition: opacity .3s ease; }
-.tuto-card {
-  position: absolute; left: 14px; right: 14px; bottom: calc(108px + env(safe-area-inset-bottom));
-  pointer-events: auto; padding: 22px 22px 18px; border-radius: 28px;
-  background: var(--glass-2); max-height: calc(100vh - 150px); overflow-y: auto;
+.tuto-block { position: absolute; inset: 0; pointer-events: auto; }
+.tuto-spot {
+  position: fixed; border-radius: 18px; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 200vmax rgba(10, 12, 30, .5), 0 0 0 3px rgba(255, 255, 255, .9);
+  transition: left .4s cubic-bezier(.3, .9, .3, 1), top .4s cubic-bezier(.3, .9, .3, 1), width .4s cubic-bezier(.3, .9, .3, 1), height .4s cubic-bezier(.3, .9, .3, 1), opacity .3s ease;
+  animation: spotpulse 1.8s ease-in-out infinite;
 }
-@media (min-width: 900px) { .tuto-card { left: auto; right: auto; bottom: auto; top: 50%; left: calc(50% + 150px); width: 460px; transform: translate(-50%, -50%); } .tuto-card.pop { animation: fadein .35s ease both; } }
-[data-theme="dark"] .tuto-card { background: rgba(28, 33, 70, .92); }
-.tuto-logo { margin-bottom: 12px; }
-.tuto-k { font-size: 14px; font-weight: 600; color: var(--blue-ink); }
-.tuto-card h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 8px; }
-.tuto-body { font-size: 16.5px; line-height: 1.5; color: var(--ink); }
-.tuto-body p + p, .tuto-body ol + p { margin-top: 10px; }
-.tuto-steps { margin: 0; padding-left: 22px; }
-.tuto-steps li + li { margin-top: 6px; }
-.tuto-small { font-size: 14px; color: var(--ink-2); }
-.tuto-rem { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
-.tuto-rem .btn { padding: 11px 16px; font-size: 16px; }
-.tuto-dots { display: flex; gap: 6px; justify-content: center; margin: 16px 0 14px; }
-.tuto-dots i { width: 7px; height: 7px; border-radius: 4px; background: var(--track); transition: width .3s ease, background-color .3s ease; }
-.tuto-dots i.on { width: 20px; background: var(--blue); }
-.tuto-acts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
-.tuto-acts .btn { padding: 13px 10px; }
-/* Onglet mis en avant pendant le tutoriel */
-@keyframes spot { 0%, 100% { box-shadow: 0 0 0 0 rgba(47, 91, 234, 0); } 50% { box-shadow: 0 0 0 6px rgba(47, 91, 234, .22); } }
-.tuto-on .tabbar, .tuto-on .side { z-index: 75; }
-[data-tab].spot { border-radius: 18px; animation: spot 1.6s ease-in-out infinite; }
-#s-rem-go { width: 100%; }
+@keyframes spotpulse { 0%, 100% { box-shadow: 0 0 0 200vmax rgba(10, 12, 30, .5), 0 0 0 3px rgba(255, 255, 255, .9); } 50% { box-shadow: 0 0 0 200vmax rgba(10, 12, 30, .5), 0 0 0 7px rgba(110, 140, 255, .55); } }
+.tuto.center .tuto-spot { opacity: 1 !important; left: 50% !important; top: 50% !important; width: 0 !important; height: 0 !important; }
+.tuto-arrow { position: fixed; width: 28px; height: 28px; stroke: #fff; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .4)); opacity: 0; transition: left .4s ease, top .4s ease, opacity .3s; animation: bob 1s ease-in-out infinite; }
+.tuto-arrow.up { transform: rotate(180deg); animation-name: bobup; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+@keyframes bobup { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.tuto-bubble {
+  position: fixed; width: min(340px, calc(100vw - 24px)); pointer-events: auto;
+  background: var(--bg); color: var(--ink); border-radius: 22px; padding: 18px 18px 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35); border: 1px solid var(--glass-line);
+  transition: left .4s cubic-bezier(.3, .9, .3, 1), top .4s cubic-bezier(.3, .9, .3, 1);
+}
+.tuto-bubble.pop .tuto-in { animation: pop .35s ease both; }
+.tuto-tip { position: absolute; width: 16px; height: 16px; background: var(--bg); transform: rotate(45deg); bottom: -8px; border-right: 1px solid var(--glass-line); border-bottom: 1px solid var(--glass-line); transition: left .4s ease; }
+.tuto-tip.up { bottom: auto; top: -8px; border: 0; border-left: 1px solid var(--glass-line); border-top: 1px solid var(--glass-line); }
+.tuto-bubble h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 6px; }
+.tuto-bubble p { font-size: 16px; line-height: 1.45; }
+.tuto-logo { margin-bottom: 10px; }
+.tuto-foot { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.tuto-count { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.tuto-skip { margin-left: auto; border: 0; background: none; color: var(--ink-2); font-size: 14px; padding: 8px; }
+.tuto-foot .btn { margin-left: 4px; }
+.tuto-foot .tuto-count + .btn { margin-left: auto; }

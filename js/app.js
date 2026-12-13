@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.5.0';
+  const APP_VERSION = '1.6.0';
   const APP_DATE = '13 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -37,8 +37,6 @@
   // Chiffre à toucher : ouvre la roue de sélection du téléphone (liste native).
   const numPicker = (id, values, cur, suffix) => `<label class="picker"><span class="pv" id="${id}-v">${cur}${suffix || ''}</span><svg class="i ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9 4-4 4 4"/><path d="m8 15 4 4 4-4"/></svg><select id="${id}" aria-label="Choisir">${values.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${x}${suffix || ''}</option>`).join('')}</select></label>`;
   const range = (a, b, step) => { const o = []; for (let x = a; x <= b; x += step) o.push(x); return o; };
-  const TIMES = range(6, 23, 1).flatMap(h => [String(h).padStart(2, '0') + ':00', String(h).padStart(2, '0') + ':30']);
-  const icsHref = t => 'rappels/rappel-' + String(t).replace(':', '') + '.ics';
   const pageTitle = (t, act) => `<div class="page-title">${markG}<h1>${esc(t)}</h1>${act ? `<div class="act">${act}</div>` : ''}</div>`;
 
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -831,12 +829,6 @@
           <div class="fs-sample">Un auxiliaire fait sa négation avec NOT seul, sans DO.</div></div>
         <div class="srow"><span class="lbl">Nouvelles cartes par jour</span>${numPicker('s-np', range(1, 50, 1).concat(range(55, 200, 5)), st.newPerDay)}</div>
       </div>
-      <div class="section-label">Rappel quotidien</div>
-      <div class="glass sgroup">
-        <div class="srow"><span class="lbl">Heure du rappel</span>${numPicker('s-rem', TIMES, st.remind || '08:00')}</div>
-        <div class="srow"><a class="btn blue block" id="s-rem-go" href="${icsHref(st.remind || '08:00')}" target="_blank" rel="noopener">Ajouter le rappel à mon calendrier</a></div>
-      </div>
-      <p class="note">Ton téléphone te prévient chaque jour à cette heure, même app fermée. Pour l'arrêter, supprime l'événement « Grammaire anglaise » de ton calendrier.</p>
       <div class="section-label">Ma progression</div>
       <div class="glass sgroup links">
         <button class="bl" id="s-exp">Exporter vers un autre appareil</button>
@@ -858,11 +850,6 @@
     smoothDetails($('.prev', v));
     $('#s-upd', v).addEventListener('click', () => checkUpdate(true));
     $('#s-tuto', v).addEventListener('click', () => startTuto());
-    $('#s-rem', v).addEventListener('change', e => {
-      st.remind = e.target.value; save();
-      $('#s-rem-v', v).textContent = st.remind;
-      $('#s-rem-go', v).href = icsHref(st.remind);
-    });
     $$('#s-style button', v).forEach(b => b.addEventListener('click', () => { st.style = b.dataset.v; save(); rerender(); }));
     $$('#s-preset button', v).forEach(b => b.addEventListener('click', () => {
       st.preset = b.dataset.v; st.style = 'flat';
@@ -924,73 +911,142 @@
     });
   }
 
-  /* ---------- Tutoriel (premier lancement, relançable depuis Réglages) ---------- */
-  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  /* ---------- Tutoriel guidé (premier lancement, relançable depuis Réglages) ----------
+     Chaque étape montre un élément avec une flèche ; on avance en le touchant soi-même. */
+  const TUTO_KEY = 2;
+  const navSel = tab => `#tabbar [data-tab="${tab}"], #side [data-tab="${tab}"]`;
   const TUTO = [
-    { tab: null, t: 'Bienvenue', p: 'Toute la grammaire du manuel, chapitre par chapitre : fiches, cartes, révision express et QCM. Ce tutoriel prend une minute.' },
-    { tab: 'fiches', t: 'Fiches', p: 'La fiche de chaque chapitre, à lire dans l’app ou à télécharger. La bannière bleue « Aujourd’hui » lance ta séance du jour en un toucher.' },
-    { tab: 'flashcards', t: 'Cartes', p: '« Réviser » : une carte par règle, façon Anki. Tu réponds À revoir, Difficile, Bien ou Facile, et la carte revient au bon moment. « Parcourir » : toutes les règles d’un chapitre, à dérouler une par une.' },
-    { tab: 'express', t: 'Express', p: 'Toutes les règles sur une seule page : la forme en vert, l’exemple en bleu, le piège en rouge. Cache une colonne pour te tester, ou lance le défilement règle par règle.' },
-    { tab: 'qcm', t: 'QCM', p: 'Mini-QCM de 12 questions sur un chapitre, mélange de plusieurs chapitres, ou examen façon DST de 50 questions avec chrono si tu veux. Chaque réponse est corrigée et expliquée.' },
-    { tab: 'erreurs', t: 'Erreurs', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet. « Reprendre » te refait les questions ratées. Une règle sort de la liste après 3 bonnes réponses d’affilée.' },
-    { tab: 'reglages', t: 'Réglages', p: 'Couleurs des cartes et thèmes prêts (dont « Perso »), thème clair ou sombre, taille du texte. Ta progression reste sur cet appareil : exporte-la pour changer de téléphone.' },
-    { tab: null, t: 'Installer l’app', install: true },
-    { tab: null, t: 'Rappel quotidien', remind: true }
+    { center: true, t: 'Bienvenue', p: 'On fait le tour de l’app ensemble. Suis les flèches et touche toi-même chaque élément montré.', btn: 'Commencer', before: () => { location.hash = '#fiches'; } },
+    { sel: '.today', p: 'Ta séance du jour : les cartes à revoir et tes erreurs. Un seul bouton pour tout lancer.', btn: 'Suivant' },
+    { sel: '.chap-list a.li.on, .tiles a.tile.on', p: 'Touche le chapitre 2 pour ouvrir sa fiche.', tap: true },
+    { sel: '.seg-btns', p: 'La fiche s’affiche en dessous. Ces boutons servent à la télécharger, à réviser ses cartes ou à lancer un mini-QCM.', btn: 'Suivant' },
+    { sel: navSel('flashcards'), p: 'Touche « Cartes ».', tap: true },
+    { sel: '#fc-mode [data-v="parcourir"]', p: 'Touche « Parcourir » : toutes les règles du chapitre, à dérouler.', tap: true },
+    { sel: 'details.acc > summary', p: 'Touche une règle pour dérouler sa carte.', tap: true },
+    { sel: '#fc-mode [data-v="reviser"]', p: 'Reviens sur « Réviser » : c’est le mode Anki.', tap: true },
+    { sel: '#fc-all', p: 'Touche ce bouton pour lancer une séance de cartes.', tap: true },
+    { sel: '#flip', p: 'Lis la question, réponds dans ta tête, puis touche « Afficher la réponse ».', tap: true },
+    { sel: '.rate', p: 'Dis si tu savais. Facile : la carte revient dans plusieurs jours. À revoir : elle revient dans la séance.', tap: true },
+    { sel: '.sess-head .circle', p: 'Touche la croix pour quitter la séance.', tap: true },
+    { sel: navSel('express'), p: 'Touche « Express ».', tap: true },
+    { sel: '.hide-row [data-h="f"]', p: 'Toutes les règles sur une page. Touche « la forme » pour la cacher et te tester.', tap: true },
+    { sel: '.xlist .reveal', p: 'Réfléchis, puis touche ici pour révéler la réponse.', tap: true },
+    { sel: navSel('qcm'), p: 'Touche « QCM ».', tap: true },
+    { sel: '#m-go', p: 'Lance un mini-QCM de 12 questions sur le chapitre.', tap: true },
+    { sel: '.opts, .fill', p: 'Réponds à la question.', wait: () => !!$('#fb-slot .fb') },
+    { sel: '#fb-slot .fb', p: 'La correction : ce qu’il fallait repérer, la règle, la traduction et pourquoi les autres réponses sont fausses.', btn: 'Suivant' },
+    { sel: '.sess-head .circle', p: 'Touche la croix pour quitter le QCM.', tap: true },
+    { sel: navSel('erreurs'), p: 'Touche « Erreurs ».', tap: true },
+    { sel: '#view .two, #view .glass', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet. Une règle sort de la liste après 3 bonnes réponses d’affilée.', btn: 'Suivant' },
+    { sel: navSel('reglages'), p: 'Touche « Réglages ».', tap: true },
+    { sel: '#s-preset', p: 'Choisis les couleurs de tes cartes. « Perso » garde tes propres réglages.', btn: 'Suivant' },
+    { sel: '#s-theme', p: 'Thème clair, sombre, ou automatique comme ton téléphone.', btn: 'Suivant' },
+    { center: true, t: 'C’est parti', p: 'Tu peux revoir ce tutoriel quand tu veux dans Réglages, rubrique « À propos ».', btn: 'Terminer' }
   ];
-  let tutoI = -1;
-  function startTuto() { closeSheet(); tutoI = 0; renderTuto(); }
-  function endTuto() {
-    tutoI = -1;
-    S.tutoDone = true; save();
-    const o = $('#tuto'); if (o) { o.classList.add('out'); setTimeout(() => o.remove(), 300); }
-    $$('[data-tab]').forEach(a => a.classList.remove('spot'));
-    document.body.classList.remove('tuto-on');
-    location.hash = '#fiches';
-  }
-  function renderTuto() {
-    const step = TUTO[tutoI];
+  let tutoI = -1, tutoRaf = 0, tutoWait = 0, tutoLock = false;
+  const visible = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  const findTarget = sel => $$(sel).find(visible) || null;
+  function startTuto() {
+    closeSheet();
     let o = $('#tuto');
     if (!o) {
       o = document.createElement('div'); o.id = 'tuto'; o.className = 'tuto';
-      o.innerHTML = '<div class="tuto-dim"></div><div class="glass tuto-card" role="dialog" aria-modal="true" aria-label="Tutoriel"></div>';
+      o.innerHTML = `<div class="tuto-block"></div><div class="tuto-spot"></div>
+        <svg class="tuto-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15M6 12l6 6 6-6"/></svg>
+        <div class="tuto-bubble" role="dialog" aria-live="polite"><div class="tuto-tip"></div><div class="tuto-in"></div></div>`;
       document.body.appendChild(o);
+      document.addEventListener('click', tutoClick, true);
     }
     document.body.classList.add('tuto-on');
-    if (step.tab && location.hash.replace('#', '') !== step.tab) location.hash = '#' + step.tab;
-    $$('[data-tab]').forEach(a => a.classList.toggle('spot', a.dataset.tab === step.tab));
-    let body = `<p>${esc(step.p || '')}</p>`;
-    if (step.install) {
-      body = isStandalone()
-        ? '<p>L’app est déjà installée sur ton écran d’accueil. Elle se met à jour toute seule : une fenêtre te le proposera à chaque nouvelle version.</p>'
-        : isIOS()
-          ? '<ol class="tuto-steps"><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisis <b>« Sur l’écran d’accueil »</b>.</li></ol><p>L’app s’ouvre alors en plein écran, comme une vraie application.</p>'
-          : '<ol class="tuto-steps"><li>Ouvre le menu du navigateur (⋮).</li><li>Choisis <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</li></ol><p>L’app s’ouvre alors en plein écran, comme une vraie application.</p>';
-    }
-    if (step.remind) {
-      const t = S.settings.remind || '08:00';
-      body = `<p>Choisis une heure : ton calendrier te rappellera chaque jour de faire ta grammaire, même app fermée.</p>
-        <div class="tuto-rem">${numPicker('t-rem', TIMES, t)}<a class="btn blue" id="t-rem-go" href="${icsHref(t)}" target="_blank" rel="noopener">Ajouter au calendrier</a></div>
-        <p class="tuto-small">Tu pourras le changer plus tard dans Réglages.</p>`;
-    }
+    tutoI = 0; showStep();
+    cancelAnimationFrame(tutoRaf); tutoLoop();
+  }
+  function endTuto() {
+    tutoI = -1; cancelAnimationFrame(tutoRaf); clearInterval(tutoWait);
+    S.tutoDone = TUTO_KEY; save();
+    document.removeEventListener('click', tutoClick, true);
+    const o = $('#tuto'); if (o) { o.classList.add('out'); setTimeout(() => o.remove(), 300); }
+    document.body.classList.remove('tuto-on');
+    if (location.hash !== '#fiches') location.hash = '#fiches';
+  }
+  function nextStep() {
+    if (tutoLock) return;
+    tutoLock = true;
+    clearInterval(tutoWait);
+    setTimeout(() => { tutoLock = false; tutoI++; if (tutoI >= TUTO.length) endTuto(); else showStep(); }, 380);
+  }
+  function showStep() {
+    const st = TUTO[tutoI];
+    if (st.before) st.before();
+    const o = $('#tuto');
     const last = tutoI === TUTO.length - 1;
-    $('.tuto-card', o).innerHTML = `
-      ${tutoI === 0 ? `<div class="tuto-logo">${logo(64)}</div>` : ''}
-      <div class="tuto-k">${tutoI === 0 ? 'Grammaire anglaise' : `Étape ${tutoI} sur ${TUTO.length - 1}`}</div>
-      <h2>${esc(step.t)}</h2>
-      <div class="tuto-body">${body}</div>
-      <div class="tuto-dots">${TUTO.map((x, i) => `<i class="${i === tutoI ? 'on' : ''}"></i>`).join('')}</div>
-      <div class="tuto-acts">
-        ${tutoI > 0 ? '<button class="btn glassy" id="t-prev">Retour</button>' : '<button class="btn glassy" id="t-skip">Passer</button>'}
-        <button class="btn blue" id="t-next">${last ? 'Terminer' : tutoI === 0 ? 'Commencer' : 'Suivant'}</button>
-      </div>`;
-    const card = $('.tuto-card', o);
-    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
-    const nx = $('#t-next', o); nx.addEventListener('click', () => { if (last) endTuto(); else { tutoI++; renderTuto(); } });
-    const pv = $('#t-prev', o); if (pv) pv.addEventListener('click', () => { tutoI--; renderTuto(); });
+    $('.tuto-in', o).innerHTML = `${st.center && tutoI === 0 ? `<div class="tuto-logo">${logo(56)}</div>` : ''}
+      ${st.t ? `<h2>${esc(st.t)}</h2>` : ''}<p>${esc(st.p)}</p>
+      <div class="tuto-foot"><span class="tuto-count">${tutoI + 1} sur ${TUTO.length}</span>${last ? '' : '<button class="tuto-skip" id="t-skip">Passer</button>'}
+      ${st.btn ? `<button class="btn blue sm" id="t-next">${esc(st.btn)}</button>` : ''}</div>`;
+    o.classList.toggle('center', !!st.center);
+    o.classList.toggle('open-hole', !!(st.tap || st.wait));
+    const b = $('.tuto-bubble', o); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    const nx = $('#t-next', o); if (nx) nx.addEventListener('click', () => { if (last) endTuto(); else nextStep(); });
     const sk = $('#t-skip', o); if (sk) sk.addEventListener('click', endTuto);
-    const tr = $('#t-rem', o);
-    if (tr) tr.addEventListener('change', e => { S.settings.remind = e.target.value; save(); $('#t-rem-v', o).textContent = e.target.value; $('#t-rem-go', o).href = icsHref(e.target.value); });
+    if (st.sel) {
+      let tries = 0;
+      const look = () => {
+        const el = findTarget(st.sel);
+        if (el) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 120) el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); return; }
+        if (++tries < 40) setTimeout(look, 100); else nextStep();
+      };
+      look();
+    }
+    if (st.wait) tutoWait = setInterval(() => { if (st.wait()) nextStep(); }, 200);
+  }
+  function tutoClick(e) {
+    if (tutoI < 0) return;
+    const st = TUTO[tutoI];
+    if (!st.tap || !st.sel) return;
+    const el = findTarget(st.sel);
+    if (el && el.contains(e.target)) nextStep();
+  }
+  function tutoLoop() {
+    tutoRaf = requestAnimationFrame(tutoLoop);
+    const o = $('#tuto'); if (!o || tutoI < 0) return;
+    const st = TUTO[tutoI];
+    const spot = $('.tuto-spot', o), bub = $('.tuto-bubble', o), arrow = $('.tuto-arrow', o), tip = $('.tuto-tip', o), block = $('.tuto-block', o);
+    const W = innerWidth, H = innerHeight;
+    const el = st.sel ? findTarget(st.sel) : null;
+    if (!el) {
+      spot.style.opacity = st.center ? '0' : spot.style.opacity;
+      arrow.style.opacity = '0'; tip.style.opacity = '0';
+      block.style.clipPath = 'none';
+      bub.style.left = Math.max(16, (W - bub.offsetWidth) / 2) + 'px';
+      bub.style.top = Math.max(20, (H - bub.offsetHeight) / 2) + 'px';
+      return;
+    }
+    const r = el.getBoundingClientRect(), pad = 6;
+    const x = r.left - pad, y = r.top - pad, w = r.width + pad * 2, h = r.height + pad * 2;
+    Object.assign(spot.style, { opacity: '1', left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    block.style.clipPath = o.classList.contains('open-hole')
+      ? `path(evenodd, 'M0 0H${W}V${H}H0Z M${x} ${y}h${w}v${h}h${-w}Z')` : 'none';
+    const bw = bub.offsetWidth, bh = bub.offsetHeight, gap = 54;
+    if (r.height > H * 0.45) {
+      // Élément très haut (correction, liste) : bulle posée en bas de l'écran, sans flèche.
+      bub.style.left = Math.max(12, (W - bw) / 2) + 'px';
+      bub.style.top = (H - bh - 24) + 'px';
+      tip.style.opacity = '0'; arrow.style.opacity = '0';
+      return;
+    }
+    const below = r.bottom + gap + bh < H - 10 || r.top - gap - bh < 10;
+    const cx = r.left + r.width / 2;
+    const left = Math.min(Math.max(12, cx - bw / 2), W - bw - 12);
+    const top = below ? Math.min(r.bottom + gap, H - bh - 10) : Math.max(10, r.top - gap - bh);
+    bub.style.left = left + 'px'; bub.style.top = top + 'px';
+    tip.style.opacity = '1';
+    tip.style.left = Math.min(Math.max(18, cx - left - 8), bw - 34) + 'px';
+    tip.classList.toggle('up', below);
+    arrow.style.opacity = '1';
+    arrow.style.left = (cx - 14) + 'px';
+    arrow.style.top = (below ? r.bottom + 10 : r.top - 40) + 'px';
+    arrow.classList.toggle('up', below);
   }
 
   /* ---------- Mises à jour ---------- */
@@ -1079,7 +1135,7 @@
     setTimeout(() => { const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, Math.max(350, 900 - (now() - t0)));
     window.addEventListener('hashchange', route);
     route();
-    if (!S.tutoDone) setTimeout(startTuto, 1100);
+    if (S.tutoDone !== TUTO_KEY) setTimeout(startTuto, 1100);
     else setTimeout(() => checkUpdate(false), 1500);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignoré */ }
