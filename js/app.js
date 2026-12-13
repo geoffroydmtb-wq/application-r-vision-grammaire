@@ -1,10 +1,10 @@
-/* Grammaire anglaise — révision (GMZ Group)
+/* Grammaire anglaise, révision (GMZ Group)
    Site statique : lit data/chapitres.json, data/regles/Cx.json, data/qcm/Cx.json. */
 (function () {
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.4.1';
+  const APP_VERSION = '1.4.2';
   const APP_DATE = '13 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -28,11 +28,15 @@
     erreurs: '<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5"/><path d="M12 17.2h.01"/>',
     reglages: '<path d="M3 7h11M18 7h3M3 17h5M12 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
     right: '<path d="m9 6 6 6-6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>',
-    x: '<path d="M18 6 6 18M6 6l12 12"/>', check: '<path d="M5 12.5 10 17 19 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    zoomin: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>', zoomout: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>', check: '<path d="M5 12.5 10 17 19 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
   };
   const icon = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
   const logo = size => `<div class="logo" style="width:${size}px;height:${size}px"><div class="pane"></div><b style="font-size:${Math.round(size * 0.5)}px">G</b><small style="font-size:${Math.max(4, Math.round(size * 0.092))}px">GMZ</small></div>`;
   const markG = '<span class="mark-g">G<small>GMZ</small></span>';
+  // Chiffre à toucher : ouvre la roue de sélection du téléphone (liste native).
+  const numPicker = (id, values, cur, suffix) => `<label class="picker"><span class="pv" id="${id}-v">${cur}${suffix || ''}</span><svg class="i ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9 4-4 4 4"/><path d="m8 15 4 4 4-4"/></svg><select id="${id}" aria-label="Choisir">${values.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${x}${suffix || ''}</option>`).join('')}</select></label>`;
+  const range = (a, b, step) => { const o = []; for (let x = a; x <= b; x += step) o.push(x); return o; };
   const pageTitle = (t, act) => `<div class="page-title">${markG}<h1>${esc(t)}</h1>${act ? `<div class="act">${act}</div>` : ''}</div>`;
 
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,6 +136,10 @@
     applyFont();
     const t = S.settings.theme === 'light' || S.settings.theme === 'dark' ? S.settings.theme : (mq.matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = t;
+    const sfx = t === 'dark' ? '-dark' : '';
+    $$('link[rel="icon"]').forEach(l => { l.href = 'icons/icon-192' + sfx + '.png'; l.removeAttribute('media'); });
+    const at = $('link[rel="apple-touch-icon"]'); if (at) at.href = 'icons/icon-180' + sfx + '.png';
+    const tc = $('meta[name="theme-color"]:not([media])'); if (tc) tc.content = t === 'dark' ? '#0C1030' : '#EEF0F7';
   }
   if (mq.addEventListener) mq.addEventListener('change', () => { if (S.settings.theme === 'auto') applyTheme(); });
 
@@ -396,7 +404,7 @@
         ${D.regles[id] ? `<a class="btn glassy" href="#flashcards-${id}">Cartes</a>` : ''}
         ${D.qcm[id] ? `<button class="btn blue" id="mini">Mini-QCM</button>` : ''}
       </div>
-      <div class="pdf-zoom"><button data-z="-" aria-label="Réduire">−</button><button data-z="+" aria-label="Agrandir">+</button></div>
+      <div class="pdf-zoom"><button data-z="-" aria-label="Réduire">${icon('zoomout')}</button><button data-z="+" aria-label="Agrandir">${icon('zoomin')}</button></div>
       <div class="pdf-wrap"><div class="pdf" id="pages"><p style="padding:20px;color:#555">Ouverture de la fiche…</p></div></div>`;
     const mini = $('#mini', v); if (mini) mini.addEventListener('click', () => startMini(id));
     const pages = $('#pages', v);
@@ -544,7 +552,7 @@
       const rules = allRules(XS.ch === 'all' ? null : [XS.ch]).filter(r => !q || norm([r.intitule, r.regle, r.express.forme, r.express.exemple, r.express.piege, r.declencheurs.join(' ')].join(' ')).includes(q));
       const cell = (r, k, txt) => XS.hide[k] && !XS.shown[r.id + k]
         ? `<button class="reveal" data-show="${r.id + k}">Afficher ${NAMES[k]}</button>`
-        : `<div class="${k}">${esc(txt)}</div>`;
+        : `<div class="x${k}">${esc(txt)}</div>`;
       $('#x-list', v).innerHTML = rules.map(r => `<div class="xi"><h3 data-rule="${r.id}">${esc(r.intitule)}</h3><div>${cell(r, 'f', r.express.forme)}</div><div>${cell(r, 'e', r.express.exemple)}</div><div>${cell(r, 'p', r.express.piege)}</div></div>`).join('')
         || `<div class="xi" style="color:var(--ink-2)">Aucune règle ne correspond.</div>`;
       $$('[data-rule]', v).forEach(h => h.addEventListener('click', () => openRule(h.dataset.rule)));
@@ -575,10 +583,10 @@
     const r = D.rules[XR.list[XR.i]];
     v.innerHTML = `${sessHead(`Règle ${XR.i + 1} sur ${XR.list.length}`, XR.i / XR.list.length * 100, '#express')}
       <div class="card-q"><div class="k">Chapitre ${chapNum(r.chapitre)}, ${esc(chap(r.chapitre).titre)}</div><h2>${esc(r.intitule)}</h2></div>
-      <div id="x-ans" hidden>
-        <div class="tint b"><div class="lab">Forme</div><p style="font-family:var(--mono)">${esc(r.express.forme)}</p></div>
-        <div class="tint n"><div class="lab">Exemple</div><p>${esc(r.express.exemple)}</p></div>
-        <div class="tint o"><div class="lab">Piège</div><p>${esc(r.express.piege)}</p></div>
+      <div id="x-ans" class="glass xrun" hidden>
+        <div class="xl">Forme</div><div class="xf">${esc(r.express.forme)}</div>
+        <div class="xl">Exemple</div><div class="xe">${esc(r.express.exemple)}</div>
+        <div class="xl">Piège</div><div class="xp">${esc(r.express.piege)}</div>
       </div>
       <div class="dock" id="x-dock"><button class="btn blue block" id="x-show">Afficher</button></div>`;
     $('#x-show', v).addEventListener('click', () => {
@@ -606,7 +614,7 @@
         <div class="glass mode"><h2>Examen façon DST</h2><div class="d">50 questions sur tous les chapitres, note sur 20</div>
           <div style="margin-top:8px">
             <div class="set-line"><span>Chronomètre</span><label class="toggle"><input type="checkbox" id="e-timer"${EX.timer ? ' checked' : ''} aria-label="Chronomètre"><i></i></label></div>
-            <div class="set-line" id="e-dur"${EX.timer ? '' : ' style="opacity:.45"'}><span>Durée</span><div class="stepper"><button data-d="-5" aria-label="Moins">−</button><b id="e-min">${EX.min} min</b><button data-d="5" aria-label="Plus">+</button></div></div>
+            <div class="set-line" id="e-dur"${EX.timer ? '' : ' style="opacity:.45"'}><span>Durée</span>${numPicker('e-min', range(5, 180, 5), EX.min, ' min')}</div>
           </div>
           <button class="btn solid block" id="e-go">Commencer l'examen</button></div>
       </div>`;
@@ -617,7 +625,7 @@
       startQuiz({ mode: 'Mélange', label: 'Mélange', pool: allQuestions(qSel), n: 20 });
     });
     $('#e-timer', v).addEventListener('change', e => { EX.timer = e.target.checked; $('#e-dur', v).style.opacity = EX.timer ? '' : '.45'; });
-    $$('[data-d]', v).forEach(b => b.addEventListener('click', () => { EX.min = Math.max(5, Math.min(180, EX.min + (+b.dataset.d))); $('#e-min', v).textContent = EX.min + ' min'; }));
+    $('#e-min', v).addEventListener('change', e => { EX.min = +e.target.value; $('#e-min-v', v).textContent = EX.min + ' min'; });
     $('#e-go', v).addEventListener('click', () => startQuiz({ mode: 'Examen', label: 'Examen façon DST', pool: allQuestions(), n: 50, minutes: EX.timer ? EX.min : 0 }));
   }
   function pickChapters(v) {
@@ -779,7 +787,7 @@
       : `<div class="glass empty"><h2>Aucune erreur en cours</h2><p>Ce que tu rates en QCM, en cartes ou en express arrive ici.</p></div>`;
     v.innerHTML = `${pageTitle('Erreurs')}<div class="two"><div>${left}</div><div>
       <div class="section-label">Réussite par chapitre</div>
-      ${stats.map(s => `<div class="glass rate-card"><div class="top"><span>${esc(chapLabel(s.c.id))}</span><span>${s.seen ? Math.round(s.okc / s.seen * 100) + ' %' : '–'}</span></div>
+      ${stats.map(s => `<div class="glass rate-card"><div class="top"><span>${esc(chapLabel(s.c.id))}</span><span>${s.seen ? Math.round(s.okc / s.seen * 100) + ' %' : ''}</span></div>
         <div class="bar"><i style="width:${s.seen ? Math.round(s.okc / s.seen * 100) : 0}%"></i></div>
         <div class="s">${s.seen ? `${s.okc} bonne${s.okc > 1 ? 's' : ''} réponse${s.okc > 1 ? 's' : ''} sur ${s.seen}` : 'Pas encore de réponse'}</div></div>`).join('')}
     </div></div>`;
@@ -819,7 +827,7 @@
         <div class="srow"><span class="lbl">Thème</span>${seg('s-theme', [['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Auto']], st.theme, 'sm')}</div>
         <div class="srow" style="flex-wrap:wrap"><span class="lbl">Taille du texte</span><b id="fsv" style="font-weight:500">${st.fontSize} px</b><input type="range" id="s-fs" min="13" max="22" value="${st.fontSize}" aria-label="Taille du texte">
           <div class="fs-sample">Un auxiliaire fait sa négation avec NOT seul, sans DO.</div></div>
-        <div class="srow"><span class="lbl">Nouvelles cartes par jour</span><div class="stepper"><button data-np="-5" aria-label="Moins">−</button><b id="npv">${st.newPerDay}</b><button data-np="5" aria-label="Plus">+</button></div></div>
+        <div class="srow"><span class="lbl">Nouvelles cartes par jour</span>${numPicker('s-np', range(1, 50, 1).concat(range(55, 200, 5)), st.newPerDay)}</div>
       </div>
       <div class="section-label">Ma progression</div>
       <div class="glass sgroup links">
@@ -874,7 +882,7 @@
       $('#fsv', v).textContent = st.fontSize + ' px';
       applyFont();
     });
-    $$('[data-np]', v).forEach(b => b.addEventListener('click', () => { st.newPerDay = Math.max(5, Math.min(200, st.newPerDay + (+b.dataset.np))); save(); $('#npv', v).textContent = st.newPerDay; }));
+    $('#s-np', v).addEventListener('change', e => { st.newPerDay = +e.target.value; save(); $('#s-np-v', v).textContent = st.newPerDay; });
     $('#s-exp', v).addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
       const a = document.createElement('a');

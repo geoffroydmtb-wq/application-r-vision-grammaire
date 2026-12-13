@@ -10,18 +10,48 @@
       "regle": "Un auxiliaire forme sa négation avec NOT seul (sans DO) et son interrogation par simple inversion avec le sujet. Il y a 11 auxiliaires : BE, HAVE, DO, CAN, MAY, MUST, WILL, SHALL, OUGHT, NEED, DARE.",
       "explication": "Les auxiliaires sont des aides grammaticales : ils construisent le message (négation, question, temps), tandis que le verbe lexical porte le sens de l'énoncé. C'est pourquoi un auxiliaire se suffit à lui-même pour nier ou interroger, alors qu'un verbe lexical a besoin de DO.",
       "exemples": [
-        { "en": "Can your brother swim?", "fr": "Ton frère sait-il nager ?" },
-        { "en": "She can't drive.", "fr": "Elle ne sait pas conduire." },
-        { "en": "Does your brother swim?", "fr": "Ton frère nage-t-il ?" },
-        { "en": "He doesn't play tennis.", "fr": "Il ne joue pas au tennis." }
+        {
+          "en": "Can your brother swim?",
+          "fr": "Ton frère sait-il nager ?"
+        },
+        {
+          "en": "She can't drive.",
+          "fr": "Elle ne sait pas conduire."
+        },
+        {
+          "en": "Does your brother swim?",
+          "fr": "Ton frère nage-t-il ?"
+        },
+        {
+          "en": "He doesn't play tennis.",
+          "fr": "Il ne joue pas au tennis."
+        }
       ],
       "erreurs": [
-        { "faux": "Does he can swim?", "correct": "Can he swim?", "pourquoi": "CAN est un auxiliaire : il s'inverse seul, sans DO." },
-        { "faux": "He plays not tennis.", "correct": "He doesn't play tennis.", "pourquoi": "PLAY est un verbe lexical : sa négation passe par DO." }
+        {
+          "faux": "Does he can swim?",
+          "correct": "Can he swim?",
+          "pourquoi": "CAN est un auxiliaire : il s'inverse seul, sans DO."
+        },
+        {
+          "faux": "He plays not tennis.",
+          "correct": "He doesn't play tennis.",
+          "pourquoi": "PLAY est un verbe lexical : sa négation passe par DO."
+        }
       ],
-      "declencheurs": ["négation", "question fermée", "can't", "mustn't", "won't"],
+      "declencheurs": [
+        "négation",
+        "question fermée",
+        "can't",
+        "mustn't",
+        "won't"
+      ],
       "piege_qcm": "Le QCM propose « Does he can… ? » ou « He cans… » : un auxiliaire ne prend jamais DO.",
-      "express": { "forme": "aux + NOT / aux + sujet ?", "exemple": "Can you swim? — I can't.", "piege": "Jamais DO avec un auxiliaire" }
+      "express": {
+        "forme": "aux + NOT ; aux + sujet ?",
+        "exemple": "Can you swim? I can't.",
+        "piege": "Jamais DO avec un auxiliaire"
+      }
     },
     {
       "id": "C2-R02",
@@ -30,17 +60,41 @@
       "regle": "BE, HAVE et DO ont un double statut : tantôt auxiliaires, tantôt verbes lexicaux. BE (même seul) et HAVE de possession (en anglais britannique soutenu) peuvent suivre les règles des auxiliaires.",
       "explication": "Dans « He is ready », BE est le seul verbe mais se comporte comme un auxiliaire : « Is he ready? », « He isn't ready ». De même, « I haven't a clue » applique la négation directe à HAVE. On les traite donc comme des auxiliaires dans ces phrases.",
       "exemples": [
-        { "en": "He is ready. — Is he ready?", "fr": "Il est prêt. — Est-il prêt ?" },
-        { "en": "I haven't a clue.", "fr": "Je n'en ai pas la moindre idée." },
-        { "en": "Have you any idea?", "fr": "As-tu une idée ?" },
-        { "en": "What do you do?", "fr": "Que fais-tu (dans la vie) ?" }
+        {
+          "en": "He is ready. Is he ready?",
+          "fr": "Il est prêt. Est-il prêt ?"
+        },
+        {
+          "en": "I haven't a clue.",
+          "fr": "Je n'en ai pas la moindre idée."
+        },
+        {
+          "en": "Have you any idea?",
+          "fr": "As-tu une idée ?"
+        },
+        {
+          "en": "What do you do?",
+          "fr": "Que fais-tu (dans la vie) ?"
+        }
       ],
       "erreurs": [
-        { "faux": "Does he be ready?", "correct": "Is he ready?", "pourquoi": "BE s'inverse toujours seul, même quand il est le seul verbe." }
+        {
+          "faux": "Does he be ready?",
+          "correct": "Is he ready?",
+          "pourquoi": "BE s'inverse toujours seul, même quand il est le seul verbe."
+        }
       ],
-      "declencheurs": ["is / are seul", "I haven't a…", "have you any…"],
+      "declencheurs": [
+        "is / are seul",
+        "I haven't a…",
+        "have you any…"
+      ],
       "piege_qcm": "« I haven't the slightest clue » est correct : HAVE y fonctionne comme un auxiliaire (négation directe).",
-      "express": { "forme": "BE / HAVE + NOT", "exemple": "I haven't a clue.", "piege": "BE ne prend jamais DO" }
+      "express": {
+        "forme": "BE, HAVE + NOT",
+        "exemple": "I haven't a clue.",
+        "piege": "BE ne prend jamais DO"
+      }
     },
     {
       "id": "C2-R03",
@@ -49,18 +103,46 @@
       "regle": "Tout verbe a 5 formes : V (eat), V-s (eats), V-ED (ate), V-ING (eating), V-EN (eaten). V-ED et V-EN sont des symboles : pour les verbes irréguliers, la terminaison n'est pas forcément -ed ou -en.",
       "explication": "V sert au présent simple (sauf 3e personne du singulier), au subjonctif, à l'impératif et à l'infinitif. V-s ne sert qu'à la 3e personne du singulier du présent. V-ED est le prétérit, V-EN le participe passé : pour un verbe irrégulier, ce sont des formes à apprendre (go, went, gone).",
       "exemples": [
-        { "en": "They eat at noon.", "fr": "Ils mangent à midi." },
-        { "en": "She eats at noon.", "fr": "Elle mange à midi." },
-        { "en": "He went home early.", "fr": "Il est rentré tôt." },
-        { "en": "Having forsaken their options, they left.", "fr": "Ayant renoncé à leurs options, ils sont partis." }
+        {
+          "en": "They eat at noon.",
+          "fr": "Ils mangent à midi."
+        },
+        {
+          "en": "She eats at noon.",
+          "fr": "Elle mange à midi."
+        },
+        {
+          "en": "He went home early.",
+          "fr": "Il est rentré tôt."
+        },
+        {
+          "en": "Having forsaken their options, they left.",
+          "fr": "Ayant renoncé à leurs options, ils sont partis."
+        }
       ],
       "erreurs": [
-        { "faux": "He has forsook his friends.", "correct": "He has forsaken his friends.", "pourquoi": "Après HAVE, il faut V-EN (forsaken), pas V-ED (forsook)." },
-        { "faux": "She goed home.", "correct": "She went home.", "pourquoi": "V-ED est un symbole : GO est irrégulier." }
+        {
+          "faux": "He has forsook his friends.",
+          "correct": "He has forsaken his friends.",
+          "pourquoi": "Après HAVE, il faut V-EN (forsaken), pas V-ED (forsook)."
+        },
+        {
+          "faux": "She goed home.",
+          "correct": "She went home.",
+          "pourquoi": "V-ED est un symbole : GO est irrégulier."
+        }
       ],
-      "declencheurs": ["verbe irrégulier", "have + …", "3e personne du singulier"],
+      "declencheurs": [
+        "verbe irrégulier",
+        "have + …",
+        "3e personne du singulier"
+      ],
       "piege_qcm": "Le QCM mélange V-ED et V-EN d'un verbe irrégulier (forsook / forsaken, wrote / written).",
-      "express": { "forme": "V · V-s · V-ED · V-ING · V-EN", "exemple": "eat, eats, ate, eating, eaten", "piege": "V-ED ≠ V-EN pour les irréguliers" }
+      "express": {
+        "forme": "V · V-s · V-ED · V-ING · V-EN",
+        "exemple": "eat, eats, ate, eating, eaten",
+        "piege": "V-ED ≠ V-EN pour les irréguliers"
+      }
     },
     {
       "id": "C2-R04",
@@ -69,18 +151,48 @@
       "regle": "Il faut distinguer l'infinitif sans to (Why worry?) de l'infinitif avec to (He wants to work). TO peut être une particule infinitive (suivie de V) ou une préposition (suivie d'un nom ou de V-ING).",
       "explication": "Dans les deux cas, TO garde son sens de « mouvement vers ». Particule infinitive, il mène vers un verbe : want to work. Préposition, il mène vers un nom ou un gérondif : be opposed to taking, look forward to seeing. Test : si on peut mettre un nom après TO, c'est une préposition.",
       "exemples": [
-        { "en": "Why worry?", "fr": "Pourquoi s'inquiéter ?" },
-        { "en": "He wants to work.", "fr": "Il veut travailler." },
-        { "en": "They are opposed to taking risks.", "fr": "Ils sont opposés à la prise de risques." },
-        { "en": "I look forward to seeing you.", "fr": "J'ai hâte de te voir." }
+        {
+          "en": "Why worry?",
+          "fr": "Pourquoi s'inquiéter ?"
+        },
+        {
+          "en": "He wants to work.",
+          "fr": "Il veut travailler."
+        },
+        {
+          "en": "They are opposed to taking risks.",
+          "fr": "Ils sont opposés à la prise de risques."
+        },
+        {
+          "en": "I look forward to seeing you.",
+          "fr": "J'ai hâte de te voir."
+        }
       ],
       "erreurs": [
-        { "faux": "I look forward to see you.", "correct": "I look forward to seeing you.", "pourquoi": "TO est ici une préposition : il faut V-ING." },
-        { "faux": "Why to worry?", "correct": "Why worry?", "pourquoi": "Après why dans une question elliptique, on emploie l'infinitif sans to." }
+        {
+          "faux": "I look forward to see you.",
+          "correct": "I look forward to seeing you.",
+          "pourquoi": "TO est ici une préposition : il faut V-ING."
+        },
+        {
+          "faux": "Why to worry?",
+          "correct": "Why worry?",
+          "pourquoi": "Après why dans une question elliptique, on emploie l'infinitif sans to."
+        }
       ],
-      "declencheurs": ["why…?", "look forward to", "be opposed to", "be used to", "object to"],
+      "declencheurs": [
+        "why…?",
+        "look forward to",
+        "be opposed to",
+        "be used to",
+        "object to"
+      ],
       "piege_qcm": "Le QCM propose « to take » après une préposition TO : il faut « to taking ».",
-      "express": { "forme": "Why + V / prép. TO + V-ING", "exemple": "I'm used to working late.", "piege": "TO préposition → V-ING" }
+      "express": {
+        "forme": "Why + V ; prép. TO + V-ING",
+        "exemple": "I'm used to working late.",
+        "piege": "TO préposition → V-ING"
+      }
     },
     {
       "id": "C2-R05",
@@ -89,17 +201,42 @@
       "regle": "V, V-s et V-ED voient l'événement « en bloc » (point de vue global). TO + V exprime un mouvement vers sa réalisation. V-ING place l'énonciateur pendant l'événement. V-EN le place après l'événement.",
       "explication": "Chaque forme est une façon de regarder un événement. En bloc, on le considère comme un tout (vérité générale, fait). Avec V-ING, on le regarde en cours de déroulement. Avec V-EN, on fait un retour en arrière, une fois l'événement achevé ou commencé.",
       "exemples": [
-        { "en": "Inflation erodes purchasing power.", "fr": "L'inflation érode le pouvoir d'achat." },
-        { "en": "I'm going to eat.", "fr": "Je vais manger." },
-        { "en": "The brokers were yelling across the floor.", "fr": "Les courtiers hurlaient à travers la salle." },
-        { "en": "The law, passed last night, curbs tax evasion.", "fr": "La loi, votée hier soir, freine l'évasion fiscale." }
+        {
+          "en": "Inflation erodes purchasing power.",
+          "fr": "L'inflation érode le pouvoir d'achat."
+        },
+        {
+          "en": "I'm going to eat.",
+          "fr": "Je vais manger."
+        },
+        {
+          "en": "The brokers were yelling across the floor.",
+          "fr": "Les courtiers hurlaient à travers la salle."
+        },
+        {
+          "en": "The law, passed last night, curbs tax evasion.",
+          "fr": "La loi, votée hier soir, freine l'évasion fiscale."
+        }
       ],
       "erreurs": [
-        { "faux": "The law, passing last night, curbs tax evasion.", "correct": "The law, passed last night, curbs tax evasion.", "pourquoi": "L'événement est vu après coup (et au passif) : V-EN." }
+        {
+          "faux": "The law, passing last night, curbs tax evasion.",
+          "correct": "The law, passed last night, curbs tax evasion.",
+          "pourquoi": "L'événement est vu après coup (et au passif) : V-EN."
+        }
       ],
-      "declencheurs": ["vérité générale → V-s", "en train de → V-ING", "visée, intention → TO + V", "achevé, passif → V-EN"],
+      "declencheurs": [
+        "vérité générale → V-s",
+        "en train de → V-ING",
+        "visée, intention → TO + V",
+        "achevé, passif → V-EN"
+      ],
       "piege_qcm": "Le QCM oppose V-s (fait global) et BE + V-ING (déroulement) : regarder si la phrase décrit un fait ou une action en cours.",
-      "express": { "forme": "bloc / vers / pendant / après", "exemple": "erodes / to eat / yelling / passed", "piege": "V-ING = pendant, V-EN = après" }
+      "express": {
+        "forme": "bloc ; vers ; pendant ; après",
+        "exemple": "erodes ; to eat ; yelling ; passed",
+        "piege": "V-ING = pendant, V-EN = après"
+      }
     },
     {
       "id": "C2-R06",
@@ -108,18 +245,46 @@
       "regle": "L'auxiliaire DO et les modaux n'ont qu'un présent et/ou un prétérit : pas d'infinitif, pas de V-ING, pas de V-EN. Les modaux sont invariables : jamais de -s à la 3e personne.",
       "explication": "Comme ils n'ont ni infinitif ni participe, on ne peut pas les placer après un autre auxiliaire (will must, has could). Il faut alors une périphrase : will have to, has been able to. Et comme ils sont invariables, « he musts » ou « she cans » sont impossibles.",
       "exemples": [
-        { "en": "She must leave.", "fr": "Elle doit partir." },
-        { "en": "The firm will have to downsize.", "fr": "L'entreprise devra réduire ses effectifs." },
-        { "en": "He has been able to finish.", "fr": "Il a pu finir." },
-        { "en": "You could see it.", "fr": "On pouvait le voir." }
+        {
+          "en": "She must leave.",
+          "fr": "Elle doit partir."
+        },
+        {
+          "en": "The firm will have to downsize.",
+          "fr": "L'entreprise devra réduire ses effectifs."
+        },
+        {
+          "en": "He has been able to finish.",
+          "fr": "Il a pu finir."
+        },
+        {
+          "en": "You could see it.",
+          "fr": "On pouvait le voir."
+        }
       ],
       "erreurs": [
-        { "faux": "The protocol musts not be bypassed.", "correct": "The protocol must not be bypassed.", "pourquoi": "Les modaux sont invariables." },
-        { "faux": "The firm will must downsize.", "correct": "The firm will have to downsize.", "pourquoi": "MUST n'a pas d'infinitif : on passe par HAVE TO." }
+        {
+          "faux": "The protocol musts not be bypassed.",
+          "correct": "The protocol must not be bypassed.",
+          "pourquoi": "Les modaux sont invariables."
+        },
+        {
+          "faux": "The firm will must downsize.",
+          "correct": "The firm will have to downsize.",
+          "pourquoi": "MUST n'a pas d'infinitif : on passe par HAVE TO."
+        }
       ],
-      "declencheurs": ["will + obligation", "have + capacité", "3e personne + modal"],
+      "declencheurs": [
+        "will + obligation",
+        "have + capacité",
+        "3e personne + modal"
+      ],
       "piege_qcm": "Les distracteurs « musts », « do must », « will must » : un modal ne se conjugue pas et ne suit pas un autre modal.",
-      "express": { "forme": "modal invariable, sans infinitif", "exemple": "will have to / has been able to", "piege": "Jamais de -s, jamais will must" }
+      "express": {
+        "forme": "modal invariable, sans infinitif",
+        "exemple": "will have to ; has been able to",
+        "piege": "Jamais de -s, jamais will must"
+      }
     },
     {
       "id": "C2-R07",
@@ -128,18 +293,47 @@
       "regle": "Les formes réduites ('s, 've, 'd…) appartiennent à la langue courante. La forme pleine est obligatoire en cas d'emphase, quand l'auxiliaire n'est pas suivi du verbe, en cas de rupture par une incise, et en tête de phrase.",
       "explication": "Une forme contractée s'appuie sur le mot qui suit ou précède. Si l'auxiliaire porte l'accent (emphase), termine la phrase, est séparé du reste par une incise ou ouvre la question, il doit être prononcé et écrit en entier.",
       "exemples": [
-        { "en": "I think she is.", "fr": "Je crois que si (qu'elle l'est)." },
-        { "en": "Have you worked here long?", "fr": "Travailles-tu ici depuis longtemps ?" },
-        { "en": "The founder is, despite the objections, convinced.", "fr": "Le fondateur est, malgré les objections, convaincu." },
-        { "en": "She IS coming, I promise.", "fr": "Elle vient, je te le promets." }
+        {
+          "en": "I think she is.",
+          "fr": "Je crois que si (qu'elle l'est)."
+        },
+        {
+          "en": "Have you worked here long?",
+          "fr": "Travailles-tu ici depuis longtemps ?"
+        },
+        {
+          "en": "The founder is, despite the objections, convinced.",
+          "fr": "Le fondateur est, malgré les objections, convaincu."
+        },
+        {
+          "en": "She IS coming, I promise.",
+          "fr": "Elle vient, je te le promets."
+        }
       ],
       "erreurs": [
-        { "faux": "I think she's.", "correct": "I think she is.", "pourquoi": "L'auxiliaire termine la phrase : forme pleine." },
-        { "faux": "'Ve you finished?", "correct": "Have you finished?", "pourquoi": "En tête de phrase, forme pleine." }
+        {
+          "faux": "I think she's.",
+          "correct": "I think she is.",
+          "pourquoi": "L'auxiliaire termine la phrase : forme pleine."
+        },
+        {
+          "faux": "'Ve you finished?",
+          "correct": "Have you finished?",
+          "pourquoi": "En tête de phrase, forme pleine."
+        }
       ],
-      "declencheurs": ["fin de phrase", "incise entre virgules", "début de question", "insistance"],
+      "declencheurs": [
+        "fin de phrase",
+        "incise entre virgules",
+        "début de question",
+        "insistance"
+      ],
       "piege_qcm": "Le QCM propose « 's » ou « 've » en fin de phrase, après une virgule ou en tête : toujours la forme pleine.",
-      "express": { "forme": "forme pleine si fin / incise / tête / emphase", "exemple": "I think she is.", "piege": "Jamais 's en fin de phrase" }
+      "express": {
+        "forme": "forme pleine : fin, incise, tête, emphase",
+        "exemple": "I think she is.",
+        "piege": "Jamais 's en fin de phrase"
+      }
     },
     {
       "id": "C2-R08",
@@ -148,17 +342,41 @@
       "regle": "D'un point de vue syntaxique, l'anglais n'a que deux temps : le présent et le prétérit. Le futur et le conditionnel ne sont pas des temps : WOULD est simplement le prétérit du modal WILL.",
       "explication": "Un temps se marque par une forme du verbe. Or l'anglais n'a que deux marques : le présent (V / V-s) et le prétérit (V-ED). « Will go » et « would go » sont des constructions avec un modal, au présent (will) ou au prétérit (would). D'où « He knew the bubble would burst » (concordance au prétérit).",
       "exemples": [
-        { "en": "John works. / John worked.", "fr": "John travaille. / John travaillait." },
-        { "en": "She says she will come.", "fr": "Elle dit qu'elle viendra." },
-        { "en": "She said she would come.", "fr": "Elle a dit qu'elle viendrait." },
-        { "en": "He knew the bubble would burst.", "fr": "Il savait que la bulle éclaterait." }
+        {
+          "en": "John works. / John worked.",
+          "fr": "John travaille. / John travaillait."
+        },
+        {
+          "en": "She says she will come.",
+          "fr": "Elle dit qu'elle viendra."
+        },
+        {
+          "en": "She said she would come.",
+          "fr": "Elle a dit qu'elle viendrait."
+        },
+        {
+          "en": "He knew the bubble would burst.",
+          "fr": "Il savait que la bulle éclaterait."
+        }
       ],
       "erreurs": [
-        { "faux": "He knew the bubble will burst.", "correct": "He knew the bubble would burst.", "pourquoi": "Dans un récit au prétérit, WILL passe au prétérit : WOULD." }
+        {
+          "faux": "He knew the bubble will burst.",
+          "correct": "He knew the bubble would burst.",
+          "pourquoi": "Dans un récit au prétérit, WILL passe au prétérit : WOULD."
+        }
       ],
-      "declencheurs": ["discours rapporté au passé", "knew / said / thought that…", "« conditionnel » en français"],
+      "declencheurs": [
+        "discours rapporté au passé",
+        "knew / said / thought that…",
+        "« conditionnel » en français"
+      ],
       "piege_qcm": "Après un verbe introducteur au prétérit (knew, said), le QCM attend WOULD, pas WILL.",
-      "express": { "forme": "présent / prétérit seulement", "exemple": "will → would (prétérit)", "piege": "Pas de futur ni de conditionnel" }
+      "express": {
+        "forme": "présent et prétérit seulement",
+        "exemple": "will → would (prétérit)",
+        "piege": "Pas de futur ni de conditionnel"
+      }
     },
     {
       "id": "C2-R09",
@@ -167,18 +385,46 @@
       "regle": "Formule du groupe verbal : temps + (modal) + (HAVE + -EN) + (BE + -ING) + V. Le temps est porté uniquement par le premier élément du groupe verbal, une seule fois. Ce premier élément porte aussi l'accord avec le sujet.",
       "explication": "Le premier élément (verbe ou premier auxiliaire) reçoit le présent ou le prétérit, et le -s de la 3e personne. Les éléments suivants restent sans temps. D'où l'interdiction du double marquage : « didn't wrote » marque deux fois le prétérit.",
       "exemples": [
-        { "en": "He didn't believe a word.", "fr": "Il n'a pas cru un mot." },
-        { "en": "An auditor never overlooks an anomaly.", "fr": "Un auditeur ne laisse jamais passer une anomalie." },
-        { "en": "She has been working all day.", "fr": "Elle travaille depuis ce matin." },
-        { "en": "They might have been working.", "fr": "Ils étaient peut-être en train de travailler." }
+        {
+          "en": "He didn't believe a word.",
+          "fr": "Il n'a pas cru un mot."
+        },
+        {
+          "en": "An auditor never overlooks an anomaly.",
+          "fr": "Un auditeur ne laisse jamais passer une anomalie."
+        },
+        {
+          "en": "She has been working all day.",
+          "fr": "Elle travaille depuis ce matin."
+        },
+        {
+          "en": "They might have been working.",
+          "fr": "Ils étaient peut-être en train de travailler."
+        }
       ],
       "erreurs": [
-        { "faux": "He didn't believed a word.", "correct": "He didn't believe a word.", "pourquoi": "Le prétérit est déjà porté par DID : pas de double marquage." },
-        { "faux": "An auditor never overlook an anomaly.", "correct": "An auditor never overlooks an anomaly.", "pourquoi": "Le premier élément porte l'accord : -s à la 3e personne." }
+        {
+          "faux": "He didn't believed a word.",
+          "correct": "He didn't believe a word.",
+          "pourquoi": "Le prétérit est déjà porté par DID : pas de double marquage."
+        },
+        {
+          "faux": "An auditor never overlook an anomaly.",
+          "correct": "An auditor never overlooks an anomaly.",
+          "pourquoi": "Le premier élément porte l'accord : -s à la 3e personne."
+        }
       ],
-      "declencheurs": ["did / didn't + …", "3e personne du singulier", "never / always + présent"],
+      "declencheurs": [
+        "did / didn't + …",
+        "3e personne du singulier",
+        "never / always + présent"
+      ],
       "piege_qcm": "« didn't believed », « doesn't knows » : un seul marquage du temps, sur le premier élément.",
-      "express": { "forme": "temps + (modal) + (HAVE-EN) + (BE-ING) + V", "exemple": "didn't believe", "piege": "Temps marqué une seule fois" }
+      "express": {
+        "forme": "temps + (modal) + (HAVE-EN) + (BE-ING) + V",
+        "exemple": "didn't believe",
+        "piege": "Temps marqué une seule fois"
+      }
     },
     {
       "id": "C2-R10",
@@ -187,18 +433,46 @@
       "regle": "L'ordre est strict : modal, puis HAVE + -EN, puis BE + -ING, puis le verbe. Le modal se place toujours en tête, et un modal ne peut jamais être suivi d'un autre modal.",
       "explication": "Chaque élément impose sa marque à l'élément suivant : un modal est suivi de la base verbale (have), HAVE impose -EN au suivant (been), BE impose -ING au suivant (working). D'où « must have been working » et jamais « must been have ».",
       "exemples": [
-        { "en": "John may have worked.", "fr": "John a peut-être travaillé." },
-        { "en": "John may be working.", "fr": "John est peut-être en train de travailler." },
-        { "en": "They must have been laundering money.", "fr": "Ils devaient blanchir de l'argent depuis un moment." },
-        { "en": "John might have been working.", "fr": "John était peut-être en train de travailler." }
+        {
+          "en": "John may have worked.",
+          "fr": "John a peut-être travaillé."
+        },
+        {
+          "en": "John may be working.",
+          "fr": "John est peut-être en train de travailler."
+        },
+        {
+          "en": "They must have been laundering money.",
+          "fr": "Ils devaient blanchir de l'argent depuis un moment."
+        },
+        {
+          "en": "John might have been working.",
+          "fr": "John était peut-être en train de travailler."
+        }
       ],
       "erreurs": [
-        { "faux": "They must been have laundering money.", "correct": "They must have been laundering money.", "pourquoi": "Ordre : modal + HAVE + -EN + BE + -ING." },
-        { "faux": "He will can come.", "correct": "He will be able to come.", "pourquoi": "Deux modaux ne se suivent jamais." }
+        {
+          "faux": "They must been have laundering money.",
+          "correct": "They must have been laundering money.",
+          "pourquoi": "Ordre : modal + HAVE + -EN + BE + -ING."
+        },
+        {
+          "faux": "He will can come.",
+          "correct": "He will be able to come.",
+          "pourquoi": "Deux modaux ne se suivent jamais."
+        }
       ],
-      "declencheurs": ["modal + passé", "depuis longtemps + modal", "deux auxiliaires ou plus"],
+      "declencheurs": [
+        "modal + passé",
+        "depuis longtemps + modal",
+        "deux auxiliaires ou plus"
+      ],
       "piege_qcm": "Les distracteurs inversent HAVE et BE ou placent HAVE devant le modal (have must been).",
-      "express": { "forme": "modal → HAVE-EN → BE-ING → V", "exemple": "must have been working", "piege": "Jamais deux modaux" }
+      "express": {
+        "forme": "modal → HAVE-EN → BE-ING → V",
+        "exemple": "must have been working",
+        "piege": "Jamais deux modaux"
+      }
     },
     {
       "id": "C2-R11",
@@ -207,17 +481,41 @@
       "regle": "BE + -ING et HAVE + -EN sont des formes discontinues : deux éléments séparés (was … -ing, have … -ed). Le passif s'obtient en ajoutant BE + -EN aux autres éléments du groupe verbal.",
       "explication": "Dans « John was working », WAS et -ING forment une seule construction, coupée par le verbe. Le passif fonctionne de la même façon : BE porte le temps et l'accord avec le nouveau sujet, et le verbe prend -EN. D'où « The blueprints were leaked » (pluriel, prétérit).",
       "exemples": [
-        { "en": "John was working.", "fr": "John travaillait." },
-        { "en": "John must have worked.", "fr": "John a dû travailler." },
-        { "en": "The blueprints were leaked last week.", "fr": "Les plans ont fuité la semaine dernière." },
-        { "en": "The report has been written.", "fr": "Le rapport a été rédigé." }
+        {
+          "en": "John was working.",
+          "fr": "John travaillait."
+        },
+        {
+          "en": "John must have worked.",
+          "fr": "John a dû travailler."
+        },
+        {
+          "en": "The blueprints were leaked last week.",
+          "fr": "Les plans ont fuité la semaine dernière."
+        },
+        {
+          "en": "The report has been written.",
+          "fr": "Le rapport a été rédigé."
+        }
       ],
       "erreurs": [
-        { "faux": "The blueprints was leaked.", "correct": "The blueprints were leaked.", "pourquoi": "BE du passif s'accorde avec le sujet pluriel." }
+        {
+          "faux": "The blueprints was leaked.",
+          "correct": "The blueprints were leaked.",
+          "pourquoi": "BE du passif s'accorde avec le sujet pluriel."
+        }
       ],
-      "declencheurs": ["by + agent", "complément d'agent", "sujet qui subit l'action"],
+      "declencheurs": [
+        "by + agent",
+        "complément d'agent",
+        "sujet qui subit l'action"
+      ],
       "piege_qcm": "Au passif, vérifier l'accord de BE avec le sujet (souvent pluriel caché : blueprints, data, police).",
-      "express": { "forme": "passif = BE + V-EN", "exemple": "were leaked by a mole", "piege": "BE s'accorde avec le sujet" }
+      "express": {
+        "forme": "passif = BE + V-EN",
+        "exemple": "were leaked by a mole",
+        "piege": "BE s'accorde avec le sujet"
+      }
     },
     {
       "id": "C2-R12",
@@ -226,18 +524,46 @@
       "regle": "DO permet de passer de la phrase déclarative positive à la négation, à l'emphase et à l'interrogation simples. Il n'existe qu'au présent (do, does) et au prétérit (did), et sa présence exclut tout autre auxiliaire.",
       "explication": "Un verbe lexical ne peut ni s'inverser ni porter NOT : DO vient servir de support. Mais dès qu'un autre auxiliaire est présent (BE, HAVE, un modal), c'est lui qui joue ce rôle : DO devient inutile et impossible. Attention à ne pas confondre l'auxiliaire DO et le verbe lexical DO (faire).",
       "exemples": [
-        { "en": "Do you like it?", "fr": "Est-ce que ça te plaît ?" },
-        { "en": "She was investigating the fraud.", "fr": "Elle enquêtait sur la fraude." },
-        { "en": "What do you do?", "fr": "Que fais-tu dans la vie ?" },
-        { "en": "What did you do to fix it?", "fr": "Qu'as-tu fait pour régler ça ?" }
+        {
+          "en": "Do you like it?",
+          "fr": "Est-ce que ça te plaît ?"
+        },
+        {
+          "en": "She was investigating the fraud.",
+          "fr": "Elle enquêtait sur la fraude."
+        },
+        {
+          "en": "What do you do?",
+          "fr": "Que fais-tu dans la vie ?"
+        },
+        {
+          "en": "What did you do to fix it?",
+          "fr": "Qu'as-tu fait pour régler ça ?"
+        }
       ],
       "erreurs": [
-        { "faux": "She did was investigating.", "correct": "She was investigating.", "pourquoi": "DO est incompatible avec BE + -ING." },
-        { "faux": "What did you to fix it?", "correct": "What did you do to fix it?", "pourquoi": "Il faut l'auxiliaire DID et le verbe lexical DO." }
+        {
+          "faux": "She did was investigating.",
+          "correct": "She was investigating.",
+          "pourquoi": "DO est incompatible avec BE + -ING."
+        },
+        {
+          "faux": "What did you to fix it?",
+          "correct": "What did you do to fix it?",
+          "pourquoi": "Il faut l'auxiliaire DID et le verbe lexical DO."
+        }
       ],
-      "declencheurs": ["question au présent / prétérit simple", "what … do", "négation d'un verbe lexical"],
+      "declencheurs": [
+        "question au présent / prétérit simple",
+        "what … do",
+        "négation d'un verbe lexical"
+      ],
       "piege_qcm": "« did you do » contient deux DO différents : auxiliaire puis lexical. Et DO ne se combine jamais avec BE, HAVE ou un modal.",
-      "express": { "forme": "DO seul, jamais avec un autre aux.", "exemple": "What did you do?", "piege": "Aux DO ≠ verbe DO" }
+      "express": {
+        "forme": "DO seul, jamais avec un autre aux.",
+        "exemple": "What did you do?",
+        "piege": "Aux DO ≠ verbe DO"
+      }
     },
     {
       "id": "C2-R13",
@@ -246,18 +572,45 @@
       "regle": "Structure : (groupe interrogatif) + auxiliaire + sujet. Si le mot interrogatif est sujet de la phrase, on garde l'ordre déclaratif et on n'emploie pas DO.",
       "explication": "L'inversion auxiliaire-sujet signale la question. Mais quand who ou what est lui-même le sujet, il n'y a rien à inverser : « Who broke this lamp? » (quelqu'un a cassé). À l'inverse, « Who did you see? » : who est complément, you est sujet, donc DO. L'anglais pose très peu de questions sans inversion.",
       "exemples": [
-        { "en": "Who broke this lamp?", "fr": "Qui a cassé cette lampe ?" },
-        { "en": "Who did you see?", "fr": "Qui as-tu vu ?" },
-        { "en": "What triggered the collapse?", "fr": "Qu'est-ce qui a provoqué l'effondrement ?" },
-        { "en": "What did the report reveal?", "fr": "Qu'a révélé le rapport ?" }
+        {
+          "en": "Who broke this lamp?",
+          "fr": "Qui a cassé cette lampe ?"
+        },
+        {
+          "en": "Who did you see?",
+          "fr": "Qui as-tu vu ?"
+        },
+        {
+          "en": "What triggered the collapse?",
+          "fr": "Qu'est-ce qui a provoqué l'effondrement ?"
+        },
+        {
+          "en": "What did the report reveal?",
+          "fr": "Qu'a révélé le rapport ?"
+        }
       ],
       "erreurs": [
-        { "faux": "Who did break this lamp?", "correct": "Who broke this lamp?", "pourquoi": "Who est sujet : pas de DO (sauf emphase)." },
-        { "faux": "You are coming?", "correct": "Are you coming?", "pourquoi": "L'anglais privilégie l'inversion." }
+        {
+          "faux": "Who did break this lamp?",
+          "correct": "Who broke this lamp?",
+          "pourquoi": "Who est sujet : pas de DO (sauf emphase)."
+        },
+        {
+          "faux": "You are coming?",
+          "correct": "Are you coming?",
+          "pourquoi": "L'anglais privilégie l'inversion."
+        }
       ],
-      "declencheurs": ["who / what + verbe directement", "qui / qu'est-ce qui (sujet)"],
+      "declencheurs": [
+        "who / what + verbe directement",
+        "qui / qu'est-ce qui (sujet)"
+      ],
       "piege_qcm": "« What did trigger…? » est un piège : what est sujet, donc « What triggered…? ».",
-      "express": { "forme": "Wh- + aux + sujet (sauf wh- sujet)", "exemple": "Who called? / Who did you call?", "piege": "Wh- sujet → pas de DO" }
+      "express": {
+        "forme": "Wh- + aux + sujet (sauf wh- sujet)",
+        "exemple": "Who called? ; Who did you call?",
+        "piege": "Wh- sujet → pas de DO"
+      }
     },
     {
       "id": "C2-R14",
@@ -266,18 +619,48 @@
       "regle": "NOT s'appuie obligatoirement sur un auxiliaire et se place juste après le premier auxiliaire. Les autres négations (never, nothing, no…) ne déclenchent pas DO au présent ou au prétérit simples.",
       "explication": "NOT ne peut pas se placer après un verbe lexical : d'où « He doesn't like ». Mais never, nobody ou nothing ne sont pas des mots qui s'appuient sur un auxiliaire : le verbe reste au présent ou au prétérit simple. Les combiner avec n't crée en plus une double négation.",
       "exemples": [
-        { "en": "He doesn't like horror films.", "fr": "Il n'aime pas les films d'horreur." },
-        { "en": "He never smokes.", "fr": "Il ne fume jamais." },
-        { "en": "She never reveals her sources.", "fr": "Elle ne révèle jamais ses sources." },
-        { "en": "Nothing happened.", "fr": "Il ne s'est rien passé." }
+        {
+          "en": "He doesn't like horror films.",
+          "fr": "Il n'aime pas les films d'horreur."
+        },
+        {
+          "en": "He never smokes.",
+          "fr": "Il ne fume jamais."
+        },
+        {
+          "en": "She never reveals her sources.",
+          "fr": "Elle ne révèle jamais ses sources."
+        },
+        {
+          "en": "Nothing happened.",
+          "fr": "Il ne s'est rien passé."
+        }
       ],
       "erreurs": [
-        { "faux": "He doesn't never smoke.", "correct": "He never smokes.", "pourquoi": "Double négation, et never ne déclenche pas DO." },
-        { "faux": "He does never smoke.", "correct": "He never smokes.", "pourquoi": "Never ne s'appuie pas sur DO." }
+        {
+          "faux": "He doesn't never smoke.",
+          "correct": "He never smokes.",
+          "pourquoi": "Double négation, et never ne déclenche pas DO."
+        },
+        {
+          "faux": "He does never smoke.",
+          "correct": "He never smokes.",
+          "pourquoi": "Never ne s'appuie pas sur DO."
+        }
       ],
-      "declencheurs": ["never", "nothing", "nobody", "no + nom", "not"],
+      "declencheurs": [
+        "never",
+        "nothing",
+        "nobody",
+        "no + nom",
+        "not"
+      ],
       "piege_qcm": "« does never reveal » ou « doesn't never reveal » : avec never, verbe simple + -s.",
-      "express": { "forme": "aux + NOT / never + V-s", "exemple": "He never smokes.", "piege": "Never ≠ DO" }
+      "express": {
+        "forme": "aux + NOT ; never + V-s",
+        "exemple": "He never smokes.",
+        "piege": "Never ≠ DO"
+      }
     },
     {
       "id": "C2-R15",
@@ -286,18 +669,46 @@
       "regle": "Avec un sujet pronom : inversion avec contraction (Isn't he English?) ou forme pleine pour insister (Is he not English?). Avec I et BE : Aren't I? (courant) ou Am I not? (soutenu).",
       "explication": "La contraction n't se colle à l'auxiliaire inversé. La forme pleine sépare NOT et le place après le sujet, ce qui donne un registre soutenu. Pour I + BE, « amn't » n'existe pas en anglais standard : on emploie « aren't I ».",
       "exemples": [
-        { "en": "Isn't he English?", "fr": "N'est-il pas anglais ?" },
-        { "en": "Is he not English?", "fr": "N'est-il donc pas anglais ?" },
-        { "en": "I'm the best candidate, aren't I?", "fr": "Je suis le meilleur candidat, non ?" },
-        { "en": "Am I not right?", "fr": "N'ai-je pas raison ?" }
+        {
+          "en": "Isn't he English?",
+          "fr": "N'est-il pas anglais ?"
+        },
+        {
+          "en": "Is he not English?",
+          "fr": "N'est-il donc pas anglais ?"
+        },
+        {
+          "en": "I'm the best candidate, aren't I?",
+          "fr": "Je suis le meilleur candidat, non ?"
+        },
+        {
+          "en": "Am I not right?",
+          "fr": "N'ai-je pas raison ?"
+        }
       ],
       "erreurs": [
-        { "faux": "Amn't I right?", "correct": "Aren't I right?", "pourquoi": "« Amn't » n'existe pas en anglais standard." },
-        { "faux": "Isn't it not true?", "correct": "Isn't it true? / Is it not true?", "pourquoi": "Double négation." }
+        {
+          "faux": "Amn't I right?",
+          "correct": "Aren't I right?",
+          "pourquoi": "« Amn't » n'existe pas en anglais standard."
+        },
+        {
+          "faux": "Isn't it not true?",
+          "correct": "Isn't it true? / Is it not true?",
+          "pourquoi": "Double négation."
+        }
       ],
-      "declencheurs": ["I am …, …?", "n'est-ce pas", "question qui attend oui"],
+      "declencheurs": [
+        "I am …, …?",
+        "n'est-ce pas",
+        "question qui attend oui"
+      ],
       "piege_qcm": "Après « I am », le tag est « aren't I » : le QCM propose « amn't I » ou « don't I ».",
-      "express": { "forme": "Isn't he? / Is he not? / Aren't I?", "exemple": "I'm late, aren't I?", "piege": "Jamais amn't" }
+      "express": {
+        "forme": "Isn't he? ; Is he not? ; Aren't I?",
+        "exemple": "I'm late, aren't I?",
+        "piege": "Jamais amn't"
+      }
     },
     {
       "id": "C2-R16",
@@ -306,17 +717,41 @@
       "regle": "La construction déclarative emphatique ajoute DO accentué devant la base verbale pour marquer une insistance forte ou une contradiction.",
       "explication": "On emploie DO (do, does, did) quand on veut contredire une idée ou renforcer une affirmation, souvent après une concession (although…). Le temps passe sur DO et le verbe reste à la base : « she did master them ».",
       "exemples": [
-        { "en": "I DO enjoy it.", "fr": "Ça me plaît vraiment." },
-        { "en": "She did eventually master the models.", "fr": "Elle a bel et bien fini par maîtriser les modèles." },
-        { "en": "He DOES work hard, whatever you think.", "fr": "Il travaille dur, quoi que tu en penses." },
-        { "en": "Do sit down.", "fr": "Asseyez-vous donc." }
+        {
+          "en": "I DO enjoy it.",
+          "fr": "Ça me plaît vraiment."
+        },
+        {
+          "en": "She did eventually master the models.",
+          "fr": "Elle a bel et bien fini par maîtriser les modèles."
+        },
+        {
+          "en": "He DOES work hard, whatever you think.",
+          "fr": "Il travaille dur, quoi que tu en penses."
+        },
+        {
+          "en": "Do sit down.",
+          "fr": "Asseyez-vous donc."
+        }
       ],
       "erreurs": [
-        { "faux": "She did eventually mastered them.", "correct": "She did eventually master them.", "pourquoi": "Le temps est porté par DID : base verbale ensuite." }
+        {
+          "faux": "She did eventually mastered them.",
+          "correct": "She did eventually master them.",
+          "pourquoi": "Le temps est porté par DID : base verbale ensuite."
+        }
       ],
-      "declencheurs": ["although … , …", "vraiment, bel et bien", "contradiction"],
+      "declencheurs": [
+        "although … , …",
+        "vraiment, bel et bien",
+        "contradiction"
+      ],
       "piege_qcm": "Après une concession (although she struggled…), le QCM attend « did + V » pour marquer le contraste.",
-      "express": { "forme": "DO accentué + V", "exemple": "I DO like it.", "piege": "Temps sur DO, verbe à la base" }
+      "express": {
+        "forme": "DO accentué + V",
+        "exemple": "I DO like it.",
+        "piege": "Temps sur DO, verbe à la base"
+      }
     },
     {
       "id": "C2-R17",
@@ -325,18 +760,46 @@
       "regle": "Une reprise = sujet + premier auxiliaire, le reste est effacé. Au présent et au prétérit simples, on reprend avec DO. THERE (there is / are) est repris comme sujet. Les indéfinis singuliers (somebody, nobody…) sont repris par THEY avec un auxiliaire au pluriel. BE attributif et HAVE du parfait ne s'omettent pas après le premier auxiliaire.",
       "explication": "La reprise répète le squelette grammatical de la phrase. Si elle ne contient pas d'auxiliaire, DO apparaît. THERE est le sujet grammatical de « there is », donc c'est lui qu'on reprend. Après un modal, on garde BE quand il introduit un attribut : « Why should he be? ».",
       "exemples": [
-        { "en": "Nobody has finished, have they?", "fr": "Personne n'a fini, si ?" },
-        { "en": "There has seldom been such a consensus, has there?", "fr": "Il y a rarement eu un tel consensus, n'est-ce pas ?" },
-        { "en": "He isn't pleased. — Why should he be?", "fr": "Il n'est pas content. — Pourquoi le serait-il ?" },
-        { "en": "Fred likes tennis, doesn't he?", "fr": "Fred aime le tennis, non ?" }
+        {
+          "en": "Nobody has finished, have they?",
+          "fr": "Personne n'a fini, si ?"
+        },
+        {
+          "en": "There has seldom been such a consensus, has there?",
+          "fr": "Il y a rarement eu un tel consensus, n'est-ce pas ?"
+        },
+        {
+          "en": "He isn't pleased. Why should he be?",
+          "fr": "Il n'est pas content. Pourquoi le serait-il ?"
+        },
+        {
+          "en": "Fred likes tennis, doesn't he?",
+          "fr": "Fred aime le tennis, non ?"
+        }
       ],
       "erreurs": [
-        { "faux": "Nobody has finished, has he?", "correct": "Nobody has finished, have they?", "pourquoi": "Indéfini singulier → they + auxiliaire pluriel." },
-        { "faux": "He isn't pleased. — Why should he?", "correct": "Why should he be?", "pourquoi": "BE attributif ne s'efface pas." }
+        {
+          "faux": "Nobody has finished, has he?",
+          "correct": "Nobody has finished, have they?",
+          "pourquoi": "Indéfini singulier → they + auxiliaire pluriel."
+        },
+        {
+          "faux": "He isn't pleased. Why should he?",
+          "correct": "Why should he be?",
+          "pourquoi": "BE attributif ne s'efface pas."
+        }
       ],
-      "declencheurs": ["nobody / somebody / everyone", "there is / there has been", "seldom, hardly (valeur négative)"],
+      "declencheurs": [
+        "nobody / somebody / everyone",
+        "there is / there has been",
+        "seldom, hardly (valeur négative)"
+      ],
       "piege_qcm": "« seldom », « hardly », « never » rendent la phrase négative : le tag est alors positif (has there?).",
-      "express": { "forme": "sujet + 1er aux, reste effacé", "exemple": "Nobody came, did they?", "piege": "Indéfini → they" }
+      "express": {
+        "forme": "sujet + 1er aux, reste effacé",
+        "exemple": "Nobody came, did they?",
+        "piege": "Indéfini → they"
+      }
     },
     {
       "id": "C2-R18",
@@ -345,17 +808,41 @@
       "regle": "Les réponses abrégées reprennent sujet + auxiliaire (I'm sure he DID). La question posée par l'interlocuteur (Have you?) exprime doute, surprise ou indignation. On peut aussi changer de sujet et d'orientation (But Tina DIDN'T).",
       "explication": "Ces reprises évitent de répéter tout le groupe verbal tout en marquant un changement de locuteur. L'auxiliaire est le même que dans la phrase de départ, ou DO si elle est au simple. L'accent tombe sur l'auxiliaire.",
       "exemples": [
-        { "en": "I wonder if Ken liked the film. — I'm sure he DID.", "fr": "Je me demande si Ken a aimé le film. — Je suis sûr que oui." },
-        { "en": "I've sold my motorbike. — Have you?", "fr": "J'ai vendu ma moto. — Ah bon ?" },
-        { "en": "I think Ken liked it. But Tina DIDN'T.", "fr": "Je crois que Ken a aimé. Mais pas Tina." },
-        { "en": "Will she come? — Yes, she will.", "fr": "Viendra-t-elle ? — Oui." }
+        {
+          "en": "I wonder if Ken liked the film. I'm sure he DID.",
+          "fr": "Je me demande si Ken a aimé le film. Je suis sûr que oui."
+        },
+        {
+          "en": "I've sold my motorbike. Have you?",
+          "fr": "J'ai vendu ma moto. Ah bon ?"
+        },
+        {
+          "en": "I think Ken liked it. But Tina DIDN'T.",
+          "fr": "Je crois que Ken a aimé. Mais pas Tina."
+        },
+        {
+          "en": "Will she come? Yes, she will.",
+          "fr": "Viendra-t-elle ? Oui."
+        }
       ],
       "erreurs": [
-        { "faux": "I've sold my motorbike. — Did you?", "correct": "Have you?", "pourquoi": "On reprend l'auxiliaire de la phrase (HAVE)." }
+        {
+          "faux": "I've sold my motorbike. Did you?",
+          "correct": "Have you?",
+          "pourquoi": "On reprend l'auxiliaire de la phrase (HAVE)."
+        }
       ],
-      "declencheurs": ["ah bon ?", "oui / non + sujet", "mais lui non"],
+      "declencheurs": [
+        "ah bon ?",
+        "oui / non + sujet",
+        "mais lui non"
+      ],
       "piege_qcm": "Le QCM propose DO alors que la phrase contient déjà un auxiliaire (have, will) : on reprend celui-là.",
-      "express": { "forme": "sujet + aux (accentué)", "exemple": "Have you? / But Tina didn't.", "piege": "Même auxiliaire que la phrase" }
+      "express": {
+        "forme": "sujet + aux (accentué)",
+        "exemple": "Have you? ; But Tina didn't.",
+        "piege": "Même auxiliaire que la phrase"
+      }
     },
     {
       "id": "C2-R19",
@@ -364,17 +851,41 @@
       "regle": "Structure So + sujet + auxiliaire, sans inversion. Elle confirme avec surprise ce qui vient d'être dit.",
       "explication": "Il ne faut pas la confondre avec « so + auxiliaire + sujet » (moi aussi), qui exige l'inversion. Sans inversion, on ne parle pas d'un nouveau sujet : on constate que c'est bien vrai pour le même sujet.",
       "exemples": [
-        { "en": "Someone has been trying to open the door. — So they have!", "fr": "Quelqu'un a essayé d'ouvrir la porte. — C'est vrai, ma parole !" },
-        { "en": "Look, the unions have ratified it! — So they have!", "fr": "Regarde, les syndicats l'ont ratifié ! — Mais oui, c'est vrai !" },
-        { "en": "It's snowing! — So it is!", "fr": "Il neige ! — Tiens, c'est vrai !" },
-        { "en": "You've lost weight. — So I have!", "fr": "Tu as maigri. — Ah oui, c'est vrai !" }
+        {
+          "en": "Someone has been trying to open the door. So they have!",
+          "fr": "Quelqu'un a essayé d'ouvrir la porte. C'est vrai, ma parole !"
+        },
+        {
+          "en": "Look, the unions have ratified it! So they have!",
+          "fr": "Regarde, les syndicats l'ont ratifié ! Mais oui, c'est vrai !"
+        },
+        {
+          "en": "It's snowing! So it is!",
+          "fr": "Il neige ! Tiens, c'est vrai !"
+        },
+        {
+          "en": "You've lost weight. So I have!",
+          "fr": "Tu as maigri. Ah oui, c'est vrai !"
+        }
       ],
       "erreurs": [
-        { "faux": "Look, they've ratified it! — So have they!", "correct": "So they have!", "pourquoi": "Même sujet, constat surpris : pas d'inversion." }
+        {
+          "faux": "Look, they've ratified it! So have they!",
+          "correct": "So they have!",
+          "pourquoi": "Même sujet, constat surpris : pas d'inversion."
+        }
       ],
-      "declencheurs": ["look!", "c'est vrai !", "même sujet, surprise"],
+      "declencheurs": [
+        "look!",
+        "c'est vrai !",
+        "même sujet, surprise"
+      ],
       "piege_qcm": "Le QCM met « so have they » (moi aussi) en face de « so they have » (confirmation) : même sujet = pas d'inversion.",
-      "express": { "forme": "So + sujet + aux", "exemple": "So it is!", "piege": "Pas d'inversion ici" }
+      "express": {
+        "forme": "So + sujet + aux",
+        "exemple": "So it is!",
+        "piege": "Pas d'inversion ici"
+      }
     },
     {
       "id": "C2-R20",
@@ -383,17 +894,41 @@
       "regle": "Le question tag général inverse l'orientation : phrase positive → tag négatif, phrase négative → tag positif. Le « same way tag » garde la même orientation (souvent positive) pour marquer l'ironie ou la surprise.",
       "explication": "Le tag reprend l'auxiliaire (ou DO) et le sujet sous forme de pronom. L'orientation s'inverse pour demander confirmation. Quand on garde la même orientation, on ne demande plus confirmation : on réagit à une découverte, souvent avec ironie (So you've lost your passport, have you?).",
       "exemples": [
-        { "en": "Fred likes tennis, doesn't he?", "fr": "Fred aime le tennis, n'est-ce pas ?" },
-        { "en": "The pursuit of profit jeopardizes stability, doesn't it?", "fr": "La course au profit menace la stabilité, non ?" },
-        { "en": "So you've lost your passport, have you?", "fr": "Alors comme ça, tu as perdu ton passeport ?" },
-        { "en": "He won't come, will he?", "fr": "Il ne viendra pas, si ?" }
+        {
+          "en": "Fred likes tennis, doesn't he?",
+          "fr": "Fred aime le tennis, n'est-ce pas ?"
+        },
+        {
+          "en": "The pursuit of profit jeopardizes stability, doesn't it?",
+          "fr": "La course au profit menace la stabilité, non ?"
+        },
+        {
+          "en": "So you've lost your passport, have you?",
+          "fr": "Alors comme ça, tu as perdu ton passeport ?"
+        },
+        {
+          "en": "He won't come, will he?",
+          "fr": "Il ne viendra pas, si ?"
+        }
       ],
       "erreurs": [
-        { "faux": "The pursuit of profit jeopardizes stability, isn't it?", "correct": "…, doesn't it?", "pourquoi": "Pas d'auxiliaire dans la phrase : le tag se fait avec DO." }
+        {
+          "faux": "The pursuit of profit jeopardizes stability, isn't it?",
+          "correct": "…, doesn't it?",
+          "pourquoi": "Pas d'auxiliaire dans la phrase : le tag se fait avec DO."
+        }
       ],
-      "declencheurs": ["n'est-ce pas ?", "so you've…", "alors comme ça…"],
+      "declencheurs": [
+        "n'est-ce pas ?",
+        "so you've…",
+        "alors comme ça…"
+      ],
       "piege_qcm": "« isn't it » passe-partout est faux : le tag reprend l'auxiliaire réel (ou DO). Et « So you've…, have you? » garde le positif.",
-      "express": { "forme": "+ → tag − / − → tag + / same way +", "exemple": "He lies, doesn't he?", "piege": "Jamais isn't it par défaut" }
+      "express": {
+        "forme": "positive → tag négatif ; négative → tag positif",
+        "exemple": "He lies, doesn't he?",
+        "piege": "Jamais isn't it par défaut"
+      }
     },
     {
       "id": "C2-R21",
@@ -402,17 +937,41 @@
       "regle": "Pour renvoyer la question (« Et vous ? »), on change de sujet : I prefer this one. Don't YOU? Pour ajouter une remarque qui insiste, on change d'auxiliaire : I've never played it, and I never WILL.",
       "explication": "Dans la question renvoyée, l'accent tombe sur le nouveau sujet et la forme négative cherche l'adhésion de l'interlocuteur. Dans la remarque ajoutée, le nouvel auxiliaire (will au lieu de have) projette l'idée dans une autre perspective.",
       "exemples": [
-        { "en": "I prefer this one. Don't YOU?", "fr": "Je préfère celui-ci. Pas toi ?" },
-        { "en": "I refuse to do it. Don't YOU?", "fr": "Je refuse de le faire. Pas toi ?" },
-        { "en": "I've never played it, and I never WILL.", "fr": "Je n'y ai jamais joué, et je n'y jouerai jamais." },
-        { "en": "She has never disclosed her sources, and she never will.", "fr": "Elle n'a jamais révélé ses sources, et ne le fera jamais." }
+        {
+          "en": "I prefer this one. Don't YOU?",
+          "fr": "Je préfère celui-ci. Pas toi ?"
+        },
+        {
+          "en": "I refuse to do it. Don't YOU?",
+          "fr": "Je refuse de le faire. Pas toi ?"
+        },
+        {
+          "en": "I've never played it, and I never WILL.",
+          "fr": "Je n'y ai jamais joué, et je n'y jouerai jamais."
+        },
+        {
+          "en": "She has never disclosed her sources, and she never will.",
+          "fr": "Elle n'a jamais révélé ses sources, et ne le fera jamais."
+        }
       ],
       "erreurs": [
-        { "faux": "She has never disclosed them, and she never has.", "correct": "…, and she never will.", "pourquoi": "La remarque change d'auxiliaire pour se projeter." }
+        {
+          "faux": "She has never disclosed them, and she never has.",
+          "correct": "…, and she never will.",
+          "pourquoi": "La remarque change d'auxiliaire pour se projeter."
+        }
       ],
-      "declencheurs": ["et toi ?", "and … never will", "pas toi ?"],
+      "declencheurs": [
+        "et toi ?",
+        "and … never will",
+        "pas toi ?"
+      ],
       "piege_qcm": "Pour « et elle ne le fera jamais », le QCM tend « has » ou « does » : il faut WILL.",
-      "express": { "forme": "Don't YOU? / and I never WILL", "exemple": "I like it. Don't you?", "piege": "Changer d'auxiliaire pour la remarque" }
+      "express": {
+        "forme": "Don't YOU? ; and I never WILL",
+        "exemple": "I like it. Don't you?",
+        "piege": "Changer d'auxiliaire pour la remarque"
+      }
     },
     {
       "id": "C2-R22",
@@ -421,18 +980,48 @@
       "regle": "So / neither / nor + auxiliaire + sujet, avec inversion obligatoire (So did his brother). Ou sujet + auxiliaire + too / either, sans inversion et avec le sujet accentué (His brother did too).",
       "explication": "SO s'emploie après une phrase positive, NEITHER ou NOR après une phrase négative. Avec too (positif) et either (négatif), le sujet vient en tête et il n'y a pas d'inversion. Les deux structures ont exactement le même sens.",
       "exemples": [
-        { "en": "He sent us an email, and so did his brother.", "fr": "Il nous a envoyé un mail, et son frère aussi." },
-        { "en": "They haven't yielded, and neither have the monopolies.", "fr": "Ils n'ont pas cédé, et les monopoles non plus." },
-        { "en": "He sent us a text, and his brother did too.", "fr": "Il nous a envoyé un texto, et son frère aussi." },
-        { "en": "I can't swim, and she can't either.", "fr": "Je ne sais pas nager, et elle non plus." }
+        {
+          "en": "He sent us an email, and so did his brother.",
+          "fr": "Il nous a envoyé un mail, et son frère aussi."
+        },
+        {
+          "en": "They haven't yielded, and neither have the monopolies.",
+          "fr": "Ils n'ont pas cédé, et les monopoles non plus."
+        },
+        {
+          "en": "He sent us a text, and his brother did too.",
+          "fr": "Il nous a envoyé un texto, et son frère aussi."
+        },
+        {
+          "en": "I can't swim, and she can't either.",
+          "fr": "Je ne sais pas nager, et elle non plus."
+        }
       ],
       "erreurs": [
-        { "faux": "…, and so the ECB did.", "correct": "…, and so did the ECB.", "pourquoi": "Avec so / neither, l'inversion est obligatoire." },
-        { "faux": "…, and the funds too did.", "correct": "…, and the funds did too.", "pourquoi": "Too se place en fin, sans inversion." }
+        {
+          "faux": "…, and so the ECB did.",
+          "correct": "…, and so did the ECB.",
+          "pourquoi": "Avec so / neither, l'inversion est obligatoire."
+        },
+        {
+          "faux": "…, and the funds too did.",
+          "correct": "…, and the funds did too.",
+          "pourquoi": "Too se place en fin, sans inversion."
+        }
       ],
-      "declencheurs": ["moi aussi", "moi non plus", "and so…", "and neither…", "too / either"],
+      "declencheurs": [
+        "moi aussi",
+        "moi non plus",
+        "and so…",
+        "and neither…",
+        "too / either"
+      ],
       "piege_qcm": "Mélange des deux structures : « neither the monopolies have » (manque l'inversion) ou « the monopolies haven't neither » (il faut either).",
-      "express": { "forme": "so / neither + aux + S · S + aux + too / either", "exemple": "So did I. / I did too.", "piege": "Inversion seulement avec so / neither" }
+      "express": {
+        "forme": "so, neither + aux + S · S + aux + too, either",
+        "exemple": "So did I. ; I did too.",
+        "piege": "Inversion seulement avec so / neither"
+      }
     },
     {
       "id": "C2-R23",
@@ -441,18 +1030,46 @@
       "regle": "'s peut transcrire is, has, does (familier), as (familier) ou être la marque du génitif. 'd peut transcrire had, would ou did (familier).",
       "explication": "On identifie la forme grâce à ce qui suit. 's + V-ING ou attribut → is ; 's + V-EN → has. 'd + V-EN → had ; 'd + base verbale → would. Le génitif se reconnaît à un nom après 's (John's car).",
       "exemples": [
-        { "en": "He's barely spoken since. (has)", "fr": "Il a à peine parlé depuis." },
-        { "en": "She's working. (is)", "fr": "Elle travaille." },
-        { "en": "If they'd known… (had)", "fr": "S'ils avaient su…" },
-        { "en": "I'd like a coffee. (would)", "fr": "Je voudrais un café." }
+        {
+          "en": "He's barely spoken since. (has)",
+          "fr": "Il a à peine parlé depuis."
+        },
+        {
+          "en": "She's working. (is)",
+          "fr": "Elle travaille."
+        },
+        {
+          "en": "If they'd known… (had)",
+          "fr": "S'ils avaient su…"
+        },
+        {
+          "en": "I'd like a coffee. (would)",
+          "fr": "Je voudrais un café."
+        }
       ],
       "erreurs": [
-        { "faux": "« He's spoken » = he is spoken", "correct": "he has spoken", "pourquoi": "'s + V-EN (actif) → has." },
-        { "faux": "« If they'd known » = if they would known", "correct": "if they had known", "pourquoi": "'d + V-EN → had." }
+        {
+          "faux": "« He's spoken » = he is spoken",
+          "correct": "he has spoken",
+          "pourquoi": "'s + V-EN (actif) → has."
+        },
+        {
+          "faux": "« If they'd known » = if they would known",
+          "correct": "if they had known",
+          "pourquoi": "'d + V-EN → had."
+        }
       ],
-      "declencheurs": ["'s + V-EN", "'d + V-EN", "'d + base verbale"],
+      "declencheurs": [
+        "'s + V-EN",
+        "'d + V-EN",
+        "'d + base verbale"
+      ],
       "piege_qcm": "Regarder la forme qui suit : V-EN après 's ou 'd signale HAS ou HAD.",
-      "express": { "forme": "'s = is / has · 'd = had / would", "exemple": "He's gone (has) / I'd go (would)", "piege": "Regarder le mot suivant" }
+      "express": {
+        "forme": "'s = is ou has · 'd = had ou would",
+        "exemple": "He's gone (has) ; I'd go (would)",
+        "piege": "Regarder le mot suivant"
+      }
     }
   ]
 }

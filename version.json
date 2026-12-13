@@ -1,9 +1,10 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "date": "2026-12-13",
   "notes": [
-    "La taille du texte s'applique aux cartes, aux QCM, à Express et à Parcourir",
-    "Nouveau thème « Perso » qui garde tes propres couleurs",
-    "Couleurs GMZ revues : règle en rouge, explication gris clair, erreur à éviter en orange"
+    "Logo et icône en version sombre quand l'app ou le téléphone est en sombre",
+    "Nombre de cartes par jour et durée de l'examen : liste de chiffres à faire défiler",
+    "Express : forme en vert dans un cadre, exemple en bleu, piège en rouge, aussi en défilement",
+    "Plus aucun tiret dans l'application"
   ]
 }

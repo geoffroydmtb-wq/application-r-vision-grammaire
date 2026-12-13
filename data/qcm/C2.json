@@ -967,15 +967,15 @@
    "regle": "C2-R01",
    "type": "trou",
    "source": "Nouvelle",
-   "enonce": "___ your sister speak Spanish fluently? — Yes, she can.",
+   "enonce": "___ your sister speak Spanish fluently? Yes, she can.",
    "reponses": [
     "Can"
    ],
    "explication": "La réponse « she can » reprend l'auxiliaire CAN : la question se forme par inversion de CAN, sans DO.",
-   "phrase": "**Can** your sister speak Spanish fluently? — Yes, she can.",
+   "phrase": "**Can** your sister speak Spanish fluently? Yes, she can.",
    "reperer": "La réponse « she can » reprend l'auxiliaire de la question.",
    "regle_courte": "Question par inversion de CAN, sans DO.",
-   "traduction": "Ta sœur parle-t-elle couramment espagnol ? — Oui."
+   "traduction": "Ta sœur parle-t-elle couramment espagnol ? Oui."
   },
   {
    "id": "C2-Q042",
@@ -1012,15 +1012,15 @@
    "regle": "C2-R13",
    "type": "trou",
    "source": "Nouvelle",
-   "enonce": "Who ___ (call) you so late last night? — My boss, unfortunately.",
+   "enonce": "Who ___ (call) you so late last night? My boss, unfortunately.",
    "reponses": [
     "called"
    ],
    "explication": "WHO est sujet : ordre déclaratif, sans DO. Prétérit simple : called.",
-   "phrase": "Who **called** you so late last night? — My boss, unfortunately.",
+   "phrase": "Who **called** you so late last night? My boss, unfortunately.",
    "reperer": "WHO est le sujet de « call » (la réponse est le patron).",
    "regle_courte": "Mot interrogatif sujet : ordre déclaratif, sans DO.",
-   "traduction": "Qui t'a appelé si tard hier soir ? — Mon patron, malheureusement."
+   "traduction": "Qui t'a appelé si tard hier soir ? Mon patron, malheureusement."
   },
   {
    "id": "C2-Q045",

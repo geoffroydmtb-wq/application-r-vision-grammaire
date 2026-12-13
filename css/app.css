@@ -1,4 +1,4 @@
-/* Grammaire anglaise — style « verre » (clair et sombre) */
+/* Grammaire anglaise, style « verre » (clair et sombre) */
 :root {
   --bg: #EEF0F7;
   --blob1: rgba(116, 146, 255, .42);
@@ -362,13 +362,19 @@ details[open].blk > summary svg { transform: rotate(180deg); }
 .xlist > .xi { padding: 20px 22px; }
 .xlist > .xi + .xi { border-top: 1px solid var(--hair); }
 .xi h3 { font-size: 18px; font-weight: 600; line-height: 1.3; cursor: pointer; }
-.xi .f { font-family: var(--mono); color: var(--blue-ink); font-size: 16px; margin-top: 8px; }
-.xi .e { font-style: italic; margin-top: 8px; }
-.xi .p { color: var(--red); margin-top: 8px; }
+/* Express : forme en vert dans un cadre, exemple en bleu, piège en rouge */
+.xf { display: inline-block; font-family: var(--mono); color: var(--green); background: rgba(28, 133, 69, .08); border: 1.5px solid rgba(28, 133, 69, .55); border-radius: 10px; padding: 5px 11px; margin-top: 8px; font-size: var(--card-font); }
+[data-theme="dark"] .xf { background: rgba(91, 217, 138, .1); border-color: rgba(91, 217, 138, .5); }
+.xe { color: var(--blue-ink); font-style: italic; margin-top: 8px; font-size: var(--card-font); }
+.xp { color: var(--red); margin-top: 8px; font-size: var(--card-font); }
+.xrun { padding: 18px 20px; }
+.xrun .xl { font-size: calc(var(--card-font) * .82); font-weight: 700; color: var(--ink-2); margin-top: 14px; }
+.xrun .xl:first-child { margin-top: 0; }
+.xrun .xf, .xrun .xe, .xrun .xp { margin-top: 6px; }
 .reveal { margin-top: 8px; border: 1.5px dashed color-mix(in srgb, var(--ink-3) 45%, transparent); background: none; border-radius: 10px; padding: 6px 14px; font-size: 16px; color: var(--ink-2); }
 @media (min-width: 900px) {
   .xlist > .xi { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 20px; align-items: start; }
-  .xi .f, .xi .e, .xi .p, .xi .reveal { margin-top: 0; }
+  .xi .xf, .xi .xe, .xi .xp, .xi .reveal { margin-top: 0; }
   .xi > div { display: flex; flex-direction: column; align-items: flex-start; }
 }
 
@@ -606,7 +612,17 @@ details.blk > summary svg, .acc .chev { transition: transform .3s cubic-bezier(.
 .tint { font-size: var(--card-font); }
 .tint .lab { font-size: calc(var(--card-font) * .88); }
 .xi h3, .acc > summary { font-size: calc(var(--card-font) * 1.1); }
-.xi .f, .xi .e, .xi .p, .reveal { font-size: var(--card-font); }
+.reveal { font-size: var(--card-font); }
 .fs-sample { flex-basis: 100%; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--hair); font-size: var(--card-font); line-height: 1.45; transition: font-size .2s ease; }
 .seg.presets button { font-size: 14px; padding: 10px 2px; }
 @media (max-width: 420px) { .seg.presets button { font-size: 13px; } }
+
+/* Pas de zoom involontaire au double toucher */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+/* Chiffre à faire défiler (roue native du téléphone) */
+.picker { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px 8px 16px; border-radius: 12px; background: var(--hair); font-weight: 600; font-size: 17px; cursor: pointer; }
+[data-theme="dark"] .picker { background: rgba(255, 255, 255, .08); }
+.picker .ud { width: 18px; height: 18px; color: var(--blue-ink); stroke-width: 2.2; }
+.picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.pdf-zoom button { display: grid; place-items: center; color: var(--ink); }
+.pdf-zoom svg.i { width: 20px; height: 20px; }

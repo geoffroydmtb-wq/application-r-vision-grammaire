@@ -1,4 +1,4 @@
-# Révision de grammaire anglaise — GMZ Group
+# Révision de grammaire anglaise, GMZ Group
 
 Application web de révision de la grammaire anglaise (prépa D2), organisée selon le sommaire du manuel.
 
