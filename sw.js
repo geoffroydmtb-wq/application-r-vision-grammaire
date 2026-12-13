@@ -1,5 +1,5 @@
 /* Hors connexion : réseau d'abord, cache en secours. */
-const CACHE = 'grammaire-1.6.0';
+const CACHE = 'grammaire-1.6.1';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', e => {

@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.6.0';
+  const APP_VERSION = '1.6.1';
   const APP_DATE = '13 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -946,8 +946,19 @@
   let tutoI = -1, tutoRaf = 0, tutoWait = 0, tutoLock = false;
   const visible = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const findTarget = sel => $$(sel).find(visible) || null;
+  // Le tutoriel ne touche pas à la progression : copie au début, restauration à la fin.
+  const TUTO_BACKUP = 'gmz-tuto-sauvegarde';
+  const progressOf = () => JSON.stringify({ srs: S.srs, q: S.q, err: S.err, daily: S.daily });
+  function restoreProgress() {
+    let b = null;
+    try { b = JSON.parse(localStorage.getItem(TUTO_BACKUP)); } catch (e) { b = null; }
+    if (b) { S.srs = b.srs || {}; S.q = b.q || {}; S.err = b.err || {}; S.daily = b.daily || {}; save(); }
+    try { localStorage.removeItem(TUTO_BACKUP); } catch (e) { /* rien */ }
+    FS = null; QS = null; XR = null;
+  }
   function startTuto() {
     closeSheet();
+    try { if (!localStorage.getItem(TUTO_BACKUP)) localStorage.setItem(TUTO_BACKUP, progressOf()); } catch (e) { /* rien */ }
     let o = $('#tuto');
     if (!o) {
       o = document.createElement('div'); o.id = 'tuto'; o.className = 'tuto';
@@ -963,7 +974,8 @@
   }
   function endTuto() {
     tutoI = -1; cancelAnimationFrame(tutoRaf); clearInterval(tutoWait);
-    S.tutoDone = TUTO_KEY; save();
+    restoreProgress();
+    S.tutoDone = TUTO_KEY; save(); updateNav();
     document.removeEventListener('click', tutoClick, true);
     const o = $('#tuto'); if (o) { o.classList.add('out'); setTimeout(() => o.remove(), 300); }
     document.body.classList.remove('tuto-on');
@@ -1122,6 +1134,7 @@
 
   /* ---------- Démarrage ---------- */
   document.addEventListener('DOMContentLoaded', async () => {
+    try { if (localStorage.getItem(TUTO_BACKUP)) restoreProgress(); } catch (e) { /* rien */ }
     applyTheme();
     buildNav();
     const bar = $('#splash-bar');
