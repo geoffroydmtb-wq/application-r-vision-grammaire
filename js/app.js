@@ -41,6 +41,7 @@
   /* ---------- Réglages et stockage local ---------- */
   const KEY = 'gmz-grammaire-v1';
   const PALETTE = ['#FFFFFF', '#E3DBFB', '#D3EBD6', '#F8D3CC', '#EEF0B3', '#D3E3FA'];
+  const TITLE_COLORS = ['#2F5BEA', '#D23A2E', '#1C8545', '#D26A16', '#7A3FD1', '#0E8A8A'];
   const PRESETS = {
     'Défaut': { regle: '#E3DBFB', explication: '#FFFFFF', exemples: '#D3EBD6', erreurs: '#F8D3CC', piege: '#EEF0B3', declencheurs: '#D3E3FA' },
     'GMZ': { regle: '#FFE5E5', explication: '#FFFFFF', exemples: '#CFE2F3', erreurs: '#FFE5E5', piege: '#FFF2CC', declencheurs: '#E4F3E6' },
@@ -224,9 +225,10 @@
       case 'piege': body = `<p>${esc(r.piege_qcm)}</p>`; break;
       case 'declencheurs': body = `<div class="trig">${r.declencheurs.map(d => `<span>${esc(d)}</span>`).join('')}</div>`; break;
     }
-    const lab = `<span class="lab">${esc(b.label)}${count ? ` <span class="cnt">${count}</span>` : ''}</span>`;
+    const tc = b.title ? ` tc" style="--tc:${esc(b.title)}` : '';
+    const lab = `<span class="lab${tc}">${esc(b.label)}${count ? ` <span class="cnt">${count}</span>` : ''}</span>`;
     if (b.collapsed) return `<details class="${cls}"${st}><summary>${lab}${icon('down')}</summary>${body}</details>`;
-    return `<div class="${cls}"${st}><div class="lab">${esc(b.label)}${count ? ` <span class="cnt" style="color:var(--ink-3);font-weight:400">${count}</span>` : ''}</div>${body}</div>`;
+    return `<div class="${cls}"${st}><div class="lab${tc}">${esc(b.label)}${count ? ` <span class="cnt" style="color:var(--ink-3);font-weight:400">${count}</span>` : ''}</div>${body}</div>`;
   }
   const blocksHTML = (r, cols) => `<div class="blocks${cols ? ' cols' : ''}" style="--card-font:${S.settings.fontSize}px">${S.settings.blocks.filter(b => !b.hidden).map(b => blockHTML(b, r)).join('')}</div>`;
   function openRule(id) {
@@ -684,10 +686,12 @@
       ${seg('s-preset', Object.keys(PRESETS).map(p => [p, p]), st.preset)}
       <div class="section-label">Blocs de la carte</div>
       <div class="glass sgroup" id="blocks">${st.blocks.map((b, i) => `<div class="bitem${openBlock === b.key ? ' open' : ''}" data-i="${i}">
-        <button class="bhead"><span class="bchip" style="background:${st.style === 'flat' ? esc(b.fill) : 'var(--glass-2)'};color:${st.style === 'flat' ? '#14161F' : 'var(--ink)'}">${esc(b.label)}</span><span class="bstate">${state(b)}</span>${icon('right', 'chev')}</button>
+        <button class="bhead"><span class="bchip" style="background:${st.style === 'flat' ? esc(b.fill) : 'var(--glass-2)'};color:${b.title ? esc(b.title) : st.style === 'flat' ? '#14161F' : 'var(--ink)'}">${esc(b.label)}</span><span class="bstate">${state(b)}</span>${icon('right', 'chev')}</button>
         ${openBlock === b.key ? `<div class="bbody">
           <div class="small">Couleur du fond (style Aplats)</div>
           <div class="swatches">${PALETTE.map(c => `<button class="sw${b.fill.toUpperCase() === c ? ' on' : ''}" data-fill="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}<label class="sw add${PALETTE.includes(b.fill.toUpperCase()) ? '' : ' on'}" aria-label="Autre couleur">+<input type="color" value="${esc(b.fill)}"></label></div>
+          <div class="small" style="margin-top:6px">Couleur du titre</div>
+          <div class="swatches"><button class="sw auto${b.title ? '' : ' on'}" data-title="" aria-label="Couleur par défaut">Aa</button>${TITLE_COLORS.map(c => `<button class="sw tcol${(b.title || '').toUpperCase() === c ? ' on' : ''}" data-title="${c}" style="color:${c}" aria-label="Titre ${c}">Aa</button>`).join('')}<label class="sw add${b.title && !TITLE_COLORS.includes(b.title.toUpperCase()) ? ' on' : ''}" aria-label="Autre couleur de titre">+<input type="color" data-tcustom value="${esc(b.title || '#2F5BEA')}"></label></div>
           <div class="srow"><span class="lbl">Replié à l'ouverture</span><label class="toggle"><input type="checkbox" data-f="collapsed"${b.collapsed ? ' checked' : ''}><i></i></label></div>
           <div class="srow"><span class="lbl">Afficher le bloc</span><label class="toggle"><input type="checkbox" data-f="shown"${b.hidden ? '' : ' checked'}><i></i></label></div>
           <div class="mv"><button data-mv="-1"${i === 0 ? ' disabled' : ''}>Monter</button><button data-mv="1"${i === st.blocks.length - 1 ? ' disabled' : ''}>Descendre</button></div>
@@ -719,7 +723,9 @@
       const b = st.blocks[+row.dataset.i];
       $('.bhead', row).addEventListener('click', () => { openBlock = openBlock === b.key ? null : b.key; rerender(); });
       $$('[data-fill]', row).forEach(sw => sw.addEventListener('click', () => { b.fill = sw.dataset.fill; st.style = 'flat'; save(); rerender(); }));
-      const ci = $('input[type=color]', row); if (ci) ci.addEventListener('change', () => { b.fill = ci.value.toUpperCase(); st.style = 'flat'; save(); rerender(); });
+      const ci = $('input[type=color]:not([data-tcustom])', row); if (ci) ci.addEventListener('change', () => { b.fill = ci.value.toUpperCase(); st.style = 'flat'; save(); rerender(); });
+      $$('[data-title]', row).forEach(sw => sw.addEventListener('click', () => { b.title = sw.dataset.title || null; save(); rerender(); }));
+      const tci = $('input[data-tcustom]', row); if (tci) tci.addEventListener('change', () => { b.title = tci.value.toUpperCase(); save(); rerender(); });
       $$('input[data-f]', row).forEach(t => t.addEventListener('change', () => {
         if (t.dataset.f === 'collapsed') b.collapsed = t.checked; else b.hidden = !t.checked;
         save(); rerender();
