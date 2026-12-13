@@ -1,0 +1,294 @@
+{
+  "chapitres": [
+    {
+      "id": "C2",
+      "numero": 2,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Auxiliaires et verbes",
+      "fiche": "fiches/C2.pdf",
+      "regles": "data/regles/C2.json",
+      "qcm": "data/qcm/C2.json"
+    },
+    {
+      "id": "C3",
+      "numero": 3,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Be, have et get",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C4",
+      "numero": 4,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Présent et prétérit",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C5",
+      "numero": 5,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "La forme be + -ing",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C6",
+      "numero": 6,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "La forme have + -en",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C7",
+      "numero": 7,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Modalité et auxiliaires modaux : introduction",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C8",
+      "numero": 8,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Can, may, must",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C9",
+      "numero": 9,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Will et shall",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C10",
+      "numero": 10,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Ought, need, dare et autres expressions de modalité",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C11",
+      "numero": 11,
+      "partie": 1,
+      "partie_titre": "P1. Le groupe verbal",
+      "titre": "Subjonctif, impératif et formes non conjuguées",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C12",
+      "numero": 12,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Types de noms",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C13",
+      "numero": 13,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Articles a/an et the, déterminant zéro (Ø)",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C14",
+      "numero": 14,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Les quantificateurs",
+      "fiche": "fiches/C14.pdf",
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C15",
+      "numero": 15,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Les démonstratifs : this et that",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C16",
+      "numero": 16,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Les adjectifs",
+      "fiche": "fiches/C16.pdf",
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C17",
+      "numero": 17,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Comparatifs et superlatifs",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C18",
+      "numero": 18,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Constructions à plusieurs noms",
+      "fiche": "fiches/C18.pdf",
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C19",
+      "numero": 19,
+      "partie": 2,
+      "partie_titre": "P2. Le groupe nominal",
+      "titre": "Les pronoms",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C20",
+      "numero": 20,
+      "partie": 3,
+      "partie_titre": "P3. Syntaxe de la phrase simple",
+      "titre": "Les types de phrases ou de propositions",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C21",
+      "numero": 21,
+      "partie": 3,
+      "partie_titre": "P3. Syntaxe de la phrase simple",
+      "titre": "Les adverbes",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C22",
+      "numero": 22,
+      "partie": 3,
+      "partie_titre": "P3. Syntaxe de la phrase simple",
+      "titre": "Les compléments du verbe",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C23",
+      "numero": 23,
+      "partie": 3,
+      "partie_titre": "P3. Syntaxe de la phrase simple",
+      "titre": "Ordre des constituants de la phrase",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C24",
+      "numero": 24,
+      "partie": 3,
+      "partie_titre": "P3. Syntaxe de la phrase simple",
+      "titre": "Le passif",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C25",
+      "numero": 25,
+      "partie": 4,
+      "partie_titre": "P4. La phrase complexe",
+      "titre": "Subordonnées nominales conjuguées",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C26",
+      "numero": 26,
+      "partie": 4,
+      "partie_titre": "P4. La phrase complexe",
+      "titre": "Subordonnées nominales non conjuguées",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C27",
+      "numero": 27,
+      "partie": 4,
+      "partie_titre": "P4. La phrase complexe",
+      "titre": "Subordonnées adverbiales",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C28",
+      "numero": 28,
+      "partie": 4,
+      "partie_titre": "P4. La phrase complexe",
+      "titre": "Subordonnées relatives",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C29",
+      "numero": 29,
+      "partie": 4,
+      "partie_titre": "P4. La phrase complexe",
+      "titre": "La coordination",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    },
+    {
+      "id": "C30",
+      "numero": 30,
+      "partie": 4,
+      "partie_titre": "P4. La phrase complexe",
+      "titre": "Ellipse et anaphore",
+      "fiche": null,
+      "regles": null,
+      "qcm": null
+    }
+  ]
+}
