@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GMZ Group//Grammaire anglaise//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rappel-grammaire-1930@gmz-group
+DTSTAMP:20261213T000000Z
+DTSTART:20261214T193000
+DURATION:PT15M
+RRULE:FREQ=DAILY
+SUMMARY:Grammaire anglaise : séance du jour
+DESCRIPTION:Tes cartes et ton mini-QCM t'attendent.\nhttps://geoffroydmtb-
+ wq.github.io/application-r-vision-grammaire/
+URL:https://geoffroydmtb-wq.github.io/application-r-vision-grammaire/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Grammaire anglaise : séance du jour
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

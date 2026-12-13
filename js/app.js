@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.4.2';
+  const APP_VERSION = '1.5.0';
   const APP_DATE = '13 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -37,6 +37,8 @@
   // Chiffre à toucher : ouvre la roue de sélection du téléphone (liste native).
   const numPicker = (id, values, cur, suffix) => `<label class="picker"><span class="pv" id="${id}-v">${cur}${suffix || ''}</span><svg class="i ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9 4-4 4 4"/><path d="m8 15 4 4 4-4"/></svg><select id="${id}" aria-label="Choisir">${values.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${x}${suffix || ''}</option>`).join('')}</select></label>`;
   const range = (a, b, step) => { const o = []; for (let x = a; x <= b; x += step) o.push(x); return o; };
+  const TIMES = range(6, 23, 1).flatMap(h => [String(h).padStart(2, '0') + ':00', String(h).padStart(2, '0') + ':30']);
+  const icsHref = t => 'rappels/rappel-' + String(t).replace(':', '') + '.ics';
   const pageTitle = (t, act) => `<div class="page-title">${markG}<h1>${esc(t)}</h1>${act ? `<div class="act">${act}</div>` : ''}</div>`;
 
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -829,6 +831,12 @@
           <div class="fs-sample">Un auxiliaire fait sa négation avec NOT seul, sans DO.</div></div>
         <div class="srow"><span class="lbl">Nouvelles cartes par jour</span>${numPicker('s-np', range(1, 50, 1).concat(range(55, 200, 5)), st.newPerDay)}</div>
       </div>
+      <div class="section-label">Rappel quotidien</div>
+      <div class="glass sgroup">
+        <div class="srow"><span class="lbl">Heure du rappel</span>${numPicker('s-rem', TIMES, st.remind || '08:00')}</div>
+        <div class="srow"><a class="btn blue block" id="s-rem-go" href="${icsHref(st.remind || '08:00')}" target="_blank" rel="noopener">Ajouter le rappel à mon calendrier</a></div>
+      </div>
+      <p class="note">Ton téléphone te prévient chaque jour à cette heure, même app fermée. Pour l'arrêter, supprime l'événement « Grammaire anglaise » de ton calendrier.</p>
       <div class="section-label">Ma progression</div>
       <div class="glass sgroup links">
         <button class="bl" id="s-exp">Exporter vers un autre appareil</button>
@@ -842,12 +850,19 @@
         <div class="srow"><span class="lbl">Version</span><b style="font-weight:600">${APP_VERSION}</b></div>
         <div class="srow"><span class="lbl">Publiée le</span><span style="color:var(--ink-2)">${APP_DATE}</span></div>
         <div class="srow"><span class="lbl">Mises à jour</span><button class="btn soft" id="s-upd">Vérifier</button></div>
+        <div class="srow"><span class="lbl">Tutoriel</span><button class="btn soft" id="s-tuto">Revoir</button></div>
       </div>
     </div>
     <div class="prev"><div class="section-label" style="margin-top:4px">Aperçu</div>${sample ? `<div class="card-q"><h2 style="font-size:24px">${esc(sample.intitule)}</h2></div>${blocksHTML(sample, false)}` : ''}</div></div>`;
     const rerender = () => withVT(() => { const y = window.scrollY; viewReglages(v); window.scrollTo(0, y); });
     smoothDetails($('.prev', v));
     $('#s-upd', v).addEventListener('click', () => checkUpdate(true));
+    $('#s-tuto', v).addEventListener('click', () => startTuto());
+    $('#s-rem', v).addEventListener('change', e => {
+      st.remind = e.target.value; save();
+      $('#s-rem-v', v).textContent = st.remind;
+      $('#s-rem-go', v).href = icsHref(st.remind);
+    });
     $$('#s-style button', v).forEach(b => b.addEventListener('click', () => { st.style = b.dataset.v; save(); rerender(); }));
     $$('#s-preset button', v).forEach(b => b.addEventListener('click', () => {
       st.preset = b.dataset.v; st.style = 'flat';
@@ -909,6 +924,75 @@
     });
   }
 
+  /* ---------- Tutoriel (premier lancement, relançable depuis Réglages) ---------- */
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const TUTO = [
+    { tab: null, t: 'Bienvenue', p: 'Toute la grammaire du manuel, chapitre par chapitre : fiches, cartes, révision express et QCM. Ce tutoriel prend une minute.' },
+    { tab: 'fiches', t: 'Fiches', p: 'La fiche de chaque chapitre, à lire dans l’app ou à télécharger. La bannière bleue « Aujourd’hui » lance ta séance du jour en un toucher.' },
+    { tab: 'flashcards', t: 'Cartes', p: '« Réviser » : une carte par règle, façon Anki. Tu réponds À revoir, Difficile, Bien ou Facile, et la carte revient au bon moment. « Parcourir » : toutes les règles d’un chapitre, à dérouler une par une.' },
+    { tab: 'express', t: 'Express', p: 'Toutes les règles sur une seule page : la forme en vert, l’exemple en bleu, le piège en rouge. Cache une colonne pour te tester, ou lance le défilement règle par règle.' },
+    { tab: 'qcm', t: 'QCM', p: 'Mini-QCM de 12 questions sur un chapitre, mélange de plusieurs chapitres, ou examen façon DST de 50 questions avec chrono si tu veux. Chaque réponse est corrigée et expliquée.' },
+    { tab: 'erreurs', t: 'Erreurs', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet. « Reprendre » te refait les questions ratées. Une règle sort de la liste après 3 bonnes réponses d’affilée.' },
+    { tab: 'reglages', t: 'Réglages', p: 'Couleurs des cartes et thèmes prêts (dont « Perso »), thème clair ou sombre, taille du texte. Ta progression reste sur cet appareil : exporte-la pour changer de téléphone.' },
+    { tab: null, t: 'Installer l’app', install: true },
+    { tab: null, t: 'Rappel quotidien', remind: true }
+  ];
+  let tutoI = -1;
+  function startTuto() { closeSheet(); tutoI = 0; renderTuto(); }
+  function endTuto() {
+    tutoI = -1;
+    S.tutoDone = true; save();
+    const o = $('#tuto'); if (o) { o.classList.add('out'); setTimeout(() => o.remove(), 300); }
+    $$('[data-tab]').forEach(a => a.classList.remove('spot'));
+    document.body.classList.remove('tuto-on');
+    location.hash = '#fiches';
+  }
+  function renderTuto() {
+    const step = TUTO[tutoI];
+    let o = $('#tuto');
+    if (!o) {
+      o = document.createElement('div'); o.id = 'tuto'; o.className = 'tuto';
+      o.innerHTML = '<div class="tuto-dim"></div><div class="glass tuto-card" role="dialog" aria-modal="true" aria-label="Tutoriel"></div>';
+      document.body.appendChild(o);
+    }
+    document.body.classList.add('tuto-on');
+    if (step.tab && location.hash.replace('#', '') !== step.tab) location.hash = '#' + step.tab;
+    $$('[data-tab]').forEach(a => a.classList.toggle('spot', a.dataset.tab === step.tab));
+    let body = `<p>${esc(step.p || '')}</p>`;
+    if (step.install) {
+      body = isStandalone()
+        ? '<p>L’app est déjà installée sur ton écran d’accueil. Elle se met à jour toute seule : une fenêtre te le proposera à chaque nouvelle version.</p>'
+        : isIOS()
+          ? '<ol class="tuto-steps"><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisis <b>« Sur l’écran d’accueil »</b>.</li></ol><p>L’app s’ouvre alors en plein écran, comme une vraie application.</p>'
+          : '<ol class="tuto-steps"><li>Ouvre le menu du navigateur (⋮).</li><li>Choisis <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</li></ol><p>L’app s’ouvre alors en plein écran, comme une vraie application.</p>';
+    }
+    if (step.remind) {
+      const t = S.settings.remind || '08:00';
+      body = `<p>Choisis une heure : ton calendrier te rappellera chaque jour de faire ta grammaire, même app fermée.</p>
+        <div class="tuto-rem">${numPicker('t-rem', TIMES, t)}<a class="btn blue" id="t-rem-go" href="${icsHref(t)}" target="_blank" rel="noopener">Ajouter au calendrier</a></div>
+        <p class="tuto-small">Tu pourras le changer plus tard dans Réglages.</p>`;
+    }
+    const last = tutoI === TUTO.length - 1;
+    $('.tuto-card', o).innerHTML = `
+      ${tutoI === 0 ? `<div class="tuto-logo">${logo(64)}</div>` : ''}
+      <div class="tuto-k">${tutoI === 0 ? 'Grammaire anglaise' : `Étape ${tutoI} sur ${TUTO.length - 1}`}</div>
+      <h2>${esc(step.t)}</h2>
+      <div class="tuto-body">${body}</div>
+      <div class="tuto-dots">${TUTO.map((x, i) => `<i class="${i === tutoI ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="tuto-acts">
+        ${tutoI > 0 ? '<button class="btn glassy" id="t-prev">Retour</button>' : '<button class="btn glassy" id="t-skip">Passer</button>'}
+        <button class="btn blue" id="t-next">${last ? 'Terminer' : tutoI === 0 ? 'Commencer' : 'Suivant'}</button>
+      </div>`;
+    const card = $('.tuto-card', o);
+    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+    const nx = $('#t-next', o); nx.addEventListener('click', () => { if (last) endTuto(); else { tutoI++; renderTuto(); } });
+    const pv = $('#t-prev', o); if (pv) pv.addEventListener('click', () => { tutoI--; renderTuto(); });
+    const sk = $('#t-skip', o); if (sk) sk.addEventListener('click', endTuto);
+    const tr = $('#t-rem', o);
+    if (tr) tr.addEventListener('change', e => { S.settings.remind = e.target.value; save(); $('#t-rem-v', o).textContent = e.target.value; $('#t-rem-go', o).href = icsHref(e.target.value); });
+  }
+
   /* ---------- Mises à jour ---------- */
   const newer = (a, b) => {
     const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
@@ -921,7 +1005,7 @@
     let info = null;
     try { const r = await fetch('version.json?t=' + now(), { cache: 'no-store' }); if (r.ok) info = await r.json(); } catch (e) { info = null; }
     if (!info) { if (manual) toast('Impossible de vérifier pour l’instant'); return; }
-    if (newer(info.version, APP_VERSION)) {
+    if (newer(info.version, APP_VERSION) && tutoI < 0) {
       let skipped = null;
       try { skipped = sessionStorage.getItem('gmz-skip'); } catch (e) { /* rien */ }
       if (!manual && skipped === info.version) return;
@@ -995,7 +1079,8 @@
     setTimeout(() => { const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, Math.max(350, 900 - (now() - t0)));
     window.addEventListener('hashchange', route);
     route();
-    setTimeout(() => checkUpdate(false), 1500);
+    if (!S.tutoDone) setTimeout(startTuto, 1100);
+    else setTimeout(() => checkUpdate(false), 1500);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignoré */ }
     }

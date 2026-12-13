@@ -1,10 +1,8 @@
 {
-  "version": "1.4.2",
+  "version": "1.5.0",
   "date": "2026-12-13",
   "notes": [
-    "Logo et icône en version sombre quand l'app ou le téléphone est en sombre",
-    "Nombre de cartes par jour et durée de l'examen : liste de chiffres à faire défiler",
-    "Express : forme en vert dans un cadre, exemple en bleu, piège en rouge, aussi en défilement",
-    "Plus aucun tiret dans l'application"
+    "Tutoriel complet au premier lancement, à revoir depuis Réglages",
+    "Rappel quotidien : choisis une heure et ajoute-le à ton calendrier"
   ]
 }
