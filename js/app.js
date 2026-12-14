@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.9.1';
+  const APP_VERSION = '1.10.0';
   const APP_DATE = '14 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -29,6 +29,7 @@
     reglages: '<path d="M3 7h11M18 7h3M3 17h5M12 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
     right: '<path d="m9 6 6 6-6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    dl: '<path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/>',
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     eyeoff: '<path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10.4 10.4 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/>',
     zoomin: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>', zoomout: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>', check: '<path d="M5 12.5 10 17 19 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
@@ -430,7 +431,7 @@
     let zoom = 1, doc = null;
     v.innerHTML = `<div class="back-head"><a class="circle" href="#fiches" aria-label="Retour">${icon('left')}</a><div><div class="k">Chapitre ${c.numero}</div><h1>${esc(c.titre)}</h1></div></div>
       <div class="seg-btns">
-        <a class="btn glassy" href="${esc(c.fiche)}" download="C${c.numero} - ${esc(c.titre)}.pdf">Télécharger</a>
+        <button class="btn glassy" id="dl">Télécharger</button>
         ${D.regles[id] ? `<a class="btn glassy" href="#flashcards-${id}">Cartes</a>` : ''}
         ${D.qcm[id] ? `<button class="btn blue" id="mini">Mini-QCM</button>` : ''}
       </div>
@@ -438,6 +439,13 @@
       <div class="pdf-wrap"><div class="pdf" id="pages"><p style="padding:20px;color:#555">Ouverture de la fiche…</p></div></div>`;
     const mini = $('#mini', v); if (mini) mini.addEventListener('click', () => startMini(id));
     const pages = $('#pages', v);
+    // Le PDF est chargé une seule fois : il sert à l'affichage et au bouton Télécharger.
+    const fname = `C${c.numero} - ${c.titre}.pdf`;
+    let file = null;
+    const bytesP = fetch(c.fiche).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
+      .then(b => { try { file = new File([b], fname, { type: 'application/pdf' }); } catch (e) { file = new Blob([b], { type: 'application/pdf' }); file.name = fname; } return b; });
+    bytesP.catch(() => {});
+    $('#dl', v).addEventListener('click', () => downloadFiche(c, () => file, bytesP));
     async function draw() {
       const w = Math.min(($('.pdf-wrap', v).clientWidth || 800), 900) * zoom;
       const ratio = window.devicePixelRatio || 1;
@@ -453,13 +461,74 @@
         await p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
       }
     }
-    loadPdfJs().then(lib => lib.getDocument(c.fiche).promise).then(d => { doc = d; return draw(); })
+    loadPdfJs().then(lib => bytesP.then(b => lib.getDocument({ data: new Uint8Array(b.slice(0)) }).promise, () => lib.getDocument(c.fiche).promise))
+      .then(d => { doc = d; return draw(); })
       .catch(() => { pages.innerHTML = `<p style="padding:20px;color:#333">La fiche ne peut pas s'afficher ici. <a style="color:#2F5BEA" href="${esc(c.fiche)}" target="_blank" rel="noopener">Ouvrir le PDF</a></p>`; });
     $$('[data-z]', v).forEach(b => b.addEventListener('click', () => {
       if (!doc) return;
       zoom = Math.min(2.5, Math.max(0.6, zoom + (b.dataset.z === '+' ? 0.25 : -0.25)));
       draw();
     }));
+  }
+
+  /* ---------- Télécharger une fiche sans quitter l'app ----------
+     Sur téléphone : la fenêtre de partage du système (« Enregistrer dans Fichiers »…),
+     ouverte au-dessus de l'app. Sur ordinateur : téléchargement direct.
+     Dans les deux cas, une fenêtre reste ouverte avec un bouton pour revenir à l'app. */
+  const touchDevice = () => window.matchMedia('(pointer: coarse)').matches;
+  function saveFile(f, name, url) {
+    if (f && touchDevice() && navigator.share && navigator.canShare) {
+      let ok = false;
+      try { ok = navigator.canShare({ files: [f] }); } catch (e) { ok = false; }
+      if (ok) return navigator.share({ files: [f], title: name }).then(() => 'ok', e => (e && e.name === 'AbortError' ? 'cancel' : 'fail'));
+    }
+    if (!f) return Promise.resolve('fail');
+    const href = URL.createObjectURL(f);
+    const a = document.createElement('a');
+    a.href = href; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 60000);
+    return Promise.resolve(touchDevice() ? 'dl-touch' : 'dl');
+  }
+  function downloadFiche(c, getFile, bytesP) {
+    const name = `C${c.numero} - ${c.titre}.pdf`;
+    const MSG = {
+      wait: 'Préparation de la fiche…',
+      ready: 'La fiche est prête. Touche « Enregistrer la fiche ».',
+      share: 'Dans la fenêtre qui s’ouvre, choisis « Enregistrer dans Fichiers » (ou une autre app).',
+      ok: 'Fiche enregistrée.',
+      cancel: 'Enregistrement annulé. Tu peux réessayer.',
+      dl: 'La fiche est dans ton dossier Téléchargements.',
+      'dl-touch': 'La fiche est dans tes téléchargements.',
+      fail: 'Impossible d’enregistrer la fiche ici. Ouvre-la dans le navigateur pour l’enregistrer.'
+    };
+    openSheet(`<div class="dl-box">
+        <div class="dl-ic">${icon('dl')}</div>
+        <h2>Fiche du chapitre ${c.numero}</h2>
+        <p class="dl-name">${esc(c.titre)}</p>
+        <p class="dl-st" id="dl-st" aria-live="polite"></p>
+        <button class="btn glassy block" id="dl-save">Enregistrer la fiche</button>
+        <a class="btn glassy block" id="dl-open" href="${esc(c.fiche)}" target="_blank" rel="noopener" hidden>Ouvrir dans le navigateur</a>
+        <button class="btn blue block" id="dl-back">Revenir à l'application</button>
+      </div>`, sh => {
+      const st = $('#dl-st', sh), save = $('#dl-save', sh);
+      const say = k => { st.textContent = MSG[k]; $('#dl-open', sh).hidden = k !== 'fail'; };
+      const run = () => {
+        const f = getFile();
+        if (!f) return;
+        const p = saveFile(f, name);
+        say(touchDevice() && navigator.share ? 'share' : 'wait');
+        p.then(r => { if (sh.isConnected) { say(r); save.textContent = r === 'cancel' || r === 'fail' ? 'Réessayer' : 'Enregistrer à nouveau'; } });
+      };
+      save.addEventListener('click', run);
+      $('#dl-back', sh).addEventListener('click', closeSheet);
+      // Fiche déjà chargée : on lance tout de suite, dans le même geste que le toucher (exigé par le téléphone).
+      if (getFile()) run();
+      else {
+        say('wait'); save.disabled = true;
+        bytesP.then(() => { if (sh.isConnected) { save.disabled = false; say('ready'); } }, () => { if (sh.isConnected) say('fail'); });
+      }
+    }, true);
   }
 
   /* =========================================================
@@ -1116,7 +1185,7 @@
       </div>
       <p class="note">Avec un compte, ta progression est enregistrée en ligne : tu la retrouves sur ton téléphone comme sur ton ordinateur.</p>`;
     return `<div class="section-label" style="margin-top:4px">Mon compte</div>
-      <div class="glass sgroup">
+      <div class="glass sgroup" id="acc-box">
         <div class="srow"><span class="lbl">Connecté</span><span class="acc-mail">${esc(AUTH.user.email)}</span></div>
         <div class="srow"><span class="lbl">Synchronisation<span class="acc-st" id="sync-st">${esc(syncText())}</span></span><button class="btn soft sm" id="a-sync">Synchroniser</button></div>
       </div>
@@ -1215,17 +1284,18 @@
 
   /* ---------- Tutoriel guidé (premier lancement, relançable depuis Réglages) ----------
      Chaque étape montre un élément avec une flèche ; on avance en le touchant soi-même. */
-  const TUTO_KEY = 2;
+  const TUTO_KEY = 3;
   const navSel = tab => `#tabbar [data-tab="${tab}"], #side [data-tab="${tab}"]`;
   const TUTO = [
-    { center: true, t: 'Bienvenue', p: 'On fait le tour de l’app ensemble. Suis les flèches et touche toi-même chaque élément montré.', btn: 'Commencer', before: () => { location.hash = '#fiches'; } },
+    { center: true, t: 'Bienvenue', p: 'On fait le tour de l’app ensemble. Suis les flèches et touche toi-même chaque élément montré. Ce que tu fais pendant le tutoriel ne compte pas dans ta progression.', btn: 'Commencer', before: () => { location.hash = '#fiches'; } },
     { sel: '.today', p: 'Ta séance du jour : les cartes à revoir et tes erreurs. Un seul bouton pour tout lancer.', btn: 'Suivant' },
-    { sel: '.chap-list a.li.on, .tiles a.tile.on', p: 'Touche le chapitre 2 pour ouvrir sa fiche.', tap: true },
-    { sel: '.seg-btns', p: 'La fiche s’affiche en dessous. Ces boutons servent à la télécharger, à réviser ses cartes ou à lancer un mini-QCM.', btn: 'Suivant' },
+    { sel: '.chap-list a.li.on, .tiles a.tile.on', p: 'Les chapitres déjà disponibles sont en clair, les autres arrivent au fil des semaines. Touche le chapitre 2 pour ouvrir sa fiche.', tap: true },
+    { sel: '.seg-btns', p: 'La fiche s’affiche en dessous. « Télécharger » l’enregistre sur ton appareil sans quitter l’app : un bouton te ramène ensuite ici. « Cartes » et « Mini-QCM » font réviser ce chapitre.', btn: 'Suivant' },
     { sel: navSel('flashcards'), p: 'Touche « Cartes ».', tap: true },
     { sel: '#fc-mode [data-v="parcourir"]', p: 'Touche « Parcourir » : toutes les règles du chapitre, à dérouler.', tap: true },
     { sel: 'details.acc > summary', p: 'Touche une règle pour dérouler sa carte.', tap: true },
     { sel: '#fc-mode [data-v="reviser"]', p: 'Reviens sur « Réviser » : c’est le mode Anki.', tap: true },
+    { sel: '#fc-ch', p: 'Choisis ici un chapitre, ou tous les chapitres à la fois.', btn: 'Suivant' },
     { sel: '#fc-all', p: 'Touche ce bouton pour lancer une séance de cartes.', tap: true },
     { sel: '#flip', p: 'Lis la question, réponds dans ta tête, puis touche « Afficher la réponse ».', tap: true },
     { sel: '.rate', p: 'Dis si tu savais. Facile : la carte revient dans plusieurs jours. À revoir : elle revient dans la séance.', tap: true },
@@ -1234,13 +1304,17 @@
     { sel: '.hide-row [data-h="f"]', p: 'Toutes les règles sur une page. Touche « la forme » pour la cacher et te tester.', tap: true },
     { sel: '.xlist .reveal', p: 'Réfléchis, puis touche ici pour révéler la réponse.', tap: true },
     { sel: navSel('qcm'), p: 'Touche « QCM ».', tap: true },
+    { sel: '.modes', p: 'Trois façons de t’entraîner, avec des QCM à 4 propositions comme au concours : le mini-QCM d’un chapitre, le mélange de plusieurs chapitres et l’examen de 50 questions, chronométré si tu veux.', btn: 'Suivant' },
     { sel: '#m-go', p: 'Lance un mini-QCM de 12 questions sur le chapitre.', tap: true },
     { sel: '.opts, .fill', p: 'Réponds à la question.', wait: () => !!$('#fb-slot .fb') },
     { sel: '#fb-slot .fb', p: 'La correction : ce qu’il fallait repérer, la règle, la traduction et pourquoi les autres réponses sont fausses.', btn: 'Suivant' },
+    { sel: '#hesit', when: () => !!findTarget('#hesit'), p: 'Bonne réponse, mais tu n’étais pas sûr ? Touche « J’ai hésité » : la règle reviendra dans Erreurs pour que tu la revoies.', btn: 'Suivant' },
     { sel: '.sess-head .circle', p: 'Touche la croix pour quitter le QCM.', tap: true },
     { sel: navSel('erreurs'), p: 'Touche « Erreurs ».', tap: true },
-    { sel: '#view .two, #view .glass', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet, 1 à 3 jours plus tard. Une bonne réponse suffit pour qu’une règle sorte de la liste.', btn: 'Suivant' },
+    { sel: '#view .two, #view .glass', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet, 1 à 3 jours plus tard, avec une autre question sur la même règle. Une bonne réponse suffit pour qu’elle sorte de la liste.', btn: 'Suivant' },
     { sel: navSel('reglages'), p: 'Touche « Réglages ».', tap: true },
+    { sel: '#acc-box', when: () => !!AUTH, p: 'Ton compte : ta progression est enregistrée en ligne, la même sur ton téléphone et ton ordinateur. Elle se synchronise toute seule ; « Synchroniser » force la mise à jour.', btn: 'Suivant' },
+    { sel: '#s-style', p: 'Le style des blocs des cartes : verre ou aplats de couleur.', btn: 'Suivant' },
     { sel: '#s-preset', p: 'Choisis les couleurs de tes cartes. « Perso » garde tes propres réglages.', btn: 'Suivant' },
     { sel: '#s-theme', p: 'Thème clair, sombre, ou automatique comme ton téléphone.', btn: 'Suivant' },
     { center: true, t: 'C’est parti', p: 'Tu peux revoir ce tutoriel quand tu veux dans Réglages, rubrique « À propos ».', btn: 'Terminer' }
@@ -1287,7 +1361,11 @@
     if (tutoLock) return;
     tutoLock = true;
     clearInterval(tutoWait);
-    setTimeout(() => { tutoLock = false; tutoI++; if (tutoI >= TUTO.length) endTuto(); else showStep(); }, 380);
+    setTimeout(() => {
+      tutoLock = false; tutoI++;
+      while (tutoI < TUTO.length && TUTO[tutoI].when && !TUTO[tutoI].when()) tutoI++;
+      if (tutoI >= TUTO.length) endTuto(); else showStep();
+    }, 380);
   }
   function showStep() {
     const st = TUTO[tutoI];

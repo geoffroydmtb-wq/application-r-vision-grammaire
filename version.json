@@ -1,7 +1,8 @@
 {
-  "version": "1.9.1",
+  "version": "1.10.0",
   "date": "2026-12-14",
   "notes": [
-    "Petit œil pour afficher ou masquer le mot de passe pendant la saisie"
+    "Tutoriel mis à jour : chapitre 3, modes de QCM, bouton « J'ai hésité », nouvelle logique des Erreurs, compte et synchronisation, style des blocs",
+    "Télécharger une fiche ne fait plus sortir de l'app : une fenêtre propose d'enregistrer la fiche puis de revenir à l'application"
   ]
 }

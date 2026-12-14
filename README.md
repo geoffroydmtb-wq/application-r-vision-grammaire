@@ -4,12 +4,14 @@ Application web de révision de la grammaire anglaise (prépa D2), organisée se
 
 ## Onglets
 
-- **Fiches** : la fiche PDF de chaque chapitre, à lire ou télécharger.
+- **Fiches** : la fiche PDF de chaque chapitre, à lire ou télécharger. « Télécharger » ne quitte pas l'app : sur téléphone, la fenêtre de partage du système s'ouvre (« Enregistrer dans Fichiers »), sur ordinateur le PDF part dans Téléchargements ; une fenêtre propose ensuite « Revenir à l'application ».
 - **Flashcards** : une carte par règle, en répétition espacée.
 - **Express** : toutes les règles en un tableau, avec colonnes masquables et mode défilement.
 - **QCM** : mini-QCM de chapitre, mélange, examen façon DST (50 questions, chrono facultatif).
 - **Erreurs** : une erreur y revient 1 à 3 jours après avoir été faite, avec une autre question sur la même règle quand il y en a une ; une bonne réponse suffit pour la retirer, une nouvelle erreur la fait revenir le lendemain. Le bouton « J'ai hésité » (après une bonne réponse en QCM) envoie aussi la règle dans Erreurs.
 - **Réglages** : compte, couleurs, ordre et affichage des blocs des cartes.
+
+Un tutoriel guidé se lance au premier démarrage (après la connexion) et peut être relancé depuis Réglages > À propos. Il ne modifie pas la progression.
 
 ## Comptes et synchronisation
 

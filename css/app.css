@@ -690,3 +690,13 @@ body.gate .view { margin: 0 auto; }
 .gate-txt { color: var(--ink-2); font-size: 16px; margin: 26px 6px 0; }
 .gate-btns { display: grid; gap: 10px; width: 100%; margin-top: 24px; }
 .gate-box .by { color: var(--ink-3, var(--ink-2)); font-size: 13px; margin-top: 34px; letter-spacing: .04em; }
+
+/* ---------- Télécharger une fiche ---------- */
+.dl-box { text-align: center; padding: 8px 4px 2px; }
+.dl-ic { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue-ink); }
+.dl-ic .i { width: 30px; height: 30px; }
+.dl-box h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.dl-name { color: var(--ink-2); margin: 4px 0 0; }
+.dl-st { min-height: 1.4em; margin: 14px 2px 18px; font-size: 15px; }
+.dl-box .btn + .btn { margin-top: 10px; }
+.dl-box .btn[hidden] { display: none; }
