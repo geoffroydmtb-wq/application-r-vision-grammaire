@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.8.2';
+  const APP_VERSION = '1.9.0';
   const APP_DATE = '14 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
