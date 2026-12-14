@@ -1,8 +1,9 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "date": "2026-12-14",
   "notes": [
-    "Chapitre 3 (Be, have et get) : fiche, 23 cartes et 89 QCM",
-    "Chapitre 2 : 91 nouveaux QCM au format EDHEC, qui remplacent les anciens"
+    "Erreurs : une erreur revient 1 à 3 jours après avoir été faite, avec une autre question sur la même règle",
+    "Une seule bonne réponse suffit pour retirer une erreur ; ratée à son retour, elle revient le lendemain",
+    "Nouveau bouton « J'ai hésité » après une bonne réponse en QCM"
   ]
 }

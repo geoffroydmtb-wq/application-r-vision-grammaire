@@ -660,3 +660,6 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .tuto-skip { margin-left: auto; border: 0; background: none; color: var(--ink-2); font-size: 14px; padding: 8px; }
 .tuto-foot .btn { margin-left: 4px; }
 .tuto-foot .tuto-count + .btn { margin-left: auto; }
+
+.fb .hesit { margin: 10px 0 4px; font-size: 15px; padding: 8px 14px; }
+.fb .hesit:disabled { opacity: .75; }

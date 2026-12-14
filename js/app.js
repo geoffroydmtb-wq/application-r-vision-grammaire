@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.7.0';
+  const APP_VERSION = '1.8.0';
   const APP_DATE = '14 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -175,21 +175,42 @@
   const partName = t => String(t).replace(/^P\d+\.\s*/, '');
 
   /* ---------- Suivi des erreurs ---------- */
+  /* Une erreur reste cachée 1 à 3 jours, puis revient dans l'onglet Erreurs.
+     Une seule bonne réponse, une fois revenue, suffit pour la retirer.
+     Ratée à son retour (ou « J'ai hésité ») : elle revient le lendemain. */
+  const dayStart = k => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + k).getTime(); };
+  const randDelay = () => dayStart(1 + Math.floor(Math.random() * 3));
+  const isDue = e => !!e && (e.due || 0) <= now();
   function markWrong(ruleId, qid) {
     if (!ruleId) return;
-    const e = S.err[ruleId] || { count: 0, streak: 0 };
-    e.count += 1; e.streak = 0; e.last = now();
+    const old = S.err[ruleId];
+    const e = old || { count: 0 };
+    e.count += 1; e.last = now();
+    if (!old) e.due = randDelay();
+    else if (isDue(old)) e.due = dayStart(1);
     if (qid) { e.missed = e.missed || []; if (!e.missed.includes(qid)) e.missed.push(qid); }
     S.err[ruleId] = e;
   }
-  function markRight(ruleId, qid) {
-    const e = S.err[ruleId];
-    if (!e) return;
-    if (qid && e.missed) e.missed = e.missed.filter(x => x !== qid);
-    e.streak += 1;
-    if (e.streak >= 3) delete S.err[ruleId];
+  function markRight(ruleId) {
+    if (isDue(S.err[ruleId])) delete S.err[ruleId];
   }
-  const errCount = () => Object.keys(S.err).filter(id => D.rules[id]).length;
+  function markHesitant(ruleId, qid, wasErr) {
+    if (!ruleId) return 0;
+    const e = S.err[ruleId] || wasErr || { count: 0 };
+    e.hesit = (e.hesit || 0) + 1; e.last = now();
+    e.due = wasErr ? dayStart(1) : (S.err[ruleId] ? e.due : randDelay());
+    if (qid) { e.missed = e.missed || []; if (!e.missed.includes(qid)) e.missed.push(qid); }
+    S.err[ruleId] = e;
+    return Math.round((e.due - dayStart(0)) / DAY);
+  }
+  const errLabel = e => {
+    const h = e.hesit ? (e.count ? 'h' : 'H') + 'ésitation' + (e.hesit > 1 ? ' ' + e.hesit + ' fois' : '') : '';
+    return [e.count ? `Ratée ${e.count} fois` : '', h].filter(Boolean).join(', ');
+  };
+  const errIds = () => Object.keys(S.err).filter(id => D.rules[id]);
+  const dueIds = () => errIds().filter(id => isDue(S.err[id]));
+  const errCount = () => dueIds().length;
+  const inDays = k => k <= 0 ? 'aujourd’hui' : k === 1 ? 'demain' : 'dans ' + k + ' jours';
 
   /* ---------- Répétition espacée ---------- */
   const srsOf = id => S.srs[id] || { reps: 0, ease: 2.5, ivl: 0, due: 0 };
@@ -241,7 +262,7 @@
     const h = S.q[q.id] || { seen: 0, ok: 0 };
     h.seen += 1; if (ok) h.ok += 1; h.lastWrong = !ok; h.last = now();
     S.q[q.id] = h;
-    if (ok) markRight(q.regle, q.id); else markWrong(q.regle, q.id);
+    if (ok) markRight(q.regle); else markWrong(q.regle, q.id);
     save(); updateNav();
   }
 
@@ -689,6 +710,7 @@
     }
     const finish = ok => {
       QS.answers[QS.i] = ok;
+      const wasErr = isDue(S.err[q.regle]) ? JSON.parse(JSON.stringify(S.err[q.regle])) : null;
       recordAnswer(q, ok);
       const r = D.rules[q.regle];
       const good = q.type === 'trou' ? q.reponses[0] : q.options[q.reponse];
@@ -698,6 +720,7 @@
       $('#fb-slot', v).classList.add('pop');
       $('#fb-slot', v).innerHTML = `<div class="glass fb">
         <div class="v ${ok ? 'ok' : 'ko'}">${ok ? 'Juste' : 'Faux'}</div>
+        ${ok && q.regle ? `<button class="btn soft hesit" id="hesit">J'ai hésité</button>` : ''}
         <div class="ans">${q.type === 'erreur' ? 'La partie fautive est' : 'La bonne réponse est'} <mark>${esc(good)}</mark>.</div>
         ${hl ? `<div class="ph">${q.type === 'erreur' ? '<span class="lb">Phrase corrigée</span>' : ''}« ${hl} »</div>` : ''}
         ${q.reperer ? `<div class="tint b"><div class="lab">À repérer</div><p>${esc(q.reperer)}</p></div>` : ''}
@@ -710,6 +733,12 @@
       if (window.matchMedia('(min-width: 900px)').matches) $('#next-slot', v).innerHTML = `<div class="next-dock">${nextBtn}</div>`;
       else { const d = document.createElement('div'); d.className = 'next-dock'; d.innerHTML = nextBtn; v.appendChild(d); }
       const sr = $('#see-rule', v); if (sr) sr.addEventListener('click', () => openRule(q.regle));
+      const hb = $('#hesit', v);
+      if (hb) hb.addEventListener('click', () => {
+        const k = markHesitant(q.regle, q.id, wasErr);
+        save(); updateNav();
+        hb.disabled = true; hb.textContent = 'Noté : la règle revient ' + inDays(k) + ' dans Erreurs';
+      });
       $('#next', v).addEventListener('click', () => { QS.i++; viewQuiz(v); window.scrollTo(0, 0); });
     };
     if (q.type === 'trou') {
@@ -760,17 +789,26 @@
   /* =========================================================
      ERREURS
      ========================================================= */
+  /* Une question par règle, prise de préférence parmi celles qui n'ont pas été ratées :
+     on vérifie la règle, pas le souvenir de la bonne réponse. */
   function redoRules(list) {
-    const missed = new Set(list.flatMap(id => (S.err[id] && S.err[id].missed) || []));
-    const all = allQuestions().filter(q => list.includes(q.regle));
-    const first = shuffle(all.filter(q => missed.has(q.id)));
-    const extra = pickQuestions(all.filter(q => !missed.has(q.id) && q.type !== 'trou'), 15);
-    const pool = first.concat(extra).slice(0, Math.max(15, first.length));
+    const pool = [];
+    list.forEach(id => {
+      const missed = new Set((S.err[id] && S.err[id].missed) || []);
+      const qs = allQuestions().filter(q => q.regle === id && q.type !== 'trou');
+      const fresh = qs.filter(q => !missed.has(q.id));
+      const pick = pickQuestions(fresh.length ? fresh : qs, 1)[0];
+      if (pick) pool.push(pick);
+    });
     if (!pool.length) { openRule(list[0]); return; }
-    startQuiz({ mode: 'Reprise', label: 'Reprise des erreurs', pool, n: pool.length, keepOrder: true });
+    startQuiz({ mode: 'Reprise', label: 'Reprise des erreurs', pool: shuffle(pool), n: pool.length, keepOrder: true });
   }
   function viewErreurs(v) {
-    const ids = Object.keys(S.err).filter(id => D.rules[id]);
+    const ids = dueIds();
+    const waiting = errIds().filter(id => !isDue(S.err[id]));
+    const nextK = waiting.length ? Math.round((Math.min(...waiting.map(id => S.err[id].due)) - dayStart(0)) / DAY) : 0;
+    const waitLine = waiting.length ? `<p class="note">${plural(waiting.length, 'erreur')} en attente, la prochaine revient ${inDays(nextK)}.</p>` : '';
+    const rule = '<p class="note">Une erreur revient ici 1 à 3 jours après avoir été faite, avec une autre question sur la même règle quand il y en a une. Une bonne réponse suffit pour qu’elle sorte de la liste.</p>';
     const byCh = {};
     ids.forEach(id => { const c = D.rules[id].chapitre; (byCh[c] = byCh[c] || []).push(id); });
     const stats = qcmChaps().map(c => {
@@ -779,12 +817,12 @@
       return { c, seen, okc };
     });
     const left = ids.length ? `
-      <button class="btn blue block" id="e-all">Reprendre mes ${plural(ids.length, 'erreur')}</button>
+      <button class="btn blue block" id="e-all">${ids.length > 1 ? `Reprendre mes ${ids.length} erreurs` : 'Reprendre mon erreur'}</button>
       ${Object.keys(byCh).map(c => `<div class="section-label">Chapitre ${chapNum(c)}, ${esc(chap(c).titre)}</div>
         <div class="glass list">${byCh[c].sort((a, b) => S.err[b].count - S.err[a].count).map(id => `<div class="erow"><div class="grow"><h3 data-rule="${id}">${esc(D.rules[id].intitule)}</h3>
-          <div class="s">Ratée ${S.err[id].count} fois, ${S.err[id].streak} sur 3 bonnes réponses d'affilée</div></div><button class="btn soft" data-redo="${id}">Reprendre</button></div>`).join('')}</div>`).join('')}
-      <p class="note">Une règle quitte la liste après 3 bonnes réponses d'affilée, dans n'importe quel onglet.</p>`
-      : `<div class="glass empty"><h2>Aucune erreur en cours</h2><p>Ce que tu rates en QCM, en cartes ou en express arrive ici.</p></div>`;
+          <div class="s">${errLabel(S.err[id])}</div></div><button class="btn soft" data-redo="${id}">Reprendre</button></div>`).join('')}</div>`).join('')}
+      ${waitLine}${rule}`
+      : `<div class="glass empty"><h2>${waiting.length ? 'Rien à reprendre aujourd’hui' : 'Aucune erreur en cours'}</h2><p>${waiting.length ? `${plural(waiting.length, 'erreur')} en attente, la prochaine revient ${inDays(nextK)}.` : 'Ce que tu rates en QCM, en cartes ou en express arrive ici, 1 à 3 jours plus tard.'}</p></div>${rule}`;
     v.innerHTML = `${pageTitle('Erreurs')}<div class="two"><div>${left}</div><div>
       <div class="section-label">Réussite par chapitre</div>
       ${stats.map(s => `<div class="glass rate-card"><div class="top"><span>${esc(chapLabel(s.c.id))}</span><span>${s.seen ? Math.round(s.okc / s.seen * 100) + ' %' : ''}</span></div>
@@ -937,7 +975,7 @@
     { sel: '#fb-slot .fb', p: 'La correction : ce qu’il fallait repérer, la règle, la traduction et pourquoi les autres réponses sont fausses.', btn: 'Suivant' },
     { sel: '.sess-head .circle', p: 'Touche la croix pour quitter le QCM.', tap: true },
     { sel: navSel('erreurs'), p: 'Touche « Erreurs ».', tap: true },
-    { sel: '#view .two, #view .glass', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet. Une règle sort de la liste après 3 bonnes réponses d’affilée.', btn: 'Suivant' },
+    { sel: '#view .two, #view .glass', p: 'Tout ce que tu rates arrive ici, quel que soit l’onglet, 1 à 3 jours plus tard. Une bonne réponse suffit pour qu’une règle sorte de la liste.', btn: 'Suivant' },
     { sel: navSel('reglages'), p: 'Touche « Réglages ».', tap: true },
     { sel: '#s-preset', p: 'Choisis les couleurs de tes cartes. « Perso » garde tes propres réglages.', btn: 'Suivant' },
     { sel: '#s-theme', p: 'Thème clair, sombre, ou automatique comme ton téléphone.', btn: 'Suivant' },

@@ -8,7 +8,7 @@ Application web de révision de la grammaire anglaise (prépa D2), organisée se
 - **Flashcards** : une carte par règle, en répétition espacée.
 - **Express** : toutes les règles en un tableau, avec colonnes masquables et mode défilement.
 - **QCM** : mini-QCM de chapitre, mélange, examen façon DST (50 questions, chrono facultatif).
-- **Erreurs** : tout ce qui a été raté ; une règle sort après 3 bonnes réponses d'affilée.
+- **Erreurs** : une erreur y revient 1 à 3 jours après avoir été faite, avec une autre question sur la même règle quand il y en a une ; une bonne réponse suffit pour la retirer, une nouvelle erreur la fait revenir le lendemain. Le bouton « J'ai hésité » (après une bonne réponse en QCM) envoie aussi la règle dans Erreurs.
 - **Réglages** : couleurs, ordre et affichage des blocs des cartes ; export / import de la progression.
 
 La progression est enregistrée dans le navigateur de chaque appareil.
