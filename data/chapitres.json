@@ -16,9 +16,9 @@
       "partie": 1,
       "partie_titre": "P1. Le groupe verbal",
       "titre": "Be, have et get",
-      "fiche": null,
-      "regles": null,
-      "qcm": null
+      "fiche": "fiches/C3.pdf",
+      "regles": "data/regles/C3.json",
+      "qcm": "data/qcm/C3.json"
     },
     {
       "id": "C4",

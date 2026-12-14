@@ -1,0 +1,919 @@
+{
+ "chapitre": "C3",
+ "titre": "Be, have et get",
+ "partie": "P1. Le groupe verbal",
+ "regles": [
+  {
+   "id": "C3-R01",
+   "section": "3.1",
+   "intitule": "BE se construit-il comme un auxiliaire ou comme un verbe ?",
+   "regle": "BE a presque toujours la syntaxe d'un auxiliaire : négation et interrogation sans DO, même quand il est le seul élément verbal de la proposition. Il est alors verbe et auxiliaire à la fois.",
+   "explication": "Dans « He is English », BE est le seul verbe, mais il se nie et s'inverse comme un auxiliaire : « He is not English », « Is he English? ». DO n'apparaît jamais devant BE dans une phrase déclarative ou interrogative.",
+   "exemples": [
+    {
+     "en": "He is reading. He is not reading. Is he reading?",
+     "fr": "Il lit. Il ne lit pas. Est-ce qu'il lit ?"
+    },
+    {
+     "en": "He is English. He is not English. Is he English?",
+     "fr": "Il est anglais. Il n'est pas anglais. Est-il anglais ?"
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "Does he be English?",
+     "correct": "Is he English?",
+     "pourquoi": "BE s'inverse seul, même quand il est le seul verbe."
+    },
+    {
+     "faux": "He doesn't be ready.",
+     "correct": "He isn't ready.",
+     "pourquoi": "La négation de BE se forme avec NOT seul."
+    }
+   ],
+   "declencheurs": [
+    "is / are / was seul",
+    "question fermée avec BE",
+    "négation de BE"
+   ],
+   "piege_qcm": "Le QCM propose « Does he be… ? » ou « He doesn't be… » : BE ne prend jamais DO, sauf à l'impératif.",
+   "express": {
+    "forme": "BE + NOT ; BE + sujet ?",
+    "exemple": "Is he English? He isn't.",
+    "piege": "Jamais DO devant BE (sauf impératif)"
+   }
+  },
+  {
+   "id": "C3-R02",
+   "section": "3.1",
+   "intitule": "Quand BE prend-il DO ?",
+   "regle": "À l'impératif négatif ou emphatique, BE prend DO comme tout verbe : Don't be silly! / Do be careful! Why don't you be quiet? est un quasi-impératif, alors que Why aren't you quiet? est une simple demande d'information.",
+   "explication": "L'impératif est la seule zone où BE perd sa syntaxe d'auxiliaire. « Why don't you + V ? » fonctionne comme une suggestion ou un ordre déguisé, donc on y retrouve DO + be. « Why aren't you… ? » interroge réellement sur une situation.",
+   "exemples": [
+    {
+     "en": "Don't be silly!",
+     "fr": "Ne sois pas bête !"
+    },
+    {
+     "en": "Do be careful!",
+     "fr": "Sois bien prudent !"
+    },
+    {
+     "en": "Why don't you be quiet?",
+     "fr": "Pourquoi tu ne te tiens pas tranquille ?"
+    },
+    {
+     "en": "Why aren't you quiet?",
+     "fr": "Pourquoi n'es-tu pas tranquille ?"
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "Be not late!",
+     "correct": "Don't be late!",
+     "pourquoi": "L'impératif négatif de BE se forme avec DON'T."
+    },
+    {
+     "faux": "Aren't late tomorrow!",
+     "correct": "Don't be late tomorrow!",
+     "pourquoi": "Un ordre négatif exige DON'T + be."
+    }
+   ],
+   "declencheurs": [
+    "ordre, conseil",
+    "Don't… !",
+    "Why don't you…?"
+   ],
+   "piege_qcm": "Why don't you be quiet? (quasi-impératif) ≠ Why aren't you quiet? (demande d'information) : le sens décide.",
+   "express": {
+    "forme": "Don't be… ! ; Do be… !",
+    "exemple": "Don't be late! Do be careful!",
+    "piege": "Impératif = seul cas de DO + be"
+   }
+  },
+  {
+   "id": "C3-R03",
+   "section": "3.1",
+   "intitule": "Quand HAVE est-il obligatoirement auxiliaire ?",
+   "regle": "HAVE est obligatoirement auxiliaire au parfait (HAVE + V-EN) et dans HAVE GOT. Ailleurs, on peut toujours l'employer comme verbe, avec DO : l'auxiliaire n'est donc obligatoire qu'au parfait.",
+   "explication": "Au parfait, HAVE se nie et s'inverse seul : « He has not eaten », « Has he eaten? ». Pour la possession, les deux constructions existent (« Have you any doubt? » / « Do you have any doubt? »), mais la construction avec DO est toujours correcte.",
+   "exemples": [
+    {
+     "en": "He has eaten. He has not eaten. Has he eaten?",
+     "fr": "Il a mangé. Il n'a pas mangé. A-t-il mangé ?"
+    },
+    {
+     "en": "Have you any doubt about it? / Do you have any doubt about it?",
+     "fr": "En doutes-tu ?"
+    },
+    {
+     "en": "I haven't a clue. / I don't have a clue.",
+     "fr": "Je n'en ai aucune idée."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "Does he have eaten?",
+     "correct": "Has he eaten?",
+     "pourquoi": "Au parfait, HAVE est auxiliaire : il s'inverse seul."
+    },
+    {
+     "faux": "He doesn't have finished.",
+     "correct": "He hasn't finished.",
+     "pourquoi": "Au parfait, la négation porte directement sur HAVE."
+    }
+   ],
+   "declencheurs": [
+    "HAVE + V-EN",
+    "parfait",
+    "HAVE GOT"
+   ],
+   "piege_qcm": "Le QCM propose « Does he have finished? » : au parfait, jamais DO.",
+   "express": {
+    "forme": "HAVE + V-EN : aux obligatoire",
+    "exemple": "Has he eaten? He hasn't.",
+    "piege": "Parfait = jamais DO"
+   }
+  },
+  {
+   "id": "C3-R04",
+   "section": "3.2",
+   "intitule": "Quelles sont les formes de BE et de HAVE ?",
+   "regle": "BE : be ; am, is, are ('m, 's, 're) ; was, were ; being ; been. HAVE : have ('ve), has ('s) ; had ('d) à toutes les personnes ; having ; had. Négations : isn't / 's not, aren't / 're not, wasn't, weren't ; haven't / 've not, hasn't / 's not, hadn't.",
+   "explication": "BE est le verbe le plus irrégulier de l'anglais : trois formes au présent, deux au prétérit (was au singulier sauf you, were ailleurs). HAVE n'a que has à la 3e personne du singulier et had partout au prétérit.",
+   "exemples": [
+    {
+     "en": "I'm not ready, but they're ready.",
+     "fr": "Je ne suis pas prêt, mais eux le sont."
+    },
+    {
+     "en": "She hasn't called, and they weren't at home.",
+     "fr": "Elle n'a pas appelé, et ils n'étaient pas chez eux."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "They was late.",
+     "correct": "They were late.",
+     "pourquoi": "Au prétérit, BE prend were au pluriel."
+    },
+    {
+     "faux": "She have been there.",
+     "correct": "She has been there.",
+     "pourquoi": "HAVE prend has à la 3e personne du singulier."
+    }
+   ],
+   "declencheurs": [
+    "accord avec le sujet",
+    "3e personne du singulier",
+    "prétérit de BE"
+   ],
+   "piege_qcm": "Accord de BE et de HAVE avec le sujet réel : was / were, has / have.",
+   "express": {
+    "forme": "am, is, are · was, were · have, has, had",
+    "exemple": "They were ; she has",
+    "piege": "was / were selon le sujet"
+   }
+  },
+  {
+   "id": "C3-R05",
+   "section": "3.2",
+   "intitule": "Qu'est-ce que le subjonctif prétérit de BE ?",
+   "regle": "BE est le seul verbe à avoir un subjonctif prétérit : were, à toutes les personnes (If I were…, I wish he were…).",
+   "explication": "Dans une hypothèse irréelle, BE ne prend pas was mais were, même avec I, he, she ou it. C'est la forme soignée attendue à l'écrit (➔ 11.1.1).",
+   "exemples": [
+    {
+     "en": "If I were you, I would accept the offer.",
+     "fr": "Si j'étais toi, j'accepterais l'offre."
+    },
+    {
+     "en": "I wish she were here.",
+     "fr": "J'aimerais qu'elle soit là."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "If he was the CEO, he would cut costs.",
+     "correct": "If he were the CEO, he would cut costs.",
+     "pourquoi": "Hypothèse irréelle : subjonctif prétérit were à toutes les personnes (was est familier)."
+    }
+   ],
+   "declencheurs": [
+    "if (irréel)",
+    "I wish",
+    "as if / as though"
+   ],
+   "piege_qcm": "Après if, I wish, as if, le QCM attend were même avec I / he / she.",
+   "express": {
+    "forme": "if / wish + sujet + were",
+    "exemple": "If I were you…",
+    "piege": "were à toutes les personnes"
+   }
+  },
+  {
+   "id": "C3-R06",
+   "section": "3.2",
+   "intitule": "Que valent ain't et aren't I ?",
+   "regle": "Ain't est une contraction non standard de am / is / are not et de have / has not : à ne pas employer. L'interro-négatif de I am est aren't I? (➔ 2.7.3).",
+   "explication": "Ain't appartient à l'oral populaire : il n'est jamais la bonne réponse dans une copie. Pour I am, la contraction amn't n'existe pas : le tag ou la question interro-négative se fait avec aren't I.",
+   "exemples": [
+    {
+     "en": "I'm right, aren't I?",
+     "fr": "J'ai raison, non ?"
+    },
+    {
+     "en": "Aren't I invited?",
+     "fr": "Je ne suis pas invité ?"
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "I'm next, amn't I?",
+     "correct": "I'm next, aren't I?",
+     "pourquoi": "amn't n'existe pas : on dit aren't I."
+    },
+    {
+     "faux": "He ain't finished yet.",
+     "correct": "He hasn't finished yet.",
+     "pourquoi": "ain't est non standard."
+    }
+   ],
+   "declencheurs": [
+    "I am + question tag",
+    "forme contractée"
+   ],
+   "piege_qcm": "ain't est toujours un distracteur ; après I am, le tag est aren't I.",
+   "express": {
+    "forme": "I am…, aren't I?",
+    "exemple": "I'm late, aren't I?",
+    "piege": "ain't = non standard"
+   }
+  },
+  {
+   "id": "C3-R07",
+   "section": "3.2",
+   "intitule": "Que vaut 's et comment nier HAVE GOT ?",
+   "regle": "'s peut valoir is ou has. Avec HAVE GOT, la négation se fait obligatoirement sur HAVE : haven't got / hasn't got.",
+   "explication": "Pour lire 's, on regarde la suite : V-EN ou got → has ; adjectif, nom ou V-ING → is. Dans HAVE GOT, HAVE est auxiliaire : il porte la négation et l'inversion, jamais DO.",
+   "exemples": [
+    {
+     "en": "She's got a new job. (has)",
+     "fr": "Elle a un nouveau travail."
+    },
+    {
+     "en": "She's working late. (is)",
+     "fr": "Elle travaille tard."
+    },
+    {
+     "en": "He hasn't got any time.",
+     "fr": "Il n'a pas le temps."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "He doesn't have got a car.",
+     "correct": "He hasn't got a car.",
+     "pourquoi": "HAVE GOT se nie sur HAVE, jamais avec DO."
+    },
+    {
+     "faux": "Do you have got a pen?",
+     "correct": "Have you got a pen?",
+     "pourquoi": "HAVE GOT s'inverse sur HAVE."
+    }
+   ],
+   "declencheurs": [
+    "'s + got",
+    "'s + V-EN",
+    "have got à la forme négative"
+   ],
+   "piege_qcm": "« doesn't have got » mélange les deux constructions : soit hasn't got, soit doesn't have.",
+   "express": {
+    "forme": "haven't got ; Have you got…?",
+    "exemple": "She hasn't got a car.",
+    "piege": "Jamais DO + have got"
+   }
+  },
+  {
+   "id": "C3-R08",
+   "section": "3.3",
+   "intitule": "Quel est le sens fondamental de BE et de HAVE ?",
+   "regle": "BE et HAVE expriment la même relation vue de deux points de vue : BE situe le référent du sujet dans une catégorie ; HAVE situe le référent du complément dans l'univers du sujet, d'où un sens bien plus large que la possession. Ces valeurs sont statives ; les valeurs dynamiques (« devenir », « obtenir ») en dérivent.",
+   "explication": "« The car is Mary's » et « Mary has a car » décrivent la même situation. Avec HAVE, le complément entre dans la sphère du sujet sans forcément lui appartenir : « I have noisy neighbours ». D'où le rôle central du sujet pour BE et du complément pour HAVE.",
+   "exemples": [
+    {
+     "en": "The car is Mary's. / Mary has a car.",
+     "fr": "La voiture est à Marie. / Marie a une voiture."
+    },
+    {
+     "en": "I have noisy neighbours.",
+     "fr": "J'ai des voisins bruyants."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "The car is of Mary.",
+     "correct": "The car is Mary's.",
+     "pourquoi": "Calque du français « est à / de » : on emploie le génitif."
+    }
+   ],
+   "declencheurs": [
+    "appartenance",
+    "sphère du sujet",
+    "état ou action"
+   ],
+   "piege_qcm": "HAVE ne veut pas seulement dire « posséder » : I have noisy neighbours est correct.",
+   "express": {
+    "forme": "BE : sujet ∈ catégorie · HAVE : complément ∈ univers du sujet",
+    "exemple": "The car is Mary's / Mary has a car",
+    "piege": "HAVE ≠ seulement possession"
+   }
+  },
+  {
+   "id": "C3-R09",
+   "section": "3.3",
+   "intitule": "BE peut-il signifier « exister » ?",
+   "regle": "BE peut exprimer la simple existence, surtout dans des expressions figées : the powers that be, Why is that?, How can that be?",
+   "explication": "Ici, BE n'a pas d'attribut : il dit seulement que quelque chose est, ou se produit. Ces tournures sont figées et servent surtout à demander une cause ou à exprimer la surprise.",
+   "exemples": [
+    {
+     "en": "the powers that be",
+     "fr": "les pouvoirs en place"
+    },
+    {
+     "en": "Why is that?",
+     "fr": "Comment ça se fait ?"
+    },
+    {
+     "en": "How can that be?",
+     "fr": "Comment est-ce possible ?"
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "How it can be?",
+     "correct": "How can that be?",
+     "pourquoi": "Question : inversion modal + sujet."
+    }
+   ],
+   "declencheurs": [
+    "Why is that?",
+    "How can that be?",
+    "expression figée"
+   ],
+   "piege_qcm": "« Why is that? » traduit « Comment ça se fait ? » : pas de calque « How does it make? ».",
+   "express": {
+    "forme": "BE sans attribut = exister",
+    "exemple": "Why is that?",
+    "piege": "Expressions figées"
+   }
+  },
+  {
+   "id": "C3-R10",
+   "section": "3.4",
+   "intitule": "Quand « avoir » se traduit-il par BE ?",
+   "regle": "Pour beaucoup d'états, le français dit « avoir » là où l'anglais emploie BE + adjectif : avoir de la chance, faim, soif, peur, honte, X ans → be lucky, hungry, thirsty, scared, ashamed, X (years old).",
+   "explication": "L'anglais voit ces états comme des caractéristiques du sujet (catégorie), d'où BE. L'âge suit la même logique : on demande « How old is he? » et on répond « He is twenty ».",
+   "exemples": [
+    {
+     "en": "She is lucky. He is hungry and thirsty. She is scared.",
+     "fr": "Elle a de la chance. Il a faim et soif. Elle a peur."
+    },
+    {
+     "en": "How old is he? He is twenty.",
+     "fr": "Quel âge a-t-il ? Il a vingt ans."
+    },
+    {
+     "en": "You should be ashamed of yourself.",
+     "fr": "Tu devrais avoir honte."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "He has twenty years.",
+     "correct": "He is twenty.",
+     "pourquoi": "Calque du français : l'âge se dit avec BE."
+    },
+    {
+     "faux": "I have hungry.",
+     "correct": "I am hungry.",
+     "pourquoi": "Faim, soif, peur, chance, honte : BE + adjectif."
+    }
+   ],
+   "declencheurs": [
+    "âge",
+    "faim, soif, peur",
+    "chance, honte"
+   ],
+   "piege_qcm": "Le QCM propose « has … years » ou « have hungry » : calques du français.",
+   "express": {
+    "forme": "avoir faim / X ans → BE + adj.",
+    "exemple": "He is twenty. I'm hungry.",
+    "piege": "Jamais have + years"
+   }
+  },
+  {
+   "id": "C3-R11",
+   "section": "3.4",
+   "intitule": "Comment exprimer une dimension ou une distance ?",
+   "regle": "Une dimension se dit avec BE + mesure + adjectif (The wall is two metres high). Une distance se dit avec IT + BE (It's about two miles to the village) : jamais there is.",
+   "explication": "Le français dit « avoir deux mètres de haut » et « il y a trois kilomètres » ; l'anglais traite la mesure comme une caractéristique (BE), et la distance a pour sujet IT, comme le temps et la météo.",
+   "exemples": [
+    {
+     "en": "The wall is two metres high.",
+     "fr": "Le mur a deux mètres de haut."
+    },
+    {
+     "en": "It's about two miles to the village.",
+     "fr": "Il y a à peu près trois kilomètres jusqu'au village."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "There are two miles to the village.",
+     "correct": "It's two miles to the village.",
+     "pourquoi": "Distance : IT + BE, pas there is."
+    },
+    {
+     "faux": "The wall has two metres of height.",
+     "correct": "The wall is two metres high.",
+     "pourquoi": "Dimension : BE + mesure + adjectif."
+    }
+   ],
+   "declencheurs": [
+    "high, wide, long, deep",
+    "distance jusqu'à",
+    "il y a … km"
+   ],
+   "piege_qcm": "« il y a 3 km » ≠ there are : la distance se dit avec it's.",
+   "express": {
+    "forme": "BE + mesure + adj. ; It's + distance",
+    "exemple": "It's two miles to the station.",
+    "piege": "Jamais there is pour une distance"
+   }
+  },
+  {
+   "id": "C3-R12",
+   "section": "3.4",
+   "intitule": "Quand « être » se traduit-il par HAVE ?",
+   "regle": "Plus rarement, « être » se traduit par HAVE : être enrhumé → have a cold ; être troué → have a hole in it (in it obligatoire).",
+   "explication": "Le rhume ou le trou est vu comme un élément situé dans la sphère du sujet, d'où HAVE. Avec un trou, l'anglais précise où il se trouve : in it, qui renvoie au sujet.",
+   "exemples": [
+    {
+     "en": "He has a cold. / He's got a cold.",
+     "fr": "Il est enrhumé."
+    },
+    {
+     "en": "This bucket has a hole in it.",
+     "fr": "Ce seau est troué. / Ce seau a un trou."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "This bucket has a hole.",
+     "correct": "This bucket has a hole in it.",
+     "pourquoi": "in it est obligatoire."
+    },
+    {
+     "faux": "He is colded.",
+     "correct": "He has a cold.",
+     "pourquoi": "« être enrhumé » se dit have a cold."
+    }
+   ],
+   "declencheurs": [
+    "enrhumé",
+    "troué",
+    "have a … in it"
+   ],
+   "piege_qcm": "Le QCM oublie « in it » ou calque « être » avec BE.",
+   "express": {
+    "forme": "have a cold ; have a hole in it",
+    "exemple": "The bag has a hole in it.",
+    "piege": "in it obligatoire"
+   }
+  },
+  {
+   "id": "C3-R13",
+   "section": "3.4",
+   "intitule": "Comment exprimer une caractéristique abstraite avec HAVE ?",
+   "regle": "Là où le français dit simplement « avoir » + complément, l'anglais ajoute après le nom une préposition (about ou to) et un pronom qui renvoie au sujet : HAVE + nom + about / to + pronom.",
+   "explication": "La préposition et le pronom situent la caractéristique dans le sujet, comme in it pour le trou. Le pronom s'accorde avec le sujet : him, her, it, them.",
+   "exemples": [
+    {
+     "en": "He had a strange aura about him.",
+     "fr": "Il avait une aura étrange."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "He had a strange aura about it.",
+     "correct": "He had a strange aura about him.",
+     "pourquoi": "Le pronom renvoie au sujet (he → him)."
+    }
+   ],
+   "declencheurs": [
+    "aura, charme, air",
+    "caractéristique abstraite"
+   ],
+   "piege_qcm": "Vérifier l'accord du pronom final avec le sujet (about him / her / it).",
+   "express": {
+    "forme": "HAVE + nom + about / to + pronom",
+    "exemple": "She has a certain charm about her.",
+    "piege": "Pronom = sujet"
+   }
+  },
+  {
+   "id": "C3-R14",
+   "section": "3.4",
+   "intitule": "Comment traduire un verbe français par HAVE + a / an + nom ?",
+   "regle": "Pour traduire un verbe ou « être » + adjectif du français, l'anglais emploie souvent HAVE suivi d'un nom dénombrable : HAVE + a / an + nom.",
+   "explication": "L'anglais transforme l'état en un élément de la sphère du sujet : « il boite » devient « il a une boiterie ». Le nom est dénombrable, donc l'article a / an est obligatoire.",
+   "exemples": [
+    {
+     "en": "He has a limp.",
+     "fr": "Il boite."
+    },
+    {
+     "en": "He has a stoop.",
+     "fr": "Il est voûté."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "He has limp.",
+     "correct": "He has a limp.",
+     "pourquoi": "Nom dénombrable : article a obligatoire."
+    }
+   ],
+   "declencheurs": [
+    "boiter, être voûté",
+    "état physique"
+   ],
+   "piege_qcm": "L'article a / an est obligatoire devant le nom.",
+   "express": {
+    "forme": "HAVE + a / an + nom",
+    "exemple": "He has a limp.",
+    "piege": "Ne pas oublier a / an"
+   }
+  },
+  {
+   "id": "C3-R15",
+   "section": "3.5",
+   "intitule": "Comment se construit there is / there are ?",
+   "regle": "À la forme déclarative, there occupe la place du sujet et le sujet réel suit BE : there + BE + sujet réel. À la forme interrogative, c'est there qui s'inverse avec BE : BE + there + sujet réel ? There is / are ne traduit jamais « il y a » pour une durée ni une distance.",
+   "explication": "There existentiel est le sujet syntaxique : c'est lui qui s'inverse et qui est repris dans les tags. Il est distinct du there adverbial (« là ») : dans « There's a taxi over there », le second there est adverbial.",
+   "exemples": [
+    {
+     "en": "There is a car in the street.",
+     "fr": "Il y a une voiture dans la rue."
+    },
+    {
+     "en": "Is there a car in the street?",
+     "fr": "Y a-t-il une voiture dans la rue ?"
+    },
+    {
+     "en": "There's a taxi over there.",
+     "fr": "Il y a un taxi là-bas."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "There is a car in the street?",
+     "correct": "Is there a car in the street?",
+     "pourquoi": "Question : BE s'inverse avec there."
+    },
+    {
+     "faux": "It has a car in the street.",
+     "correct": "There is a car in the street.",
+     "pourquoi": "Calque de « il y a »."
+    }
+   ],
+   "declencheurs": [
+    "il y a",
+    "y a-t-il",
+    "existence"
+   ],
+   "piege_qcm": "« il y a deux ans » (durée) ou « il y a 3 km » (distance) ne se traduisent jamais par there is.",
+   "express": {
+    "forme": "there + BE + sujet ; BE + there + sujet ?",
+    "exemple": "Is there a problem?",
+    "piege": "Pas pour une durée ni une distance"
+   }
+  },
+  {
+   "id": "C3-R16",
+   "section": "3.5",
+   "intitule": "Avec quoi s'accorde BE dans there is / there are ?",
+   "regle": "Le sujet réel suit BE et commande l'accord : there is + singulier, there are + pluriel. Avec plusieurs sujets coordonnés, l'accord se fait en général avec le premier. There's two men… (familier) est considéré comme incorrect.",
+   "explication": "Il faut regarder le nom qui suit BE, pas there. Avec « a chair and two tables », le premier élément est singulier, donc there is ; avec « two tables and a chair », there are.",
+   "exemples": [
+    {
+     "en": "There is a car in the street. / There are two cars in the street.",
+     "fr": "Il y a une voiture / deux voitures dans la rue."
+    },
+    {
+     "en": "[…] a place where there was tall grass, grey boulders and rank stunted trees (F. O'Brien)",
+     "fr": "[…] un endroit où il y avait de hautes herbes, des rochers gris et des arbres rabougris."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "There's two men waiting for you.",
+     "correct": "There are two men waiting for you.",
+     "pourquoi": "Sujet réel pluriel : there are."
+    }
+   ],
+   "declencheurs": [
+    "nom pluriel après BE",
+    "sujets coordonnés"
+   ],
+   "piege_qcm": "There's + pluriel (familier) est faux : accord avec le sujet réel.",
+   "express": {
+    "forme": "accord avec le sujet réel (le 1er)",
+    "exemple": "There are two offers.",
+    "piege": "There's two… = faux"
+   }
+  },
+  {
+   "id": "C3-R17",
+   "section": "3.5",
+   "intitule": "Comment construire there avec un modal, SEEM ou EXIST ?",
+   "regle": "Aux formes composées et avec les verbes du type SEEM, there reste le sujet : l'accord se fait sur le premier auxiliaire ou verbe, et on garde there, jamais it. En registre recherché, exist, remain, follow, arise peuvent remplacer BE : « il existe » se dit There exists / There exist, jamais It exists.",
+   "explication": "There se comporte comme un sujet ordinaire : there must have been, there don't seem to be (accord avec difficulties). Avec exist, le verbe s'accorde avec le sujet réel qui suit.",
+   "exemples": [
+    {
+     "en": "There must have been difficulties.",
+     "fr": "Il a dû y avoir des difficultés."
+    },
+    {
+     "en": "There don't seem to be any difficulties.",
+     "fr": "Il ne semble pas y avoir de difficultés."
+    },
+    {
+     "en": "There exists a solution. / There exist solutions.",
+     "fr": "Il existe une solution. / Il existe des solutions."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "It exists a solution.",
+     "correct": "There exists a solution.",
+     "pourquoi": "Calque de « il existe » : on garde there."
+    },
+    {
+     "faux": "It seems to be a problem.",
+     "correct": "There seems to be a problem.",
+     "pourquoi": "Avec SEEM, on garde there, jamais it."
+    }
+   ],
+   "declencheurs": [
+    "il existe",
+    "il semble y avoir",
+    "il a dû y avoir"
+   ],
+   "piege_qcm": "« Il existe… » ne se calque jamais en It exist(s)… : There exists / There exist…",
+   "express": {
+    "forme": "there + modal / seem / exist",
+    "exemple": "There seem to be problems.",
+    "piege": "Jamais it exists"
+   }
+  },
+  {
+   "id": "C3-R18",
+   "section": "3.5",
+   "intitule": "Comment traduire « nous étions cinq » ?",
+   "regle": "« Nous étions cinq » se traduit par There were five of us : there + BE + nombre + of + pronom complément.",
+   "explication": "L'anglais présente le groupe comme une existence (there were five) et précise qui le compose avec of us / of them / of you.",
+   "exemples": [
+    {
+     "en": "There were five of us.",
+     "fr": "Nous étions cinq."
+    },
+    {
+     "en": "There are three of them in the team.",
+     "fr": "Ils sont trois dans l'équipe."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "We were five.",
+     "correct": "There were five of us.",
+     "pourquoi": "Calque du français."
+    }
+   ],
+   "declencheurs": [
+    "nous étions / ils sont + nombre"
+   ],
+   "piege_qcm": "« We were five » est un calque : il faut There were five of us.",
+   "express": {
+    "forme": "there + BE + nombre + of + pronom",
+    "exemple": "There were five of us.",
+    "piege": "Jamais we were five"
+   }
+  },
+  {
+   "id": "C3-R19",
+   "section": "3.6",
+   "intitule": "Quand HAVE exprime-t-il une action ?",
+   "regle": "HAVE est fondamentalement statif, mais exprime souvent une action (« prendre », « obtenir », « faire ») : il accepte alors BE + -ING et parfois le passif. Cette opposition statif / dynamique commande le choix entre HAVE et HAVE GOT.",
+   "explication": "Have lunch, have a shower, have a cookie : HAVE désigne une activité, donc il peut se mettre au progressif (They're having lunch). Au sens statif (posséder), le progressif est impossible.",
+   "exemples": [
+    {
+     "en": "Have a cookie!",
+     "fr": "Prends un cookie !"
+    },
+    {
+     "en": "He has / takes a shower twice a day.",
+     "fr": "Il prend une douche deux fois par jour."
+    },
+    {
+     "en": "They're having lunch.",
+     "fr": "Ils sont en train de déjeuner."
+    },
+    {
+     "en": "We've been had.",
+     "fr": "On s'est fait avoir."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "They've got lunch at the moment.",
+     "correct": "They're having lunch at the moment.",
+     "pourquoi": "Sens dynamique : HAVE, au progressif, pas HAVE GOT."
+    },
+    {
+     "faux": "I'm having a car.",
+     "correct": "I have a car.",
+     "pourquoi": "Possession (statif) : pas de progressif."
+    }
+   ],
+   "declencheurs": [
+    "have lunch / a shower / a meeting",
+    "at the moment",
+    "en train de"
+   ],
+   "piege_qcm": "Sens dynamique (repas, douche, réunion) → HAVE, éventuellement BE + -ING ; jamais HAVE GOT.",
+   "express": {
+    "forme": "HAVE dynamique → BE + -ING possible",
+    "exemple": "They're having lunch.",
+    "piege": "Possession : pas de -ING"
+   }
+  },
+  {
+   "id": "C3-R20",
+   "section": "3.6.1",
+   "intitule": "Qu'est-ce que HAVE GOT ?",
+   "regle": "Got, ancien participe passé de GET, a perdu toute idée d'obtention : HAVE GOT est purement statif (« avoir »). HAVE y est toujours auxiliaire. Registre courant ou familier, à éviter dans la langue soignée.",
+   "explication": "HAVE GOT vient du parfait (« a obtenu », donc « a ») : c'est pourquoi la négation et l'inversion portent sur HAVE. Le familier réduit have got à got (We got a problem), forme à ne pas retenir à l'écrit. En américain, le participe passé de GET est gotten (We've gotten the message across), distinct du got de HAVE GOT ; en britannique, got sert partout.",
+   "exemples": [
+    {
+     "en": "She's got blue eyes.",
+     "fr": "Elle a les yeux bleus."
+    },
+    {
+     "en": "We've got a problem.",
+     "fr": "On a un problème."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "We got a problem.",
+     "correct": "We've got a problem.",
+     "pourquoi": "Réduction familière : à éviter à l'écrit."
+    }
+   ],
+   "declencheurs": [
+    "possession, caractéristique",
+    "registre courant"
+   ],
+   "piege_qcm": "HAVE GOT = « avoir » (statif), pas « avoir obtenu » ; à éviter en langue soignée.",
+   "express": {
+    "forme": "HAVE GOT = avoir (statif)",
+    "exemple": "She's got blue eyes.",
+    "piege": "Familier : pas en langue soignée"
+   }
+  },
+  {
+   "id": "C3-R21",
+   "section": "3.6.1",
+   "intitule": "Quand ne peut-on pas employer HAVE GOT ?",
+   "regle": "HAVE GOT s'emploie au présent simple seulement ; au prétérit, on dit plutôt He had / He didn't have a car. Il n'a que le sens statif : ni sens dynamique (What time do you have lunch?), ni « avoir habituellement » (Do you ever have colds?).",
+   "explication": "HAVE GOT décrit une situation présente et ponctuelle. Dès qu'il y a une action, une habitude ou un passé, on revient à HAVE avec DO.",
+   "exemples": [
+    {
+     "en": "He's got two brothers. / She's got a cold.",
+     "fr": "Il a deux frères. / Elle est enrhumée."
+    },
+    {
+     "en": "What time do you have lunch?",
+     "fr": "À quelle heure déjeunes-tu ?"
+    },
+    {
+     "en": "Do you ever have colds?",
+     "fr": "Est-ce qu'il t'arrive d'être enrhumé ?"
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "What time have you got lunch?",
+     "correct": "What time do you have lunch?",
+     "pourquoi": "Sens dynamique : HAVE + DO."
+    },
+    {
+     "faux": "Have you ever got colds?",
+     "correct": "Do you ever have colds?",
+     "pourquoi": "Habitude : HAVE + DO."
+    }
+   ],
+   "declencheurs": [
+    "usually, ever, often",
+    "prétérit",
+    "repas, activité"
+   ],
+   "piege_qcm": "Habitude (ever, usually), action ou prétérit → HAVE avec DO, pas HAVE GOT.",
+   "express": {
+    "forme": "HAVE GOT : présent, statif, ponctuel",
+    "exemple": "Do you ever have colds?",
+    "piege": "Habitude ou passé → do / did have"
+   }
+  },
+  {
+   "id": "C3-R22",
+   "section": "3.6.2",
+   "intitule": "HAVE seul (possession) : auxiliaire ou verbe avec DO ?",
+   "regle": "Hors parfait, HAVE seul peut être auxiliaire ou verbe ; le choix ne se pose qu'aux formes négatives, emphatiques et interrogatives. Le verbe avec DO est toujours possible et le plus courant. L'auxiliaire seul est rare pour la possession : style formel, surtout britannique, devant any ou un nom abstrait.",
+   "explication": "« I don't have a car » (ou « I haven't got a car ») est la norme ; « I haven't a car » passe mal. En revanche, « I haven't a clue » est figé. 've sans got reste assez courant en britannique aux déclaratives positives.",
+   "exemples": [
+    {
+     "en": "I don't have a car. / I haven't got a car.",
+     "fr": "Je n'ai pas de voiture."
+    },
+    {
+     "en": "I haven't a clue.",
+     "fr": "Je n'en ai aucune idée."
+    },
+    {
+     "en": "[…] we've a good signal, thanks to the radar station nearby (J. Le Carré)",
+     "fr": "[…] nous avons un bon signal, grâce à la station radar toute proche."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "I haven't a car.",
+     "correct": "I don't have a car.",
+     "pourquoi": "Possession concrète : HAVE avec DO (auxiliaire seul réservé aux noms abstraits, à any)."
+    }
+   ],
+   "declencheurs": [
+    "possession à la forme négative",
+    "any",
+    "nom abstrait (clue, idea)"
+   ],
+   "piege_qcm": "La réponse la plus sûre pour nier ou interroger sur une possession : do / does / did + have.",
+   "express": {
+    "forme": "don't have (courant) ; haven't + nom abstrait",
+    "exemple": "I don't have a car. I haven't a clue.",
+    "piege": "haven't a car : peu naturel"
+   }
+  },
+  {
+   "id": "C3-R23",
+   "section": "3.7",
+   "intitule": "Quand GET remplace-t-il BE ou HAVE ?",
+   "regle": "GET a toujours la syntaxe d'un verbe (négation et question avec DO). Il peut prendre la place de BE (passif) ou de HAVE (causatif), uniquement quand ceux-ci ont une valeur dynamique. Son sens fondamental est un mouvement qui mène à un « être » ou à un « avoir ».",
+   "explication": "Get arrested = « se faire arrêter » (passage à l'état arrêté). Get my hair cut = « me faire couper les cheveux » (causatif). Comme GET est un verbe, on dit « He didn't get arrested », jamais « He gotn't ».",
+   "exemples": [
+    {
+     "en": "He was arrested. / He got arrested.",
+     "fr": "Il a été arrêté. / Il s'est fait arrêter."
+    },
+    {
+     "en": "I had my hair cut. / I got my hair cut.",
+     "fr": "Je me suis fait couper les cheveux."
+    }
+   ],
+   "erreurs": [
+    {
+     "faux": "Got he arrested?",
+     "correct": "Did he get arrested?",
+     "pourquoi": "GET est un verbe : question avec DO."
+    },
+    {
+     "faux": "I got cut my hair.",
+     "correct": "I got my hair cut.",
+     "pourquoi": "Causatif : GET + objet + V-EN."
+    }
+   ],
+   "declencheurs": [
+    "se faire + infinitif",
+    "passif dynamique",
+    "faire faire"
+   ],
+   "piege_qcm": "Causatif : get / have + objet + V-EN (got my car repaired), pas get + V-EN + objet.",
+   "express": {
+    "forme": "GET + V-EN ; GET + objet + V-EN",
+    "exemple": "I got my car repaired.",
+    "piege": "GET = verbe : questions avec DO"
+   }
+  }
+ ]
+}

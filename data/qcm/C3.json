@@ -1,0 +1,2781 @@
+{
+ "chapitre": "C3",
+ "titre": "Be, have et get",
+ "questions": [
+  {
+   "id": "C3-R01-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R01",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "__________ the new branch manager French or Belgian?",
+   "options": [
+    "Does",
+    "Is",
+    "Has",
+    "Do"
+   ],
+   "reponse": 1,
+   "phrase": "**Is** the new branch manager French or Belgian?",
+   "reperer": "BE + attribut (French) : BE s'inverse seul avec le sujet.",
+   "regle_courte": "BE a la syntaxe d'un auxiliaire même quand il est le seul verbe : interrogation par inversion, sans DO.",
+   "explication": "BE a la syntaxe d'un auxiliaire même quand il est le seul verbe : interrogation par inversion, sans DO.",
+   "traduction": "Le nouveau directeur d'agence est-il français ou belge ?",
+   "pourquoi": {
+    "Does": "BE ne prend jamais DO dans une question.",
+    "Has": "HAVE ne peut pas introduire un adjectif attribut.",
+    "Do": "BE ne prend jamais DO, et l'accord serait faux."
+   },
+   "tags": [
+    "BE",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R01-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R01",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "The figures in the draft budget __________ consistent with last year's report, so we must check them again.",
+   "options": [
+    "are not",
+    "do not be",
+    "not are",
+    "don't are"
+   ],
+   "reponse": 0,
+   "phrase": "The figures in the draft budget **are not** consistent with last year's report, so we must check them again.",
+   "reperer": "BE + attribut (consistent), sujet pluriel : négation avec NOT seul.",
+   "regle_courte": "BE se nie avec NOT seul, comme un auxiliaire.",
+   "explication": "BE se nie avec NOT seul, comme un auxiliaire.",
+   "traduction": "Les chiffres du projet de budget ne concordent pas avec le rapport de l'an dernier, nous devons donc les revérifier.",
+   "pourquoi": {
+    "do not be": "BE ne prend jamais DO à l'indicatif.",
+    "not are": "NOT se place après l'auxiliaire.",
+    "don't are": "DO + forme conjuguée de BE : double auxiliaire impossible."
+   },
+   "tags": [
+    "BE",
+    "négation"
+   ]
+  },
+  {
+   "id": "C3-R01-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R01",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "'The CEO wasn't at the shareholders' meeting.' '__________ he ill?'",
+   "options": [
+    "Had",
+    "Does",
+    "Was",
+    "Did"
+   ],
+   "reponse": 2,
+   "phrase": "'The CEO wasn't at the shareholders' meeting.' '**Was** he ill?'",
+   "reperer": "« ill » est attribut ; on interroge sur un état passé.",
+   "regle_courte": "BE s'inverse seul, même quand il est le seul verbe de la proposition.",
+   "explication": "BE s'inverse seul, même quand il est le seul verbe de la proposition.",
+   "traduction": "« Le PDG n'était pas à l'assemblée des actionnaires. – Il était malade ? »",
+   "pourquoi": {
+    "Had": "HAVE ne peut pas introduire un adjectif attribut.",
+    "Does": "BE ne prend jamais DO, et le présent ne convient pas.",
+    "Did": "BE ne prend jamais DO dans une question."
+   },
+   "tags": [
+    "BE",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R02-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R02",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "__________ late for the meeting with the investors tomorrow!",
+   "options": [
+    "Don't be",
+    "Not be",
+    "Be not",
+    "Aren't"
+   ],
+   "reponse": 0,
+   "phrase": "**Don't be** late for the meeting with the investors tomorrow!",
+   "reperer": "Ordre négatif adressé à l'interlocuteur : impératif négatif.",
+   "regle_courte": "À l'impératif négatif, BE prend DO comme tout verbe : Don't be…!",
+   "explication": "À l'impératif négatif, BE prend DO comme tout verbe : Don't be…!",
+   "traduction": "Ne sois pas en retard à la réunion avec les investisseurs demain !",
+   "pourquoi": {
+    "Not be": "NOT ne peut pas s'employer sans auxiliaire.",
+    "Be not": "Forme archaïque : l'impératif négatif se fait avec DON'T.",
+    "Aren't": "Aren't est un indicatif : pas d'ordre sans sujet avec cette forme."
+   },
+   "tags": [
+    "BE",
+    "impératif"
+   ]
+  },
+  {
+   "id": "C3-R02-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R02",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "__________ careful when you sign the agreement: read every clause twice.",
+   "options": [
+    "Are",
+    "Does be",
+    "Be do",
+    "Do be"
+   ],
+   "reponse": 3,
+   "phrase": "**Do be** careful when you sign the agreement: read every clause twice.",
+   "reperer": "Conseil insistant à l'impératif : impératif emphatique.",
+   "regle_courte": "À l'impératif emphatique, BE prend DO : Do be careful!",
+   "explication": "À l'impératif emphatique, BE prend DO : Do be careful!",
+   "traduction": "Sois bien prudent quand tu signes l'accord : lis chaque clause deux fois.",
+   "pourquoi": {
+    "Are": "Indicatif sans sujet : pas d'ordre.",
+    "Does be": "L'impératif n'a pas de -s : do, jamais does.",
+    "Be do": "Ordre faux : DO précède be."
+   },
+   "tags": [
+    "BE",
+    "impératif",
+    "emphase"
+   ]
+  },
+  {
+   "id": "C3-R02-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R02",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "You've been interrupting your colleagues all morning. Why __________ quiet and let them speak?",
+   "options": [
+    "not you be",
+    "aren't you",
+    "don't you be",
+    "don't you"
+   ],
+   "reponse": 2,
+   "phrase": "You've been interrupting your colleagues all morning. Why **don't you be** quiet and let them speak?",
+   "reperer": "« and let them speak » : ce n'est pas une vraie question, c'est un ordre déguisé.",
+   "regle_courte": "Why don't you be…? est un quasi-impératif : on y trouve DO + be.",
+   "explication": "Why don't you be…? est un quasi-impératif : on y trouve DO + be.",
+   "traduction": "Tu interromps tes collègues depuis ce matin. Et si tu te taisais pour les laisser parler ?",
+   "pourquoi": {
+    "not you be": "NOT ne peut pas s'employer sans auxiliaire.",
+    "aren't you": "Why aren't you quiet? est une demande d'information, pas une suggestion ; et elle ne s'enchaîne pas avec let them speak.",
+    "don't you": "Il manque be devant l'adjectif quiet."
+   },
+   "tags": [
+    "BE",
+    "impératif",
+    "why don't you"
+   ]
+  },
+  {
+   "id": "C3-R02-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R02",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 2,
+   "enonce": "Why __________ at your desk? Your shift started an hour ago. And please __________ late again!",
+   "options": [
+    "don't you / don't be",
+    "aren't you / don't be",
+    "don't you be / aren't",
+    "aren't you / be not"
+   ],
+   "reponse": 1,
+   "phrase": "Why **aren't you** at your desk? Your shift started an hour ago. And please **don't be** late again!",
+   "reperer": "Première phrase : vraie question sur un fait (an hour ago) ; seconde : ordre négatif.",
+   "regle_courte": "Why aren't you…? = demande d'information ; impératif négatif = Don't be…!",
+   "explication": "Why aren't you…? = demande d'information ; impératif négatif = Don't be…!",
+   "traduction": "Pourquoi n'es-tu pas à ton poste ? Ton service a commencé il y a une heure. Et ne sois plus en retard, s'il te plaît !",
+   "pourquoi": {
+    "don't you / don't be": "Il manque be dans la question (don't you at your desk).",
+    "don't you be / aren't": "Why don't you be…? serait une suggestion, et l'ordre négatif exige don't be.",
+    "aren't you / be not": "La question est juste, mais l'impératif négatif se fait avec don't be."
+   },
+   "tags": [
+    "BE",
+    "impératif"
+   ]
+  },
+  {
+   "id": "C3-R02-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R02",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "Please __________ so pessimistic about the merger: the figures are good.",
+   "options": [
+    "aren't",
+    "don't be",
+    "not be",
+    "be not"
+   ],
+   "reponse": 1,
+   "phrase": "Please **don't be** so pessimistic about the merger: the figures are good.",
+   "reperer": "« Please » + adjectif : ordre négatif à l'impératif.",
+   "regle_courte": "Impératif négatif de BE : Don't be + attribut.",
+   "explication": "Impératif négatif de BE : Don't be + attribut.",
+   "traduction": "Ne sois pas si pessimiste au sujet de la fusion, s'il te plaît : les chiffres sont bons.",
+   "pourquoi": {
+    "aren't": "Indicatif : il faudrait un sujet, et ce ne serait plus un ordre.",
+    "not be": "NOT ne peut pas s'employer sans auxiliaire.",
+    "be not": "Forme archaïque : l'impératif négatif se fait avec DON'T."
+   },
+   "tags": [
+    "BE",
+    "impératif"
+   ]
+  },
+  {
+   "id": "C3-R03-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R03",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "__________ the new director signed the agreement yet?",
+   "options": [
+    "Has",
+    "Does",
+    "Did",
+    "Is"
+   ],
+   "reponse": 0,
+   "phrase": "**Has** the new director signed the agreement yet?",
+   "reperer": "« signed » (V-EN) et « yet » : parfait, HAVE auxiliaire.",
+   "regle_courte": "Au parfait, HAVE est obligatoirement auxiliaire : il s'inverse seul.",
+   "explication": "Au parfait, HAVE est obligatoirement auxiliaire : il s'inverse seul.",
+   "traduction": "Le nouveau directeur a-t-il déjà signé l'accord ?",
+   "pourquoi": {
+    "Does": "DO + V-EN est impossible.",
+    "Did": "DID + V-EN est impossible, et yet appelle le parfait.",
+    "Is": "BE + signed ferait un passif sans sens ici (l'accord n'est pas le sujet)."
+   },
+   "tags": [
+    "HAVE",
+    "present perfect"
+   ]
+  },
+  {
+   "id": "C3-R03-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R03",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "We __________ finished the stocktaking, so the shop will stay closed tomorrow.",
+   "options": [
+    "didn't have",
+    "haven't",
+    "aren't",
+    "don't have"
+   ],
+   "reponse": 1,
+   "phrase": "We **haven't** finished the stocktaking, so the shop will stay closed tomorrow.",
+   "reperer": "« finished » : V-EN, parfait.",
+   "regle_courte": "Au parfait, HAVE se nie directement : haven't + V-EN, jamais DO.",
+   "explication": "Au parfait, HAVE se nie directement : haven't + V-EN, jamais DO.",
+   "traduction": "Nous n'avons pas fini l'inventaire, le magasin restera donc fermé demain.",
+   "pourquoi": {
+    "didn't have": "DO est impossible au parfait.",
+    "aren't": "BE + finished : sens de « être fini », pas d'action accomplie par nous ; ici c'est HAVE.",
+    "don't have": "DO est impossible au parfait."
+   },
+   "tags": [
+    "HAVE",
+    "négation",
+    "present perfect"
+   ]
+  },
+  {
+   "id": "C3-R03-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R03",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "I __________ eaten anything since breakfast, so I'm starving.",
+   "options": [
+    "didn't have",
+    "haven't",
+    "don't have",
+    "hadn't"
+   ],
+   "reponse": 1,
+   "phrase": "I **haven't** eaten anything since breakfast, so I'm starving.",
+   "reperer": "« since breakfast » + « I'm starving » : bilan présent, parfait au présent.",
+   "regle_courte": "HAVE du parfait se nie directement ; le temps (présent) suit le repère présent.",
+   "explication": "HAVE du parfait se nie directement ; le temps (présent) suit le repère présent.",
+   "traduction": "Je n'ai rien mangé depuis le petit-déjeuner, alors je meurs de faim.",
+   "pourquoi": {
+    "didn't have": "DO est impossible au parfait.",
+    "don't have": "DO est impossible au parfait.",
+    "hadn't": "Past perfect : le bilan est fait au présent (I'm starving)."
+   },
+   "tags": [
+    "HAVE",
+    "present perfect"
+   ]
+  },
+  {
+   "id": "C3-R04-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R04",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 2,
+   "enonce": "The delegates __________ at the hotel when the strike began, but the CEO __________ arrived yet.",
+   "options": [
+    "were / hadn't",
+    "was / hadn't",
+    "was / wasn't",
+    "were / didn't"
+   ],
+   "reponse": 0,
+   "phrase": "The delegates **were** at the hotel when the strike began, but the CEO **hadn't** arrived yet.",
+   "reperer": "« The delegates » : pluriel → were ; « arrived » (V-EN) dans un récit passé → hadn't.",
+   "regle_courte": "BE au prétérit : was au singulier, were au pluriel ; HAVE au prétérit : had à toutes les personnes.",
+   "explication": "BE au prétérit : was au singulier, were au pluriel ; HAVE au prétérit : had à toutes les personnes.",
+   "traduction": "Les délégués étaient à l'hôtel quand la grève a commencé, mais le PDG n'était pas encore arrivé.",
+   "pourquoi": {
+    "was / hadn't": "The delegates est pluriel : were.",
+    "was / wasn't": "Accord faux (was) et BE ne forme pas le parfait de arrive.",
+    "were / didn't": "DID + V-EN est impossible."
+   },
+   "tags": [
+    "BE",
+    "HAVE",
+    "formes"
+   ]
+  },
+  {
+   "id": "C3-R04-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R04",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "Our new CFO __________ worked for three different banks before joining us.",
+   "options": [
+    "be",
+    "have",
+    "is",
+    "has"
+   ],
+   "reponse": 3,
+   "phrase": "Our new CFO **has** worked for three different banks before joining us.",
+   "reperer": "Sujet singulier + V-EN : parfait.",
+   "regle_courte": "HAVE prend has à la 3e personne du singulier.",
+   "explication": "HAVE prend has à la 3e personne du singulier.",
+   "traduction": "Notre nouvelle directrice financière a travaillé pour trois banques différentes avant de nous rejoindre.",
+   "pourquoi": {
+    "be": "Il faut une forme conjuguée.",
+    "have": "Mauvais accord : sujet singulier.",
+    "is": "BE + worked ferait un passif impossible."
+   },
+   "tags": [
+    "HAVE",
+    "formes"
+   ]
+  },
+  {
+   "id": "C3-R04-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R04",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "The number of customer complaints __________ fallen since the new policy was introduced.",
+   "options": [
+    "has",
+    "have",
+    "are",
+    "is"
+   ],
+   "reponse": 0,
+   "phrase": "The number of customer complaints **has** fallen since the new policy was introduced.",
+   "reperer": "Le noyau du sujet est « The number » (singulier), pas « complaints ».",
+   "regle_courte": "HAVE s'accorde avec le sujet grammatical : has à la 3e personne du singulier.",
+   "explication": "HAVE s'accorde avec le sujet grammatical : has à la 3e personne du singulier.",
+   "traduction": "Le nombre de réclamations des clients a baissé depuis l'introduction de la nouvelle politique.",
+   "pourquoi": {
+    "have": "Accord avec complaints au lieu de the number.",
+    "are": "Accord faux et BE ne forme pas le parfait.",
+    "is": "BE + fallen est archaïque ; le parfait se fait avec HAVE."
+   },
+   "tags": [
+    "HAVE",
+    "formes",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R05-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "If I __________ in charge of the budget, I would cut marketing costs.",
+   "options": [
+    "would be",
+    "were",
+    "am",
+    "have been"
+   ],
+   "reponse": 1,
+   "phrase": "If I **were** in charge of the budget, I would cut marketing costs.",
+   "reperer": "« I would cut » : hypothèse irréelle au présent.",
+   "regle_courte": "BE a un subjonctif prétérit : were à toutes les personnes (If I were…).",
+   "explication": "BE a un subjonctif prétérit : were à toutes les personnes (If I were…).",
+   "traduction": "Si j'étais responsable du budget, je réduirais les dépenses de marketing.",
+   "pourquoi": {
+    "would be": "Would ne s'emploie pas dans la subordonnée en if.",
+    "am": "Présent : il irait avec will, pas would.",
+    "have been": "Parfait : il ne correspond pas à une hypothèse irréelle."
+   },
+   "tags": [
+    "subjonctif",
+    "were",
+    "conditionnelles"
+   ]
+  },
+  {
+   "id": "C3-R05-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "The deputy manager talks as if he __________ the owner of the company, but he is only an employee.",
+   "options": [
+    "were",
+    "has been",
+    "be",
+    "is"
+   ],
+   "reponse": 0,
+   "phrase": "The deputy manager talks as if he **were** the owner of the company, but he is only an employee.",
+   "reperer": "« as if … but he is only an employee » : comparaison irréelle.",
+   "regle_courte": "Après as if (irréel), BE prend le subjonctif prétérit were.",
+   "explication": "Après as if (irréel), BE prend le subjonctif prétérit were.",
+   "traduction": "Le directeur adjoint parle comme s'il était le propriétaire de l'entreprise, mais ce n'est qu'un salarié.",
+   "pourquoi": {
+    "has been": "Parfait : il ne correspond pas à l'irréel.",
+    "be": "Subjonctif présent : il ne s'emploie pas après as if.",
+    "is": "L'indicatif présenterait la comparaison comme réelle, contredit par la suite."
+   },
+   "tags": [
+    "subjonctif",
+    "were"
+   ]
+  },
+  {
+   "id": "C3-R05-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "I wish our main client __________ more flexible about delivery dates.",
+   "options": [
+    "were",
+    "be",
+    "will be",
+    "is"
+   ],
+   "reponse": 0,
+   "phrase": "I wish our main client **were** more flexible about delivery dates.",
+   "reperer": "« I wish » + souhait irréel au présent.",
+   "regle_courte": "Après wish (regret au présent), BE prend were à toutes les personnes.",
+   "explication": "Après wish (regret au présent), BE prend were à toutes les personnes.",
+   "traduction": "J'aimerais que notre principal client soit plus souple sur les dates de livraison.",
+   "pourquoi": {
+    "be": "Subjonctif présent : il ne s'emploie pas après wish.",
+    "will be": "Wish n'est pas suivi de will (il faudrait would pour un autre sens).",
+    "is": "Wish n'est jamais suivi de l'indicatif présent."
+   },
+   "tags": [
+    "subjonctif",
+    "were",
+    "wish"
+   ]
+  },
+  {
+   "id": "C3-R05-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "If the CEO __________ here today, she would present the new strategy herself.",
+   "options": [
+    "was being",
+    "had",
+    "is",
+    "were"
+   ],
+   "reponse": 3,
+   "phrase": "If the CEO **were** here today, she would present the new strategy herself.",
+   "reperer": "« she would present » : situation irréelle au présent (elle n'est pas là).",
+   "regle_courte": "Hypothèse irréelle avec BE : If + sujet + were.",
+   "explication": "Hypothèse irréelle avec BE : If + sujet + were.",
+   "traduction": "Si la PDG était là aujourd'hui, elle présenterait elle-même la nouvelle stratégie.",
+   "pourquoi": {
+    "was being": "BE + -ING n'a pas de sens ici.",
+    "had": "HAVE ne peut pas remplacer BE (être là).",
+    "is": "Présent : il irait avec will."
+   },
+   "tags": [
+    "subjonctif",
+    "were",
+    "conditionnelles"
+   ]
+  },
+  {
+   "id": "C3-R05-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R05",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "__________ the market more stable, we would expand into Asia.",
+   "options": [
+    "Was",
+    "Were",
+    "If were",
+    "Would be"
+   ],
+   "reponse": 1,
+   "phrase": "**Were** the market more stable, we would expand into Asia.",
+   "reperer": "Proposition en tête sans if, suivie de « we would expand » : hypothèse avec inversion.",
+   "regle_courte": "Le subjonctif prétérit were permet l'inversion soutenue : Were the market more stable…",
+   "explication": "Le subjonctif prétérit were permet l'inversion soutenue : Were the market more stable…",
+   "traduction": "Si le marché était plus stable, nous nous développerions en Asie.",
+   "pourquoi": {
+    "Was": "Was : pas de subjonctif, et l'inversion n'est possible qu'avec were.",
+    "If were": "If exige un sujet juste après : if the market were.",
+    "Would be": "Would ne s'emploie pas dans la condition."
+   },
+   "tags": [
+    "subjonctif",
+    "were",
+    "inversion"
+   ]
+  },
+  {
+   "id": "C3-R06-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R06",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "I'm the one who has to present the results to the board, __________?",
+   "options": [
+    "amn't I",
+    "aren't I",
+    "don't I",
+    "ain't I"
+   ],
+   "reponse": 1,
+   "phrase": "I'm the one who has to present the results to the board, **aren't I**?",
+   "reperer": "La proposition principale est « I'm the one » : BE à la 1re personne.",
+   "regle_courte": "Le tag de I am est aren't I ; ain't est non standard.",
+   "explication": "Le tag de I am est aren't I ; ain't est non standard.",
+   "traduction": "C'est bien moi qui dois présenter les résultats au conseil, non ?",
+   "pourquoi": {
+    "amn't I": "Amn't n'existe pas en anglais standard.",
+    "don't I": "La principale contient BE (I'm) : on ne reprend pas par DO.",
+    "ain't I": "Ain't est non standard."
+   },
+   "tags": [
+    "aren't I",
+    "question tags"
+   ]
+  },
+  {
+   "id": "C3-R06-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R06",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "__________ I invited to the board dinner on Friday?",
+   "options": [
+    "Ain't",
+    "Isn't",
+    "Amn't",
+    "Aren't"
+   ],
+   "reponse": 3,
+   "phrase": "**Aren't** I invited to the board dinner on Friday?",
+   "reperer": "Interro-négation avec I et BE (passif : invited).",
+   "regle_courte": "Interro-négative de I am : Aren't I…? (courant).",
+   "explication": "Interro-négative de I am : Aren't I…? (courant).",
+   "traduction": "Ne suis-je pas invité au dîner du conseil vendredi ?",
+   "pourquoi": {
+    "Ain't": "Ain't est non standard.",
+    "Isn't": "Isn't ne s'accorde pas avec I.",
+    "Amn't": "Amn't n'existe pas en anglais standard."
+   },
+   "tags": [
+    "aren't I"
+   ]
+  },
+  {
+   "id": "C3-R06-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R06",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "According to the engineers, the new process __________ working properly.",
+   "options": [
+    "don't",
+    "ain't",
+    "aren't",
+    "isn't"
+   ],
+   "reponse": 3,
+   "phrase": "According to the engineers, the new process **isn't** working properly.",
+   "reperer": "BE + -ING, sujet singulier, phrase négative, registre neutre.",
+   "regle_courte": "Ain't est une contraction non standard : à éviter ; on emploie isn't.",
+   "explication": "Ain't est une contraction non standard : à éviter ; on emploie isn't.",
+   "traduction": "D'après les ingénieurs, le nouveau procédé ne fonctionne pas correctement.",
+   "pourquoi": {
+    "don't": "DO + V-ING est impossible.",
+    "ain't": "Ain't est non standard.",
+    "aren't": "Mauvais accord : sujet singulier."
+   },
+   "tags": [
+    "ain't",
+    "BE"
+   ]
+  },
+  {
+   "id": "C3-R06-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R06",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "__________ supposed to sign the contract today, as the lawyer told me?",
+   "options": [
+    "Do I not be",
+    "Amn't I",
+    "Ain't I",
+    "Am I not"
+   ],
+   "reponse": 3,
+   "phrase": "**Am I not** supposed to sign the contract today, as the lawyer told me?",
+   "reperer": "Interro-négation de I am, en forme pleine.",
+   "regle_courte": "Avec I et BE : Aren't I? (courant) ou Am I not? (soutenu) ; jamais amn't ni ain't.",
+   "explication": "Avec I et BE : Aren't I? (courant) ou Am I not? (soutenu) ; jamais amn't ni ain't.",
+   "traduction": "Ne suis-je pas censé signer le contrat aujourd'hui, comme me l'a dit l'avocat ?",
+   "pourquoi": {
+    "Do I not be": "BE ne prend pas DO.",
+    "Amn't I": "Amn't n'existe pas en anglais standard.",
+    "Ain't I": "Ain't est non standard."
+   },
+   "tags": [
+    "aren't I"
+   ]
+  },
+  {
+   "id": "C3-R06-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R06",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "We __________ got enough staff to open a second shop this year.",
+   "options": [
+    "ain't",
+    "haven't",
+    "hasn't",
+    "don't"
+   ],
+   "reponse": 1,
+   "phrase": "We **haven't** got enough staff to open a second shop this year.",
+   "reperer": "« got » : HAVE GOT à la forme négative.",
+   "regle_courte": "Ain't (have / has not) est non standard ; HAVE GOT se nie avec haven't.",
+   "explication": "Ain't (have / has not) est non standard ; HAVE GOT se nie avec haven't.",
+   "traduction": "Nous n'avons pas assez de personnel pour ouvrir un deuxième magasin cette année.",
+   "pourquoi": {
+    "ain't": "Ain't est non standard.",
+    "hasn't": "Mauvais accord : avec we, haven't.",
+    "don't": "HAVE GOT ne se nie pas avec DO."
+   },
+   "tags": [
+    "ain't",
+    "have got"
+   ]
+  },
+  {
+   "id": "C3-R07-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R07",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "Our biggest competitor __________ got a factory in Vietnam yet.",
+   "options": [
+    "haven't",
+    "doesn't have",
+    "don't have",
+    "hasn't"
+   ],
+   "reponse": 3,
+   "phrase": "Our biggest competitor **hasn't** got a factory in Vietnam yet.",
+   "reperer": "« got » : HAVE GOT, nié sur HAVE.",
+   "regle_courte": "Avec HAVE GOT, la négation est obligatoirement haven't got / hasn't got.",
+   "explication": "Avec HAVE GOT, la négation est obligatoirement haven't got / hasn't got.",
+   "traduction": "Notre principal concurrent n'a pas encore d'usine au Vietnam.",
+   "pourquoi": {
+    "haven't": "Mauvais accord : sujet singulier.",
+    "doesn't have": "Doesn't have got mélange deux constructions.",
+    "don't have": "DO impossible avec HAVE GOT, et mauvais accord."
+   },
+   "tags": [
+    "have got",
+    "négation"
+   ]
+  },
+  {
+   "id": "C3-R07-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R07",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "__________ you got a minute to discuss next year's budget?",
+   "options": [
+    "Have",
+    "Do",
+    "Are",
+    "Has"
+   ],
+   "reponse": 0,
+   "phrase": "**Have** you got a minute to discuss next year's budget?",
+   "reperer": "« got » : question avec HAVE GOT.",
+   "regle_courte": "HAVE GOT s'inverse sur HAVE : Have you got…?",
+   "explication": "HAVE GOT s'inverse sur HAVE : Have you got…?",
+   "traduction": "Tu as une minute pour parler du budget de l'an prochain ?",
+   "pourquoi": {
+    "Do": "DO est impossible avec HAVE GOT.",
+    "Are": "BE + got n'a pas de sens ici.",
+    "Has": "Mauvais accord : avec you, have."
+   },
+   "tags": [
+    "have got",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R07-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R07",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "My manager's just __________ the report, so the client should have it by now.",
+   "options": [
+    "sent",
+    "send",
+    "sends",
+    "sending"
+   ],
+   "reponse": 0,
+   "phrase": "My manager's just **sent** the report, so the client should have it by now.",
+   "reperer": "« 's just » + « should have it by now » : action accomplie, donc 's = has + V-EN.",
+   "regle_courte": "'s peut valoir is ou has : le sens et la forme qui suit tranchent.",
+   "explication": "'s peut valoir is ou has : le sens et la forme qui suit tranchent.",
+   "traduction": "Ma responsable vient d'envoyer le rapport, le client devrait donc l'avoir maintenant.",
+   "pourquoi": {
+    "send": "Ni is ni has ne sont suivis de la base verbale.",
+    "sends": "'s + V-s est impossible.",
+    "sending": "Is just sending décrit une action en cours, contredit par « should have it by now »."
+   },
+   "tags": [
+    "'s",
+    "present perfect"
+   ]
+  },
+  {
+   "id": "C3-R07-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R07",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "The new intern __________ got any experience in finance.",
+   "options": [
+    "haven't",
+    "isn't",
+    "doesn't",
+    "hasn't"
+   ],
+   "reponse": 3,
+   "phrase": "The new intern **hasn't** got any experience in finance.",
+   "reperer": "« got any experience » : HAVE GOT négatif, sujet singulier.",
+   "regle_courte": "HAVE GOT se nie sur HAVE : hasn't got.",
+   "explication": "HAVE GOT se nie sur HAVE : hasn't got.",
+   "traduction": "Le nouveau stagiaire n'a aucune expérience en finance.",
+   "pourquoi": {
+    "haven't": "Mauvais accord : sujet singulier.",
+    "isn't": "BE + got any experience n'a pas de sens.",
+    "doesn't": "DO est impossible avec HAVE GOT."
+   },
+   "tags": [
+    "have got",
+    "négation"
+   ]
+  },
+  {
+   "id": "C3-R07-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R07",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 2,
+   "enonce": "The firm __________ got enough cash to pay its suppliers, and its bankers __________ got any patience left.",
+   "options": [
+    "hasn't / haven't",
+    "haven't / doesn't",
+    "doesn't / don't",
+    "hasn't / hasn't"
+   ],
+   "reponse": 0,
+   "phrase": "The firm **hasn't** got enough cash to pay its suppliers, and its bankers **haven't** got any patience left.",
+   "reperer": "Deux HAVE GOT négatifs : the firm (singulier), its bankers (pluriel).",
+   "regle_courte": "HAVE GOT se nie sur HAVE, accordé avec le sujet : hasn't got / haven't got.",
+   "explication": "HAVE GOT se nie sur HAVE, accordé avec le sujet : hasn't got / haven't got.",
+   "traduction": "L'entreprise n'a pas assez de trésorerie pour payer ses fournisseurs, et ses banquiers n'ont plus aucune patience.",
+   "pourquoi": {
+    "haven't / doesn't": "Accords inversés, et DO est impossible avec HAVE GOT.",
+    "doesn't / don't": "DO est impossible avec HAVE GOT.",
+    "hasn't / hasn't": "Its bankers est pluriel : haven't."
+   },
+   "tags": [
+    "have got",
+    "négation",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R08-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R08",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "The laptop on the meeting-room table __________ Mr Grant's, not mine.",
+   "options": [
+    "is of",
+    "has",
+    "is",
+    "belongs"
+   ],
+   "reponse": 2,
+   "phrase": "The laptop on the meeting-room table **is** Mr Grant's, not mine.",
+   "reperer": "« Mr Grant's » : génitif ; on situe le portable dans la catégorie « ce qui est à M. Grant ».",
+   "regle_courte": "BE situe le sujet dans une catégorie : The car is Mary's = Mary has a car.",
+   "explication": "BE situe le sujet dans une catégorie : The car is Mary's = Mary has a car.",
+   "traduction": "L'ordinateur portable sur la table de la salle de réunion est à M. Grant, pas à moi.",
+   "pourquoi": {
+    "is of": "Calque de « est à / de » : on emploie le génitif seul.",
+    "has": "HAVE situerait le génitif dans l'univers du portable : contresens.",
+    "belongs": "Belong exige TO (belongs to Mr Grant), sans génitif."
+   },
+   "tags": [
+    "BE",
+    "HAVE",
+    "sens"
+   ]
+  },
+  {
+   "id": "C3-R08-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R08",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "Unfortunately, our office __________ very noisy neighbours, which makes client calls difficult.",
+   "options": [
+    "is",
+    "have",
+    "is having",
+    "has"
+   ],
+   "reponse": 3,
+   "phrase": "Unfortunately, our office **has** very noisy neighbours, which makes client calls difficult.",
+   "reperer": "Les voisins sont situés dans l'univers du sujet, sans possession.",
+   "regle_courte": "HAVE situe le complément dans l'univers du sujet : son sens dépasse la possession.",
+   "explication": "HAVE situe le complément dans l'univers du sujet : son sens dépasse la possession.",
+   "traduction": "Malheureusement, nos bureaux ont des voisins très bruyants, ce qui complique les appels des clients.",
+   "pourquoi": {
+    "is": "BE ferait du bureau un voisin.",
+    "have": "Mauvais accord : our office est singulier.",
+    "is having": "Sens statif : pas de BE + -ING."
+   },
+   "tags": [
+    "HAVE",
+    "sens"
+   ]
+  },
+  {
+   "id": "C3-R08-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R08",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "Although it is only two years old, the start-up __________ some very powerful investors behind it.",
+   "options": [
+    "has",
+    "owns",
+    "is",
+    "is having"
+   ],
+   "reponse": 0,
+   "phrase": "Although it is only two years old, the start-up **has** some very powerful investors behind it.",
+   "reperer": "Les investisseurs entrent dans la sphère de la start-up, sans lui appartenir.",
+   "regle_courte": "HAVE ne signifie pas seulement posséder : il situe le complément dans l'univers du sujet.",
+   "explication": "HAVE ne signifie pas seulement posséder : il situe le complément dans l'univers du sujet.",
+   "traduction": "Bien qu'elle n'ait que deux ans, la start-up a derrière elle des investisseurs très puissants.",
+   "pourquoi": {
+    "owns": "Own = posséder : on ne possède pas des investisseurs.",
+    "is": "BE ferait de la start-up un investisseur.",
+    "is having": "Sens statif : pas de BE + -ING."
+   },
+   "tags": [
+    "HAVE",
+    "sens"
+   ]
+  },
+  {
+   "id": "C3-R09-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R09",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "'Our sales have doubled in Spain this year.' 'Really? Why __________?'",
+   "options": [
+    "is that",
+    "does that make",
+    "is it making",
+    "that is"
+   ],
+   "reponse": 0,
+   "phrase": "'Our sales have doubled in Spain this year.' 'Really? Why **is that**?'",
+   "reperer": "Demande de cause sur un fait surprenant : « Comment ça se fait ? ».",
+   "regle_courte": "BE peut exprimer la simple existence dans des expressions figées : Why is that?",
+   "explication": "BE peut exprimer la simple existence dans des expressions figées : Why is that?",
+   "traduction": "« Nos ventes ont doublé en Espagne cette année. – Ah bon ? Comment ça se fait ? »",
+   "pourquoi": {
+    "does that make": "Calque de « comment ça se fait » : MAKE ne convient pas.",
+    "is it making": "Calque, et BE + -ING n'a pas de sens ici.",
+    "that is": "Ordre déclaratif : il faut l'inversion."
+   },
+   "tags": [
+    "BE",
+    "existence"
+   ]
+  },
+  {
+   "id": "C3-R09-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R09",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "The CEO claims profits will rise despite the recession. How __________?",
+   "options": [
+    "does that can be",
+    "that can be",
+    "can be that",
+    "can that be"
+   ],
+   "reponse": 3,
+   "phrase": "The CEO claims profits will rise despite the recession. How **can that be**?",
+   "reperer": "Surprise, incrédulité : « Comment est-ce possible ? ».",
+   "regle_courte": "How can that be? : BE exprime l'existence ; question avec inversion modal + sujet.",
+   "explication": "How can that be? : BE exprime l'existence ; question avec inversion modal + sujet.",
+   "traduction": "Le PDG affirme que les bénéfices vont augmenter malgré la récession. Comment est-ce possible ?",
+   "pourquoi": {
+    "does that can be": "DO ne se combine jamais avec un modal.",
+    "that can be": "Ordre déclaratif : il faut l'inversion.",
+    "can be that": "Le sujet doit suivre directement le modal."
+   },
+   "tags": [
+    "BE",
+    "existence"
+   ]
+  },
+  {
+   "id": "C3-R09-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R09",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "Major decisions are taken by the powers that __________, not by ordinary employees.",
+   "options": [
+    "is",
+    "are",
+    "been",
+    "be"
+   ],
+   "reponse": 3,
+   "phrase": "Major decisions are taken by the powers that **be**, not by ordinary employees.",
+   "reperer": "Expression figée « the powers that be » : les pouvoirs en place.",
+   "regle_courte": "BE peut exprimer la simple existence dans des expressions figées comme the powers that be.",
+   "explication": "BE peut exprimer la simple existence dans des expressions figées comme the powers that be.",
+   "traduction": "Les grandes décisions sont prises par les pouvoirs en place, pas par les simples salariés.",
+   "pourquoi": {
+    "is": "Expression figée, et l'accord avec powers serait faux.",
+    "are": "Expression figée : on garde le subjonctif be.",
+    "been": "V-EN seul ne peut pas être le verbe de la relative."
+   },
+   "tags": [
+    "BE",
+    "existence"
+   ]
+  },
+  {
+   "id": "C3-R10-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R10",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "The new sales director __________ only thirty-two, but she already runs a team of fifty.",
+   "options": [
+    "has",
+    "is having",
+    "is",
+    "has got"
+   ],
+   "reponse": 2,
+   "phrase": "The new sales director **is** only thirty-two, but she already runs a team of fifty.",
+   "reperer": "Âge : « elle a trente-deux ans ».",
+   "regle_courte": "L'âge se dit avec BE : She is thirty-two.",
+   "explication": "L'âge se dit avec BE : She is thirty-two.",
+   "traduction": "La nouvelle directrice commerciale n'a que trente-deux ans, mais elle dirige déjà une équipe de cinquante personnes.",
+   "pourquoi": {
+    "has": "Calque du français : l'âge se dit avec BE.",
+    "is having": "Calque, et pas de BE + -ING pour un état.",
+    "has got": "Calque : have got ne sert pas à dire l'âge."
+   },
+   "tags": [
+    "BE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R10-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R10",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 2,
+   "enonce": "After the twelve-hour negotiation, everyone __________ hungry, and the CFO __________ a terrible headache.",
+   "options": [
+    "had / was",
+    "was / was",
+    "had / had",
+    "was / had"
+   ],
+   "reponse": 3,
+   "phrase": "After the twelve-hour negotiation, everyone **was** hungry, and the CFO **had** a terrible headache.",
+   "reperer": "« hungry » est un adjectif (avoir faim → BE) ; « a headache » est un nom (avoir mal à la tête → HAVE).",
+   "regle_courte": "Avoir faim, soif, peur → BE + adjectif ; avoir un mal de tête → HAVE + nom.",
+   "explication": "Avoir faim, soif, peur → BE + adjectif ; avoir un mal de tête → HAVE + nom.",
+   "traduction": "Après douze heures de négociation, tout le monde avait faim, et le directeur financier avait un terrible mal de tête.",
+   "pourquoi": {
+    "had / was": "Les deux sont inversés : BE + hungry, HAVE + a headache.",
+    "was / was": "BE ne peut pas avoir pour complément un nom comme a headache.",
+    "had / had": "Calque : avoir faim se dit be hungry."
+   },
+   "tags": [
+    "BE",
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R10-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R10",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "You should __________ of yourself for misleading the shareholders.",
+   "options": [
+    "be ashamed",
+    "have shame",
+    "be shame",
+    "have ashamed"
+   ],
+   "reponse": 0,
+   "phrase": "You should **be ashamed** of yourself for misleading the shareholders.",
+   "reperer": "« avoir honte » : BE + adjectif (ashamed of).",
+   "regle_courte": "« Avoir honte » se traduit par be ashamed (of).",
+   "explication": "« Avoir honte » se traduit par be ashamed (of).",
+   "traduction": "Tu devrais avoir honte d'avoir induit les actionnaires en erreur.",
+   "pourquoi": {
+    "have shame": "Calque de « avoir honte ».",
+    "be shame": "Shame est un nom : il faudrait l'adjectif ashamed.",
+    "have ashamed": "Ashamed est un adjectif : il se construit avec BE."
+   },
+   "tags": [
+    "BE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R11-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R11",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "The new warehouse __________ fifty metres long and twenty metres wide.",
+   "options": [
+    "has",
+    "is",
+    "measures of",
+    "makes"
+   ],
+   "reponse": 1,
+   "phrase": "The new warehouse **is** fifty metres long and twenty metres wide.",
+   "reperer": "Dimensions : mesure + adjectif (long, wide).",
+   "regle_courte": "Une dimension se dit avec BE + mesure + adjectif : The wall is two metres high.",
+   "explication": "Une dimension se dit avec BE + mesure + adjectif : The wall is two metres high.",
+   "traduction": "Le nouvel entrepôt fait cinquante mètres de long et vingt mètres de large.",
+   "pourquoi": {
+    "has": "Calque de « avoir … de long ».",
+    "measures of": "Measure se construit sans of (measures fifty metres).",
+    "makes": "Calque de « faire … de long »."
+   },
+   "tags": [
+    "BE",
+    "mesures"
+   ]
+  },
+  {
+   "id": "C3-R11-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R11",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "__________ about ten miles from the station to the factory, so book a taxi.",
+   "options": [
+    "There is",
+    "It has",
+    "It's",
+    "There are"
+   ],
+   "reponse": 2,
+   "phrase": "**It's** about ten miles from the station to the factory, so book a taxi.",
+   "reperer": "Distance entre deux lieux : sujet IT.",
+   "regle_courte": "Une distance se dit avec IT + BE (It's two miles to…), jamais there is.",
+   "explication": "Une distance se dit avec IT + BE (It's two miles to…), jamais there is.",
+   "traduction": "Il y a environ seize kilomètres de la gare à l'usine, alors réserve un taxi.",
+   "pourquoi": {
+    "There is": "There is / are ne traduit jamais « il y a » pour une distance.",
+    "It has": "Calque de « il y a » avec HAVE.",
+    "There are": "There is / are ne traduit jamais « il y a » pour une distance."
+   },
+   "tags": [
+    "BE",
+    "mesures",
+    "there is"
+   ]
+  },
+  {
+   "id": "C3-R11-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R11",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "How far __________ from the airport to the conference centre?",
+   "options": [
+    "has it",
+    "is it",
+    "is there",
+    "are there"
+   ],
+   "reponse": 1,
+   "phrase": "How far **is it** from the airport to the conference centre?",
+   "reperer": "Question sur une distance : sujet IT, inversion.",
+   "regle_courte": "Distance : It's + distance ; à l'interrogatif, How far is it…?",
+   "explication": "Distance : It's + distance ; à l'interrogatif, How far is it…?",
+   "traduction": "Quelle distance y a-t-il entre l'aéroport et le centre de congrès ?",
+   "pourquoi": {
+    "has it": "Calque de « il y a » avec HAVE.",
+    "is there": "Pas de there pour une distance.",
+    "are there": "Pas de there pour une distance."
+   },
+   "tags": [
+    "BE",
+    "mesures"
+   ]
+  },
+  {
+   "id": "C3-R12-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R12",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "Our accountant __________ a cold, so she is working from home today.",
+   "options": [
+    "is",
+    "has",
+    "does",
+    "is having"
+   ],
+   "reponse": 1,
+   "phrase": "Our accountant **has** a cold, so she is working from home today.",
+   "reperer": "« être enrhumé » : avoir un rhume.",
+   "regle_courte": "« Être enrhumé » se dit have a cold (ou have got a cold).",
+   "explication": "« Être enrhumé » se dit have a cold (ou have got a cold).",
+   "traduction": "Notre comptable est enrhumée, elle travaille donc de chez elle aujourd'hui.",
+   "pourquoi": {
+    "is": "Calque de « être enrhumé » : BE ne peut pas précéder a cold.",
+    "does": "DO ne peut pas remplacer HAVE ici.",
+    "is having": "État : pas de BE + -ING."
+   },
+   "tags": [
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R12-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R12",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "The delivery van __________, so all the boxes got wet in the storm.",
+   "options": [
+    "had hole in its roof",
+    "was a hole in its roof",
+    "had a hole in its roof",
+    "was holed in its roof"
+   ],
+   "reponse": 2,
+   "phrase": "The delivery van **had a hole in its roof**, so all the boxes got wet in the storm.",
+   "reperer": "« être troué » : avoir un trou, localisé dans le sujet.",
+   "regle_courte": "« Être troué » se dit have a hole in it ; le trou est situé dans le sujet.",
+   "explication": "« Être troué » se dit have a hole in it ; le trou est situé dans le sujet.",
+   "traduction": "La camionnette de livraison avait le toit troué, si bien que tous les cartons ont été mouillés pendant l'orage.",
+   "pourquoi": {
+    "had hole in its roof": "Hole est dénombrable : article a obligatoire.",
+    "was a hole in its roof": "BE ferait de la camionnette un trou.",
+    "was holed in its roof": "Calque de « être troué » avec BE."
+   },
+   "tags": [
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R12-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R12",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "This water pipe __________, which explains the leak in the basement.",
+   "options": [
+    "has a hole",
+    "has a hole on it",
+    "has a hole in it",
+    "is a hole in it"
+   ],
+   "reponse": 2,
+   "phrase": "This water pipe **has a hole in it**, which explains the leak in the basement.",
+   "reperer": "« être troué » : HAVE + a hole + in it.",
+   "regle_courte": "Avec un trou, in it est obligatoire : This bucket has a hole in it.",
+   "explication": "Avec un trou, in it est obligatoire : This bucket has a hole in it.",
+   "traduction": "Ce tuyau est troué, ce qui explique la fuite au sous-sol.",
+   "pourquoi": {
+    "has a hole": "In it est obligatoire.",
+    "has a hole on it": "Le trou est dans le tuyau : in, pas on.",
+    "is a hole in it": "BE ferait du tuyau un trou."
+   },
+   "tags": [
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R13-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R13",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "Everyone agrees that the new CEO has a natural authority about __________.",
+   "options": [
+    "she",
+    "it",
+    "her",
+    "herself"
+   ],
+   "reponse": 2,
+   "phrase": "Everyone agrees that the new CEO has a natural authority about **her**.",
+   "reperer": "Le pronom après about renvoie au sujet (the new CEO, une femme).",
+   "regle_courte": "HAVE + nom + about / to + pronom : le pronom renvoie au sujet, à la forme complément.",
+   "explication": "HAVE + nom + about / to + pronom : le pronom renvoie au sujet, à la forme complément.",
+   "traduction": "Tout le monde s'accorde à dire que la nouvelle PDG a une autorité naturelle.",
+   "pourquoi": {
+    "she": "Après une préposition, il faut le pronom complément.",
+    "it": "It ne renvoie pas à une personne.",
+    "herself": "Le réfléchi n'est pas employé dans cette tournure."
+   },
+   "tags": [
+    "HAVE",
+    "caractéristique"
+   ]
+  },
+  {
+   "id": "C3-R13-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R13",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "The new offices are impressive: they have an air of luxury __________ them.",
+   "options": [
+    "with",
+    "about",
+    "on",
+    "of"
+   ],
+   "reponse": 1,
+   "phrase": "The new offices are impressive: they have an air of luxury **about** them.",
+   "reperer": "Caractéristique abstraite du sujet (they) : préposition about + pronom.",
+   "regle_courte": "Pour une caractéristique abstraite : HAVE + nom + about + pronom renvoyant au sujet.",
+   "explication": "Pour une caractéristique abstraite : HAVE + nom + about + pronom renvoyant au sujet.",
+   "traduction": "Les nouveaux bureaux sont impressionnants : ils ont un air luxueux.",
+   "pourquoi": {
+    "with": "With n'introduit pas cette tournure.",
+    "on": "On ne convient pas : la caractéristique est située « autour » du sujet.",
+    "of": "Calque de « un air de » : la tournure exige about."
+   },
+   "tags": [
+    "HAVE",
+    "caractéristique"
+   ]
+  },
+  {
+   "id": "C3-R13-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R13",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "Our chairman has a certain charm __________ him that reassures investors.",
+   "options": [
+    "at",
+    "about",
+    "of",
+    "on"
+   ],
+   "reponse": 1,
+   "phrase": "Our chairman has a certain charm **about** him that reassures investors.",
+   "reperer": "« a certain charm … him » : caractéristique abstraite du sujet.",
+   "regle_courte": "HAVE + nom + about + pronom : He has a certain charm about him.",
+   "explication": "HAVE + nom + about + pronom : He has a certain charm about him.",
+   "traduction": "Notre président a un certain charme qui rassure les investisseurs.",
+   "pourquoi": {
+    "at": "At ne s'emploie pas dans cette tournure.",
+    "of": "Calque : of ne s'emploie pas dans cette tournure.",
+    "on": "On ne s'emploie pas dans cette tournure."
+   },
+   "tags": [
+    "HAVE",
+    "caractéristique"
+   ]
+  },
+  {
+   "id": "C3-R14-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R14",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "Since his accident, the warehouse manager __________ a limp.",
+   "options": [
+    "is",
+    "makes",
+    "does",
+    "has"
+   ],
+   "reponse": 3,
+   "phrase": "Since his accident, the warehouse manager **has** a limp.",
+   "reperer": "« il boite » : HAVE + a + nom.",
+   "regle_courte": "Un verbe français (boiter) se traduit souvent par HAVE + a / an + nom (have a limp).",
+   "explication": "Un verbe français (boiter) se traduit souvent par HAVE + a / an + nom (have a limp).",
+   "traduction": "Depuis son accident, le chef d'entrepôt boite.",
+   "pourquoi": {
+    "is": "BE ne peut pas précéder a limp.",
+    "makes": "Make ne s'emploie pas dans cette tournure.",
+    "does": "DO ne s'emploie pas dans cette tournure."
+   },
+   "tags": [
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R14-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R14",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "After forty years at his desk, the old accountant __________ stoop.",
+   "options": [
+    "is a",
+    "has",
+    "is",
+    "has a"
+   ],
+   "reponse": 3,
+   "phrase": "After forty years at his desk, the old accountant **has a** stoop.",
+   "reperer": "« il est voûté » : HAVE + a stoop.",
+   "regle_courte": "« Être voûté » se dit have a stoop : HAVE + a / an + nom dénombrable.",
+   "explication": "« Être voûté » se dit have a stoop : HAVE + a / an + nom dénombrable.",
+   "traduction": "Après quarante ans passés à son bureau, le vieux comptable est voûté.",
+   "pourquoi": {
+    "is a": "BE ferait du comptable une « voussure ».",
+    "has": "Stoop est dénombrable : article a obligatoire.",
+    "is": "Calque de « être voûté » avec BE."
+   },
+   "tags": [
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R14-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R14",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "Our sales rep __________ stammer, but clients love her honesty.",
+   "options": [
+    "has slight",
+    "is slightly",
+    "is a slight",
+    "has a slight"
+   ],
+   "reponse": 3,
+   "phrase": "Our sales rep **has a slight** stammer, but clients love her honesty.",
+   "reperer": "« elle bégaie légèrement » : HAVE + a + adjectif + nom.",
+   "regle_courte": "HAVE + a / an + nom dénombrable traduit un verbe français (bégayer → have a stammer).",
+   "explication": "HAVE + a / an + nom dénombrable traduit un verbe français (bégayer → have a stammer).",
+   "traduction": "Notre commerciale bégaie légèrement, mais les clients adorent sa franchise.",
+   "pourquoi": {
+    "has slight": "Stammer est dénombrable : article a obligatoire.",
+    "is slightly": "BE + adverbe + stammer ne forme pas une phrase correcte.",
+    "is a slight": "BE ferait de la commerciale un bégaiement."
+   },
+   "tags": [
+    "HAVE",
+    "avoir / être"
+   ]
+  },
+  {
+   "id": "C3-R15-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R15",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "__________ a problem with the shipment from Rotterdam?",
+   "options": [
+    "Is there",
+    "There is",
+    "Is it",
+    "Has it"
+   ],
+   "reponse": 0,
+   "phrase": "**Is there** a problem with the shipment from Rotterdam?",
+   "reperer": "Question sur l'existence d'un problème : there s'inverse avec BE.",
+   "regle_courte": "Interrogatif : BE + there + sujet réel ?",
+   "explication": "Interrogatif : BE + there + sujet réel ?",
+   "traduction": "Y a-t-il un problème avec la livraison de Rotterdam ?",
+   "pourquoi": {
+    "There is": "Ordre déclaratif : il faut l'inversion.",
+    "Is it": "It ne s'emploie pas pour l'existence.",
+    "Has it": "Calque de « il y a » avec HAVE."
+   },
+   "tags": [
+    "there is",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R15-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R15",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "__________ three years since we last raised our prices.",
+   "options": [
+    "There are",
+    "It has",
+    "It's been",
+    "There have been"
+   ],
+   "reponse": 2,
+   "phrase": "**It's been** three years since we last raised our prices.",
+   "reperer": "Mesure de temps : « ça fait trois ans que ».",
+   "regle_courte": "There is / are ne s'emploie jamais pour une mesure de temps.",
+   "explication": "There is / are ne s'emploie jamais pour une mesure de temps.",
+   "traduction": "Cela fait trois ans que nous n'avons pas augmenté nos prix.",
+   "pourquoi": {
+    "There are": "There is / are ne s'emploie jamais pour une durée.",
+    "It has": "Calque de « il y a » avec HAVE ; il faudrait It has been.",
+    "There have been": "There is / are ne s'emploie jamais pour une durée."
+   },
+   "tags": [
+    "there is",
+    "durée"
+   ]
+  },
+  {
+   "id": "C3-R15-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R15",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 2,
+   "enonce": "'__________ a direct train to Brussels in the morning?' 'Yes, at six, but __________ two hours to get there.'",
+   "options": [
+    "There is / it takes",
+    "Is it / there are",
+    "Is there / it takes",
+    "Is there / there are"
+   ],
+   "reponse": 2,
+   "phrase": "'**Is there** a direct train to Brussels in the morning?' 'Yes, at six, but **it takes** two hours to get there.'",
+   "reperer": "Première phrase : question d'existence (there) ; seconde : durée (pas de there).",
+   "regle_courte": "There + BE pour l'existence, avec inversion à l'interrogatif ; jamais there pour une durée.",
+   "explication": "There + BE pour l'existence, avec inversion à l'interrogatif ; jamais there pour une durée.",
+   "traduction": "« Y a-t-il un train direct pour Bruxelles le matin ? – Oui, à six heures, mais il faut deux heures pour y arriver. »",
+   "pourquoi": {
+    "There is / it takes": "Ordre déclaratif dans la question : il faut l'inversion.",
+    "Is it / there are": "It ne sert pas à poser l'existence, et there ne sert pas pour une durée.",
+    "Is there / there are": "There ne s'emploie pas pour une durée."
+   },
+   "tags": [
+    "there is",
+    "interrogation",
+    "durée"
+   ]
+  },
+  {
+   "id": "C3-R16-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R16",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "There __________ no reason to panic: the audit went well.",
+   "options": [
+    "is",
+    "have",
+    "are",
+    "has"
+   ],
+   "reponse": 0,
+   "phrase": "There **is** no reason to panic: the audit went well.",
+   "reperer": "Sujet réel : « no reason » (singulier).",
+   "regle_courte": "Le sujet réel, placé après BE, commande l'accord.",
+   "explication": "Le sujet réel, placé après BE, commande l'accord.",
+   "traduction": "Il n'y a aucune raison de paniquer : l'audit s'est bien passé.",
+   "pourquoi": {
+    "have": "Calque, et accord faux.",
+    "are": "Le sujet réel (no reason) est singulier.",
+    "has": "Calque de « il y a » avec HAVE."
+   },
+   "tags": [
+    "there is",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R16-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R16",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "There __________ a sofa and two armchairs in the director's office.",
+   "options": [
+    "has",
+    "have",
+    "is",
+    "are"
+   ],
+   "reponse": 2,
+   "phrase": "There **is** a sofa and two armchairs in the director's office.",
+   "reperer": "Deux sujets coordonnés : le premier (a sofa) est singulier.",
+   "regle_courte": "Avec plusieurs sujets coordonnés, l'accord se fait en général avec le premier.",
+   "explication": "Avec plusieurs sujets coordonnés, l'accord se fait en général avec le premier.",
+   "traduction": "Il y a un canapé et deux fauteuils dans le bureau du directeur.",
+   "pourquoi": {
+    "has": "Calque de « il y a » avec HAVE.",
+    "have": "Calque de « il y a » avec HAVE.",
+    "are": "L'accord se fait avec le premier sujet (a sofa), singulier."
+   },
+   "tags": [
+    "there is",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R16-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R16",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 2,
+   "enonce": "There __________ several complaints last month, but there __________ only one so far this month.",
+   "options": [
+    "were / have been",
+    "had / has",
+    "were / has been",
+    "was / have been"
+   ],
+   "reponse": 2,
+   "phrase": "There **were** several complaints last month, but there **has been** only one so far this month.",
+   "reperer": "« several complaints » (pluriel, last month) ; « only one » (singulier, so far).",
+   "regle_courte": "Le sujet réel commande l'accord ; le temps suit le repère (last month, so far).",
+   "explication": "Le sujet réel commande l'accord ; le temps suit le repère (last month, so far).",
+   "traduction": "Il y a eu plusieurs réclamations le mois dernier, mais une seule jusqu'ici ce mois-ci.",
+   "pourquoi": {
+    "were / have been": "La première forme est juste, mais only one est singulier : has been.",
+    "had / has": "Calque de « il y a » avec HAVE.",
+    "was / have been": "Accords inversés : several complaints → were, only one → has been."
+   },
+   "tags": [
+    "there is",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R16-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R16",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "There __________ a lot of questions about the new bonus scheme at yesterday's meeting.",
+   "options": [
+    "was",
+    "had",
+    "were",
+    "has"
+   ],
+   "reponse": 2,
+   "phrase": "There **were** a lot of questions about the new bonus scheme at yesterday's meeting.",
+   "reperer": "« a lot of questions » : le nom questions est pluriel.",
+   "regle_courte": "There + BE s'accorde avec le sujet réel ; a lot of + pluriel → were.",
+   "explication": "There + BE s'accorde avec le sujet réel ; a lot of + pluriel → were.",
+   "traduction": "Il y a eu beaucoup de questions sur le nouveau système de primes à la réunion d'hier.",
+   "pourquoi": {
+    "was": "Le sujet réel (questions) est pluriel.",
+    "had": "Calque de « il y a » avec HAVE.",
+    "has": "Calque, et le repère est passé."
+   },
+   "tags": [
+    "there is",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R16-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R16",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "There __________ two men from the tax office waiting for you in reception.",
+   "options": [
+    "have",
+    "is",
+    "are",
+    "'s"
+   ],
+   "reponse": 2,
+   "phrase": "There **are** two men from the tax office waiting for you in reception.",
+   "reperer": "Sujet réel pluriel : « two men ».",
+   "regle_courte": "There's + pluriel (familier) est considéré comme incorrect : il faut there are.",
+   "explication": "There's + pluriel (familier) est considéré comme incorrect : il faut there are.",
+   "traduction": "Il y a deux hommes du fisc qui t'attendent à l'accueil.",
+   "pourquoi": {
+    "have": "Calque de « il y a » avec HAVE.",
+    "is": "Le sujet réel (two men) est pluriel.",
+    "'s": "There's + pluriel est familier et considéré comme incorrect."
+   },
+   "tags": [
+    "there is",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R17-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R17",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "__________ several solutions to this logistics problem.",
+   "options": [
+    "There exists",
+    "It exist",
+    "There exist",
+    "It exists"
+   ],
+   "reponse": 2,
+   "phrase": "**There exist** several solutions to this logistics problem.",
+   "reperer": "« Il existe plusieurs solutions » : sujet réel pluriel.",
+   "regle_courte": "« Il existe » se dit There exists / There exist, accordé avec le sujet réel ; jamais it.",
+   "explication": "« Il existe » se dit There exists / There exist, accordé avec le sujet réel ; jamais it.",
+   "traduction": "Il existe plusieurs solutions à ce problème de logistique.",
+   "pourquoi": {
+    "There exists": "Le sujet réel (several solutions) est pluriel : exist.",
+    "It exist": "Calque de « il existe ».",
+    "It exists": "Calque de « il existe »."
+   },
+   "tags": [
+    "there",
+    "exist"
+   ]
+  },
+  {
+   "id": "C3-R17-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R17",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "There __________ to be a mistake in the invoice you sent us.",
+   "options": [
+    "seeming",
+    "seems",
+    "seem",
+    "is seeming"
+   ],
+   "reponse": 1,
+   "phrase": "There **seems** to be a mistake in the invoice you sent us.",
+   "reperer": "« Il semble y avoir » : there + SEEM, sujet réel singulier (a mistake).",
+   "regle_courte": "Avec SEEM, on garde there ; l'accord se fait avec le sujet réel.",
+   "explication": "Avec SEEM, on garde there ; l'accord se fait avec le sujet réel.",
+   "traduction": "Il semble y avoir une erreur dans la facture que vous nous avez envoyée.",
+   "pourquoi": {
+    "seeming": "V-ING ne peut pas être le seul verbe d'une proposition conjuguée.",
+    "seem": "Le sujet réel (a mistake) est singulier.",
+    "is seeming": "SEEM est statif : pas de BE + -ING."
+   },
+   "tags": [
+    "there",
+    "seem"
+   ]
+  },
+  {
+   "id": "C3-R17-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R17",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "There __________ been a misunderstanding between the two teams.",
+   "options": [
+    "must",
+    "must be",
+    "must have",
+    "has must"
+   ],
+   "reponse": 2,
+   "phrase": "There **must have** been a misunderstanding between the two teams.",
+   "reperer": "« been » (V-EN) : déduction sur le passé, there + modal + HAVE.",
+   "regle_courte": "Aux formes composées, on garde there : There must have been…",
+   "explication": "Aux formes composées, on garde there : There must have been…",
+   "traduction": "Il a dû y avoir un malentendu entre les deux équipes.",
+   "pourquoi": {
+    "must": "Modal + been est impossible : il faut must have been.",
+    "must be": "Après un modal, base verbale : be, et been n'a plus sa place.",
+    "has must": "Le modal se place toujours en tête."
+   },
+   "tags": [
+    "there",
+    "modaux"
+   ]
+  },
+  {
+   "id": "C3-R17-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R17",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "There __________ to be any problems with the new software so far.",
+   "options": [
+    "doesn't seem",
+    "don't seems",
+    "isn't seem",
+    "don't seem"
+   ],
+   "reponse": 3,
+   "phrase": "There **don't seem** to be any problems with the new software so far.",
+   "reperer": "Sujet réel pluriel (any problems) ; négation de SEEM avec DO.",
+   "regle_courte": "There + SEEM : accord avec le sujet réel ; on garde there.",
+   "explication": "There + SEEM : accord avec le sujet réel ; on garde there.",
+   "traduction": "Il ne semble pas y avoir de problème avec le nouveau logiciel jusqu'ici.",
+   "pourquoi": {
+    "doesn't seem": "Le sujet réel (problems) est pluriel.",
+    "don't seems": "Double marquage de l'accord.",
+    "isn't seem": "BE + base verbale est impossible."
+   },
+   "tags": [
+    "there",
+    "seem",
+    "accord"
+   ]
+  },
+  {
+   "id": "C3-R17-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R17",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "__________ a strong demand for electric vans across Europe.",
+   "options": [
+    "It exist",
+    "There exist",
+    "It exists",
+    "There exists"
+   ],
+   "reponse": 3,
+   "phrase": "**There exists** a strong demand for electric vans across Europe.",
+   "reperer": "« Il existe une forte demande » : sujet réel singulier.",
+   "regle_courte": "There exists + singulier, There exist + pluriel ; jamais It exist(s).",
+   "explication": "There exists + singulier, There exist + pluriel ; jamais It exist(s).",
+   "traduction": "Il existe une forte demande de camionnettes électriques dans toute l'Europe.",
+   "pourquoi": {
+    "It exist": "Calque de « il existe ».",
+    "There exist": "Le sujet réel (a strong demand) est singulier : exists.",
+    "It exists": "Calque de « il existe »."
+   },
+   "tags": [
+    "there",
+    "exist"
+   ]
+  },
+  {
+   "id": "C3-R18-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R18",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "When the company was founded, __________ only four of us.",
+   "options": [
+    "there were",
+    "there was",
+    "we were",
+    "it was"
+   ],
+   "reponse": 0,
+   "phrase": "When the company was founded, **there were** only four of us.",
+   "reperer": "« nous n'étions que quatre » : nombre + of us.",
+   "regle_courte": "« Nous étions cinq » se traduit par There were five of us.",
+   "explication": "« Nous étions cinq » se traduit par There were five of us.",
+   "traduction": "Quand l'entreprise a été fondée, nous n'étions que quatre.",
+   "pourquoi": {
+    "there was": "Sujet réel pluriel (four) : were.",
+    "we were": "Calque de « nous étions quatre » : il faudrait en plus supprimer of us.",
+    "it was": "It ne sert pas à poser l'existence d'un groupe."
+   },
+   "tags": [
+    "there is",
+    "calques"
+   ]
+  },
+  {
+   "id": "C3-R18-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R18",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "'How many of you are coming to the trade fair?' '__________ six of us.'",
+   "options": [
+    "There will have",
+    "There will be",
+    "It will be",
+    "We will be"
+   ],
+   "reponse": 1,
+   "phrase": "'How many of you are coming to the trade fair?' '**There will be** six of us.'",
+   "reperer": "« nous serons six » : there + BE au futur + nombre + of us.",
+   "regle_courte": "There + BE + nombre + of + pronom traduit « nous serons / étions + nombre ».",
+   "explication": "There + BE + nombre + of + pronom traduit « nous serons / étions + nombre ».",
+   "traduction": "« Combien serez-vous au salon ? – Nous serons six. »",
+   "pourquoi": {
+    "There will have": "Modal + have : il faut be.",
+    "It will be": "It ne sert pas à poser l'existence d'un groupe.",
+    "We will be": "Calque du français (we will be six of us)."
+   },
+   "tags": [
+    "there is",
+    "calques"
+   ]
+  },
+  {
+   "id": "C3-R18-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R18",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "__________ twelve of them on the board, and they all voted against the plan.",
+   "options": [
+    "There was",
+    "They were",
+    "There were",
+    "It was"
+   ],
+   "reponse": 2,
+   "phrase": "**There were** twelve of them on the board, and they all voted against the plan.",
+   "reperer": "« ils étaient douze » : there were + nombre + of them.",
+   "regle_courte": "There + BE + nombre + of + pronom complément.",
+   "explication": "There + BE + nombre + of + pronom complément.",
+   "traduction": "Ils étaient douze au conseil d'administration, et ils ont tous voté contre le projet.",
+   "pourquoi": {
+    "There was": "Sujet réel pluriel : were.",
+    "They were": "Calque de « ils étaient douze ».",
+    "It was": "It ne sert pas à poser l'existence d'un groupe."
+   },
+   "tags": [
+    "there is",
+    "calques"
+   ]
+  },
+  {
+   "id": "C3-R18-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R18",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "I'm booking the restaurant for the team dinner. How many of you __________?",
+   "options": [
+    "there are",
+    "are you",
+    "are there",
+    "you are"
+   ],
+   "reponse": 2,
+   "phrase": "I'm booking the restaurant for the team dinner. How many of you **are there**?",
+   "reperer": "« Combien êtes-vous ? » : on reprend la tournure there + BE + of you, avec inversion.",
+   "regle_courte": "How many of you are there? : there + BE, inversé à l'interrogatif.",
+   "explication": "How many of you are there? : there + BE, inversé à l'interrogatif.",
+   "traduction": "Je réserve le restaurant pour le dîner d'équipe. Vous êtes combien ?",
+   "pourquoi": {
+    "there are": "Ordre déclaratif : there doit s'inverser avec BE.",
+    "are you": "Calque de « combien êtes-vous ».",
+    "you are": "Ordre déclaratif, et la tournure exige there."
+   },
+   "tags": [
+    "there is",
+    "calques",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R18-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R18",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "In our department, __________ eight of us, including the manager.",
+   "options": [
+    "we are",
+    "there are",
+    "it is",
+    "there is"
+   ],
+   "reponse": 1,
+   "phrase": "In our department, **there are** eight of us, including the manager.",
+   "reperer": "« nous sommes huit » : there are + nombre + of us.",
+   "regle_courte": "« Nous sommes huit » se dit There are eight of us.",
+   "explication": "« Nous sommes huit » se dit There are eight of us.",
+   "traduction": "Dans notre service, nous sommes huit, responsable compris.",
+   "pourquoi": {
+    "we are": "Calque de « nous sommes huit ».",
+    "it is": "It ne sert pas à poser l'existence d'un groupe.",
+    "there is": "Sujet réel pluriel (eight) : are."
+   },
+   "tags": [
+    "there is",
+    "calques"
+   ]
+  },
+  {
+   "id": "C3-R19-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R19",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "The directors __________ lunch with the new partners at the moment.",
+   "options": [
+    "has",
+    "have got",
+    "are having",
+    "are having got"
+   ],
+   "reponse": 2,
+   "phrase": "The directors **are having** lunch with the new partners at the moment.",
+   "reperer": "« at the moment » + have lunch (action) : BE + -ING possible.",
+   "regle_courte": "HAVE dynamique (prendre, faire) accepte BE + -ING ; HAVE GOT est purement statif.",
+   "explication": "HAVE dynamique (prendre, faire) accepte BE + -ING ; HAVE GOT est purement statif.",
+   "traduction": "Les directeurs sont en train de déjeuner avec les nouveaux partenaires.",
+   "pourquoi": {
+    "has": "Mauvais accord, et at the moment appelle BE + -ING.",
+    "have got": "HAVE GOT est statif : il ne s'emploie pas pour un repas.",
+    "are having got": "HAVE GOT n'a pas de forme en -ING."
+   },
+   "tags": [
+    "HAVE",
+    "dynamique"
+   ]
+  },
+  {
+   "id": "C3-R19-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R19",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "We usually __________ a short team meeting every Monday morning.",
+   "options": [
+    "are having",
+    "'ve got",
+    "have",
+    "have got"
+   ],
+   "reponse": 2,
+   "phrase": "We usually **have** a short team meeting every Monday morning.",
+   "reperer": "« usually … every Monday » : habitude ; « have a meeting » est une action.",
+   "regle_courte": "HAVE dynamique (have a meeting) au présent simple pour une habitude ; jamais HAVE GOT.",
+   "explication": "HAVE dynamique (have a meeting) au présent simple pour une habitude ; jamais HAVE GOT.",
+   "traduction": "Nous avons généralement une courte réunion d'équipe tous les lundis matin.",
+   "pourquoi": {
+    "are having": "BE + -ING ne convient pas à une habitude (usually).",
+    "'ve got": "HAVE GOT est statif : ni action ni habitude.",
+    "have got": "HAVE GOT est statif : ni action ni habitude."
+   },
+   "tags": [
+    "HAVE",
+    "dynamique"
+   ]
+  },
+  {
+   "id": "C3-R19-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R19",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "The supplier sold us faulty parts at twice the market price: we __________!",
+   "options": [
+    "had been",
+    "have been having",
+    "have been had",
+    "have had"
+   ],
+   "reponse": 2,
+   "phrase": "The supplier sold us faulty parts at twice the market price: we **have been had**!",
+   "reperer": "« On s'est fait avoir » : HAVE au passif.",
+   "regle_courte": "HAVE au sens dynamique accepte parfois le passif : We've been had.",
+   "explication": "HAVE au sens dynamique accepte parfois le passif : We've been had.",
+   "traduction": "Le fournisseur nous a vendu des pièces défectueuses au double du prix du marché : on s'est fait avoir !",
+   "pourquoi": {
+    "had been": "Il manque le participe had : ce n'est pas un passif.",
+    "have been having": "Actif progressif : contresens.",
+    "have had": "Actif : sans complément, n'a pas de sens."
+   },
+   "tags": [
+    "HAVE",
+    "dynamique",
+    "passif"
+   ]
+  },
+  {
+   "id": "C3-R20-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R20",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "Our new marketing director __________ got excellent contacts in the luxury sector.",
+   "options": [
+    "have",
+    "has",
+    "does",
+    "is"
+   ],
+   "reponse": 1,
+   "phrase": "Our new marketing director **has** got excellent contacts in the luxury sector.",
+   "reperer": "« got » + possession : HAVE GOT, sujet singulier.",
+   "regle_courte": "HAVE GOT est purement statif (« avoir ») ; HAVE y est auxiliaire et s'accorde.",
+   "explication": "HAVE GOT est purement statif (« avoir ») ; HAVE y est auxiliaire et s'accorde.",
+   "traduction": "Notre nouveau directeur marketing a d'excellents contacts dans le secteur du luxe.",
+   "pourquoi": {
+    "have": "Mauvais accord : sujet singulier.",
+    "does": "DO ne s'emploie pas avec HAVE GOT.",
+    "is": "BE + got n'a pas de sens ici."
+   },
+   "tags": [
+    "have got"
+   ]
+  },
+  {
+   "id": "C3-R20-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R20",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "In its official annual report, the group stated: 'The group __________ a solid balance sheet.'",
+   "options": [
+    "has",
+    "'s got",
+    "has got",
+    "got"
+   ],
+   "reponse": 0,
+   "phrase": "In its official annual report, the group stated: 'The group **has** a solid balance sheet.'",
+   "reperer": "« official annual report » : langue soignée.",
+   "regle_courte": "HAVE GOT appartient au registre courant ou familier : en langue soignée, on emploie HAVE.",
+   "explication": "HAVE GOT appartient au registre courant ou familier : en langue soignée, on emploie HAVE.",
+   "traduction": "Dans son rapport annuel officiel, le groupe a déclaré : « Le groupe dispose d'un bilan solide. »",
+   "pourquoi": {
+    "'s got": "Forme contractée et familière : exclue d'un texte officiel.",
+    "has got": "Have got est familier : à éviter dans un rapport officiel.",
+    "got": "Réduction familière de have got, non standard à l'écrit."
+   },
+   "tags": [
+    "have got",
+    "registre"
+   ]
+  },
+  {
+   "id": "C3-R20-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R20",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "We've __________ a serious problem with our supply chain.",
+   "options": [
+    "gets",
+    "got",
+    "getting",
+    "get"
+   ],
+   "reponse": 1,
+   "phrase": "We've **got** a serious problem with our supply chain.",
+   "reperer": "« We've … a problem » : HAVE GOT, sens « avoir ».",
+   "regle_courte": "HAVE GOT = « avoir » : HAVE + got, sans idée d'obtention.",
+   "explication": "HAVE GOT = « avoir » : HAVE + got, sans idée d'obtention.",
+   "traduction": "Nous avons un sérieux problème dans notre chaîne d'approvisionnement.",
+   "pourquoi": {
+    "gets": "HAVE + V-s est impossible.",
+    "getting": "HAVE + V-ING est impossible.",
+    "get": "HAVE + base verbale est impossible."
+   },
+   "tags": [
+    "have got"
+   ]
+  },
+  {
+   "id": "C3-R20-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R20",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "'__________ any brothers or sisters?' 'Yes, two brothers.'",
+   "options": [
+    "Are you got",
+    "Have you got",
+    "Have you get",
+    "Do you got"
+   ],
+   "reponse": 1,
+   "phrase": "'**Have you got** any brothers or sisters?' 'Yes, two brothers.'",
+   "reperer": "Possession / relation stative, registre courant : HAVE GOT à l'interrogatif.",
+   "regle_courte": "HAVE GOT s'inverse sur HAVE : Have you got…?",
+   "explication": "HAVE GOT s'inverse sur HAVE : Have you got…?",
+   "traduction": "« Tu as des frères et sœurs ? – Oui, deux frères. »",
+   "pourquoi": {
+    "Are you got": "BE + got n'a pas de sens ici.",
+    "Have you get": "Après HAVE, il faut got (forme figée), pas la base get.",
+    "Do you got": "DO ne s'emploie pas avec got."
+   },
+   "tags": [
+    "have got",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R20-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R20",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "Our company__________ got its headquarters in Lyon, not in Paris.",
+   "options": [
+    "does",
+    "'s",
+    "'s been",
+    "is"
+   ],
+   "reponse": 1,
+   "phrase": "Our company**'s** got its headquarters in Lyon, not in Paris.",
+   "reperer": "« got » + possession : 's = has.",
+   "regle_courte": "HAVE GOT : 's vaut has devant got.",
+   "explication": "HAVE GOT : 's vaut has devant got.",
+   "traduction": "Notre entreprise a son siège à Lyon, pas à Paris.",
+   "pourquoi": {
+    "does": "DO ne s'emploie pas avec HAVE GOT.",
+    "'s been": "Has been got ferait un passif qui n'a pas de sens ici.",
+    "is": "BE + got n'a pas de sens ici."
+   },
+   "tags": [
+    "have got",
+    "'s"
+   ]
+  },
+  {
+   "id": "C3-R21-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R21",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "When I was a junior analyst, I __________ a company car.",
+   "options": [
+    "haven't got",
+    "didn't have got",
+    "hasn't got",
+    "didn't have"
+   ],
+   "reponse": 3,
+   "phrase": "When I was a junior analyst, I **didn't have** a company car.",
+   "reperer": "« When I was » : passé ; possession au prétérit.",
+   "regle_courte": "Au prétérit, on emploie plutôt had / didn't have que HAVE GOT.",
+   "explication": "Au prétérit, on emploie plutôt had / didn't have que HAVE GOT.",
+   "traduction": "Quand j'étais analyste junior, je n'avais pas de voiture de fonction.",
+   "pourquoi": {
+    "haven't got": "Présent : le repère est passé.",
+    "didn't have got": "Mélange de deux constructions (didn't have / hadn't got).",
+    "hasn't got": "Présent et mauvais accord."
+   },
+   "tags": [
+    "have got",
+    "prétérit"
+   ]
+  },
+  {
+   "id": "C3-R21-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R21",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "What time __________ lunch at your company?",
+   "options": [
+    "do you have",
+    "are you got",
+    "have you got",
+    "you have"
+   ],
+   "reponse": 0,
+   "phrase": "What time **do you have** lunch at your company?",
+   "reperer": "« have lunch » : action (déjeuner), donc pas HAVE GOT.",
+   "regle_courte": "HAVE GOT est statif seulement : pour une action, on emploie HAVE avec DO.",
+   "explication": "HAVE GOT est statif seulement : pour une action, on emploie HAVE avec DO.",
+   "traduction": "À quelle heure déjeunez-vous dans votre entreprise ?",
+   "pourquoi": {
+    "are you got": "BE + got n'a pas de sens.",
+    "have you got": "HAVE GOT n'a pas de sens dynamique.",
+    "you have": "Ordre déclaratif : il faut l'inversion avec DO."
+   },
+   "tags": [
+    "have got",
+    "dynamique"
+   ]
+  },
+  {
+   "id": "C3-R21-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R21",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "__________ problems with late payments from your clients?",
+   "options": [
+    "Have you got ever",
+    "Are you ever having",
+    "Have you ever got",
+    "Do you ever have"
+   ],
+   "reponse": 3,
+   "phrase": "**Do you ever have** problems with late payments from your clients?",
+   "reperer": "« ever » : « avoir habituellement », pas une situation présente.",
+   "regle_courte": "HAVE GOT ne s'emploie pas au sens de « avoir habituellement » : Do you ever have…?",
+   "explication": "HAVE GOT ne s'emploie pas au sens de « avoir habituellement » : Do you ever have…?",
+   "traduction": "Vous arrive-t-il d'avoir des problèmes de retards de paiement de la part de vos clients ?",
+   "pourquoi": {
+    "Have you got ever": "Ever mal placé, et HAVE GOT exclu pour une habitude.",
+    "Are you ever having": "BE + -ING ne convient pas à une habitude.",
+    "Have you ever got": "HAVE GOT ne s'emploie pas pour une habitude."
+   },
+   "tags": [
+    "have got",
+    "habitude"
+   ]
+  },
+  {
+   "id": "C3-R21-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R21",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "Last year the firm __________ serious cash-flow problems.",
+   "options": [
+    "had",
+    "'s got",
+    "has got",
+    "have got"
+   ],
+   "reponse": 0,
+   "phrase": "Last year the firm **had** serious cash-flow problems.",
+   "reperer": "« Last year » : prétérit ; HAVE GOT n'existe qu'au présent simple.",
+   "regle_courte": "HAVE GOT s'emploie au présent simple seulement ; au prétérit, on dit had.",
+   "explication": "HAVE GOT s'emploie au présent simple seulement ; au prétérit, on dit had.",
+   "traduction": "L'an dernier, l'entreprise a eu de graves problèmes de trésorerie.",
+   "pourquoi": {
+    "'s got": "Présent : le repère est passé.",
+    "has got": "Présent : le repère est passé.",
+    "have got": "Présent et mauvais accord."
+   },
+   "tags": [
+    "have got",
+    "prétérit"
+   ]
+  },
+  {
+   "id": "C3-R21-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R21",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 2,
+   "enonce": "She __________ a cold at the moment, but she rarely __________ colds.",
+   "options": [
+    "have got / have",
+    "has got / has got",
+    "is having / has got",
+    "has got / has"
+   ],
+   "reponse": 3,
+   "phrase": "She **has got** a cold at the moment, but she rarely **has** colds.",
+   "reperer": "« at the moment » : situation présente (statif) ; « rarely » : habitude.",
+   "regle_courte": "HAVE GOT pour un état présent (She's got a cold) ; HAVE pour une habitude (she rarely has colds).",
+   "explication": "HAVE GOT pour un état présent (She's got a cold) ; HAVE pour une habitude (she rarely has colds).",
+   "traduction": "Elle est enrhumée en ce moment, mais elle l'est rarement.",
+   "pourquoi": {
+    "have got / have": "Mauvais accord deux fois : sujet she.",
+    "has got / has got": "HAVE GOT ne s'emploie pas pour une habitude (rarely).",
+    "is having / has got": "Un rhume est un état : pas de BE + -ING ; et HAVE GOT exclu pour l'habitude."
+   },
+   "tags": [
+    "have got",
+    "habitude"
+   ]
+  },
+  {
+   "id": "C3-R22-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R22",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "I'm sorry, I __________ a car, so I'll take the train to the meeting.",
+   "options": [
+    "don't have",
+    "am not having",
+    "don't have got",
+    "haven't"
+   ],
+   "reponse": 0,
+   "phrase": "I'm sorry, I **don't have** a car, so I'll take the train to the meeting.",
+   "reperer": "Possession concrète (a car) à la forme négative.",
+   "regle_courte": "Hors parfait, le verbe HAVE avec DO est toujours possible et le plus courant ; I haven't a car passe mal.",
+   "explication": "Hors parfait, le verbe HAVE avec DO est toujours possible et le plus courant ; I haven't a car passe mal.",
+   "traduction": "Désolé, je n'ai pas de voiture, je prendrai donc le train pour aller à la réunion.",
+   "pourquoi": {
+    "am not having": "Possession : pas de BE + -ING.",
+    "don't have got": "Mélange de deux constructions.",
+    "haven't": "Auxiliaire seul : rare pour une possession concrète (réservé à any ou à un nom abstrait)."
+   },
+   "tags": [
+    "HAVE",
+    "possession"
+   ]
+  },
+  {
+   "id": "C3-R22-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R22",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "I __________ a clue why the shipment is late.",
+   "options": [
+    "hasn't",
+    "am not having",
+    "don't have got",
+    "haven't"
+   ],
+   "reponse": 3,
+   "phrase": "I **haven't** a clue why the shipment is late.",
+   "reperer": "« a clue » : nom abstrait, expression figée.",
+   "regle_courte": "HAVE auxiliaire seul, pour la possession, devant un nom abstrait : I haven't a clue.",
+   "explication": "HAVE auxiliaire seul, pour la possession, devant un nom abstrait : I haven't a clue.",
+   "traduction": "Je n'ai aucune idée de la raison du retard de la livraison.",
+   "pourquoi": {
+    "hasn't": "Mauvais accord : avec I, haven't.",
+    "am not having": "Possession : pas de BE + -ING.",
+    "don't have got": "Mélange de deux constructions."
+   },
+   "tags": [
+    "HAVE",
+    "possession"
+   ]
+  },
+  {
+   "id": "C3-R22-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R22",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "__________ she have enough experience for a management position?",
+   "options": [
+    "Do",
+    "Has",
+    "Is",
+    "Does"
+   ],
+   "reponse": 3,
+   "phrase": "**Does** she have enough experience for a management position?",
+   "reperer": "« have » à la base : verbe lexical, question avec DO.",
+   "regle_courte": "Hors parfait, HAVE peut être un verbe avec DO : c'est la construction la plus courante.",
+   "explication": "Hors parfait, HAVE peut être un verbe avec DO : c'est la construction la plus courante.",
+   "traduction": "A-t-elle assez d'expérience pour un poste de direction ?",
+   "pourquoi": {
+    "Do": "Mauvais accord : sujet she.",
+    "Has": "HAVE + base verbale (has … have) est impossible.",
+    "Is": "BE + base verbale est impossible."
+   },
+   "tags": [
+    "HAVE",
+    "possession",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R23-Q1",
+   "chapitre": "C3",
+   "regle": "C3-R23",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "The branch manager __________ fired after the fraud was discovered.",
+   "options": [
+    "got",
+    "did",
+    "get",
+    "has"
+   ],
+   "reponse": 0,
+   "phrase": "The branch manager **got** fired after the fraud was discovered.",
+   "reperer": "Le directeur subit l'action, avec un changement d'état : passif avec GET.",
+   "regle_courte": "GET peut remplacer BE au passif quand celui-ci a une valeur dynamique : got fired.",
+   "explication": "GET peut remplacer BE au passif quand celui-ci a une valeur dynamique : got fired.",
+   "traduction": "Le directeur d'agence s'est fait licencier après la découverte de la fraude.",
+   "pourquoi": {
+    "did": "DO + V-EN est impossible.",
+    "get": "Présent : le récit est au passé.",
+    "has": "Has fired serait un actif sans complément, contresens."
+   },
+   "tags": [
+    "GET",
+    "passif"
+   ]
+  },
+  {
+   "id": "C3-R23-Q2",
+   "chapitre": "C3",
+   "regle": "C3-R23",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 2,
+   "blancs": 1,
+   "enonce": "I need to __________ my car repaired before the trip to Lyon.",
+   "options": [
+    "do",
+    "get",
+    "make",
+    "let"
+   ],
+   "reponse": 1,
+   "phrase": "I need to **get** my car repaired before the trip to Lyon.",
+   "reperer": "« faire réparer » : causatif avec objet + V-EN.",
+   "regle_courte": "GET peut remplacer HAVE causatif : get + objet + V-EN.",
+   "explication": "GET peut remplacer HAVE causatif : get + objet + V-EN.",
+   "traduction": "Je dois faire réparer ma voiture avant le voyage à Lyon.",
+   "pourquoi": {
+    "do": "Do ne forme pas de causatif.",
+    "make": "Make + objet + V-EN est impossible (make sb do).",
+    "let": "Let + objet + V-EN est impossible (let sb do)."
+   },
+   "tags": [
+    "GET",
+    "causatif"
+   ]
+  },
+  {
+   "id": "C3-R23-Q3",
+   "chapitre": "C3",
+   "regle": "C3-R23",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 1,
+   "blancs": 1,
+   "enonce": "We __________ the offices repainted last summer.",
+   "options": [
+    "had",
+    "let",
+    "made",
+    "did"
+   ],
+   "reponse": 0,
+   "phrase": "We **had** the offices repainted last summer.",
+   "reperer": "« faire repeindre » : causatif, objet + V-EN.",
+   "regle_courte": "Causatif : HAVE (ou GET) + objet + V-EN.",
+   "explication": "Causatif : HAVE (ou GET) + objet + V-EN.",
+   "traduction": "Nous avons fait repeindre les bureaux l'été dernier.",
+   "pourquoi": {
+    "let": "Let + objet + V-EN est impossible.",
+    "made": "Make + objet + V-EN est impossible.",
+    "did": "Do ne forme pas de causatif."
+   },
+   "tags": [
+    "GET",
+    "causatif"
+   ]
+  },
+  {
+   "id": "C3-R23-Q4",
+   "chapitre": "C3",
+   "regle": "C3-R23",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 1,
+   "enonce": "__________ promoted last year, or is she still a junior consultant?",
+   "options": [
+    "Did she get",
+    "Was she get",
+    "Got she",
+    "Has she got"
+   ],
+   "reponse": 0,
+   "phrase": "**Did she get** promoted last year, or is she still a junior consultant?",
+   "reperer": "« last year » + passif dynamique avec GET, à l'interrogatif.",
+   "regle_courte": "GET a toujours la syntaxe d'un verbe : question avec DO.",
+   "explication": "GET a toujours la syntaxe d'un verbe : question avec DO.",
+   "traduction": "A-t-elle été promue l'an dernier, ou est-elle toujours consultante junior ?",
+   "pourquoi": {
+    "Was she get": "BE + base verbale est impossible.",
+    "Got she": "GET est un verbe : il ne s'inverse pas seul.",
+    "Has she got": "Has she got = « a-t-elle » (HAVE GOT) : contresens, et le repère est passé."
+   },
+   "tags": [
+    "GET",
+    "passif",
+    "interrogation"
+   ]
+  },
+  {
+   "id": "C3-R23-Q5",
+   "chapitre": "C3",
+   "regle": "C3-R23",
+   "type": "qcm",
+   "source": "QCM GMZ (méthode EDHEC)",
+   "niveau": 3,
+   "blancs": 2,
+   "enonce": "The office printer broke, so I __________ it repaired, but then I __________ blamed for the cost.",
+   "options": [
+    "made / got",
+    "let / got",
+    "got / got",
+    "got / have"
+   ],
+   "reponse": 2,
+   "phrase": "The office printer broke, so I **got** it repaired, but then I **got** blamed for the cost.",
+   "reperer": "Causatif (get it repaired) puis passif dynamique (get blamed), au prétérit.",
+   "regle_courte": "GET remplace HAVE causatif (got it repaired) et BE au passif dynamique (got blamed).",
+   "explication": "GET remplace HAVE causatif (got it repaired) et BE au passif dynamique (got blamed).",
+   "traduction": "L'imprimante du bureau est tombée en panne, alors je l'ai fait réparer, mais ensuite on m'a reproché le coût.",
+   "pourquoi": {
+    "made / got": "Make + objet + V-EN est impossible.",
+    "let / got": "Let + objet + V-EN est impossible.",
+    "got / have": "La première forme est juste, mais have blamed est un actif au présent sans complément."
+   },
+   "tags": [
+    "GET",
+    "causatif",
+    "passif"
+   ]
+  }
+ ]
+}

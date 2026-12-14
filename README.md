@@ -19,7 +19,7 @@ La progression est enregistrée dans le navigateur de chaque appareil.
 | --- | --- |
 | `data/chapitres.json` | Liste des chapitres (C2 à C30) et fichiers associés |
 | `data/regles/Cx.json` | Règles d'un chapitre (flashcards et révision express) |
-| `data/qcm/Cx.json` | Banque de questions d'un chapitre (`qcm`, `trou`, `erreur`) |
+| `data/qcm/Cx.json` | Banque de questions d'un chapitre (QCM à 4 propositions, méthode EDHEC : identifiant `Cx-Rnn-Qn`, niveau, nombre de blancs) |
 | `fiches/Cx.pdf` | Fiche PDF du chapitre |
 
 Ajouter un chapitre : créer ses fichiers `regles`, `qcm` et `fiches`, puis renseigner leurs chemins dans `data/chapitres.json`.
