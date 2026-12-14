@@ -23,7 +23,7 @@ js = re.sub(r"const APP_VERSION = '[^']*';", f"const APP_VERSION = '{ver}';", js
 js = re.sub(r"const APP_DATE = '[^']*';", f"const APP_DATE = '{date_fr}';", js)
 (root / "js/app.js").write_text(js, encoding="utf-8")
 html = (root / "index.html").read_text(encoding="utf-8")
-html = re.sub(r'(css/app\.css|js/app\.js)(\?v=[^"]*)?"', lambda m: f'{m.group(1)}?v={ver}"', html)
+html = re.sub(r'(css/app\.css|js/app\.js|js/config\.js)(\?v=[^"]*)?"', lambda m: f'{m.group(1)}?v={ver}"', html)
 (root / "index.html").write_text(html, encoding="utf-8")
 sw = (root / "sw.js").read_text(encoding="utf-8")
 sw = re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'grammaire-{ver}';", sw)

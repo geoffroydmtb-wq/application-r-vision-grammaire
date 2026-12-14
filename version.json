@@ -1,9 +1,7 @@
 {
-  "version": "1.8.0",
+  "version": "1.8.1",
   "date": "2026-12-14",
   "notes": [
-    "Erreurs : une erreur revient 1 à 3 jours après avoir été faite, avec une autre question sur la même règle",
-    "Une seule bonne réponse suffit pour retirer une erreur ; ratée à son retour, elle revient le lendemain",
-    "Nouveau bouton « J'ai hésité » après une bonne réponse en QCM"
+    "Préparation des comptes : bientôt, ta progression te suivra sur tous tes appareils"
   ]
 }

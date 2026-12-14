@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.8.0';
+  const APP_VERSION = '1.8.1';
   const APP_DATE = '14 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -121,13 +121,20 @@
     let s = null;
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
     s = s || {};
-    s.srs = s.srs || {}; s.q = s.q || {}; s.err = s.err || {}; s.daily = s.daily || {};
+    s.srs = s.srs || {}; s.q = s.q || {}; s.err = s.err || {}; s.daily = s.daily || {}; s.cleared = s.cleared || {};
     if (!s.settings || s.settings.v !== 2) s.settings = defaultSettings();
     if (!s.settings.custom) s.settings.custom = snapshot(s.settings.blocks);
     return s;
   }
   let S = load();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* stockage indisponible */ } }
+  // Signature de l'apparence : sert à dater ses changements pour la synchro entre appareils.
+  let settingsSig = JSON.stringify(S.settings);
+  function saveQuiet() { settingsSig = JSON.stringify(S.settings); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* stockage indisponible */ } }
+  function save() {
+    const sg = JSON.stringify(S.settings);
+    if (sg !== settingsSig) S.settingsAt = now();
+    saveQuiet(); schedulePush();
+  }
 
   /* ---------- Thème ---------- */
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -192,7 +199,7 @@
     S.err[ruleId] = e;
   }
   function markRight(ruleId) {
-    if (isDue(S.err[ruleId])) delete S.err[ruleId];
+    if (isDue(S.err[ruleId])) { delete S.err[ruleId]; S.cleared[ruleId] = now(); }
   }
   function markHesitant(ruleId, qid, wasErr) {
     if (!ruleId) return 0;
@@ -843,7 +850,8 @@
     const sample = allRules()[0];
     const state = b => b.hidden ? 'Masqué' : b.collapsed ? 'Replié' : 'Ouvert';
     v.innerHTML = `${pageTitle('Réglages')}<div class="set-cols"><div>
-      <div class="section-label" style="margin-top:4px">Style des blocs</div>
+      ${accountHTML()}
+      <div class="section-label"${CLOUD_ON ? '' : ' style="margin-top:4px"'}>Style des blocs</div>
       ${seg('s-style', [['glass', 'Verre'], ['flat', 'Aplats de couleur']], st.style)}
       <div class="section-label">Thème prêt</div>
       ${seg('s-preset', PRESET_NAMES.map(p => [p, p]), st.preset, 'presets')}
@@ -869,12 +877,10 @@
       </div>
       <div class="section-label">Ma progression</div>
       <div class="glass sgroup links">
-        <button class="bl" id="s-exp">Exporter vers un autre appareil</button>
-        <label class="bl">Importer une progression<input type="file" id="s-imp" accept="application/json,.json" hidden></label>
         <button id="s-reset-look">Réinitialiser l'apparence</button>
         <button class="rd" id="s-reset-all">Effacer la progression</button>
       </div>
-      <p class="note">La progression reste sur cet appareil tant que tu ne l'exportes pas.</p>
+      <p class="note">${AUTH ? 'Ta progression est enregistrée sur cet appareil et dans ton compte.' : 'Ta progression est enregistrée sur cet appareil.' + (CLOUD_ON ? ' Crée un compte pour la retrouver sur tes autres appareils.' : '')}</p>
       <div class="section-label">À propos</div>
       <div class="glass sgroup">
         <div class="srow"><span class="lbl">Version</span><b style="font-weight:600">${APP_VERSION}</b></div>
@@ -923,30 +929,277 @@
       applyFont();
     });
     $('#s-np', v).addEventListener('change', e => { st.newPerDay = +e.target.value; save(); $('#s-np-v', v).textContent = st.newPerDay; });
-    $('#s-exp', v).addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'progression-grammaire-' + today() + '.json';
-      document.body.appendChild(a); a.click(); a.remove();
-    });
-    $('#s-imp', v).addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => {
-        try {
-          const x = JSON.parse(rd.result);
-          if (!x || typeof x !== 'object' || !x.srs) throw new Error();
-          localStorage.setItem(KEY, JSON.stringify(x)); S = load(); applyTheme(); updateNav(); viewReglages(v); toast('Progression importée');
-        } catch (err) { toast('Fichier non reconnu'); }
-      };
-      rd.readAsText(f);
-    });
+    bindAccount(v, rerender);
     $('#s-reset-look', v).addEventListener('click', () => { S.settings = defaultSettings(); S.settings.custom = snapshot(S.settings.blocks); save(); applyTheme(); openBlock = null; rerender(); toast('Apparence réinitialisée'); });
     $('#s-reset-all', v).addEventListener('click', () => {
       const b = $('#s-reset-all', v);
       if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = 'Toucher encore pour tout effacer'; return; }
-      S.srs = {}; S.q = {}; S.err = {}; S.daily = {}; save(); updateNav(); rerender(); toast('Progression effacée');
+      S.srs = {}; S.q = {}; S.err = {}; S.daily = {}; S.cleared = {}; S.resetAt = now(); save(); updateNav(); rerender(); toast(AUTH ? 'Progression effacée, aussi dans ton compte' : 'Progression effacée');
     });
+  }
+
+  /* ---------- Compte et synchronisation (Supabase) ----------
+     Sans compte, la progression reste sur l'appareil. Avec un compte (e-mail et mot de passe),
+     elle est aussi enregistrée en ligne : à chaque synchro, on fusionne la version en ligne avec
+     celle de l'appareil (pour chaque carte et chaque question, la plus avancée est gardée),
+     puis on renvoie le résultat. Réglages de connexion : js/config.js. */
+  const CLOUD = window.GMZ_CLOUD || {};
+  const CLOUD_ON = !!(CLOUD.url && CLOUD.anonKey);
+  const AUTH_KEY = 'gmz-grammaire-compte';
+  let AUTH = null;
+  try { AUTH = JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (e) { AUTH = null; }
+  if (!CLOUD_ON || !AUTH || !AUTH.user) AUTH = null;
+  const SYNC = { state: 'idle', at: 0, error: '' };
+  let syncing = null, syncAgain = false, pushTimer = null;
+  const saveAuth = () => { try { if (AUTH) localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); else localStorage.removeItem(AUTH_KEY); } catch (e) { /* rien */ } };
+  const cloudBase = () => String(CLOUD.url).replace(/\/+$/, '');
+  const tutoActive = () => { try { return !!localStorage.getItem(TUTO_BACKUP); } catch (e) { return false; } };
+
+  const AUTH_MSG = {
+    invalid_credentials: 'E-mail ou mot de passe incorrect.',
+    user_already_exists: 'Un compte existe déjà avec cet e-mail : connecte-toi.',
+    email_exists: 'Un compte existe déjà avec cet e-mail : connecte-toi.',
+    email_not_confirmed: "Ton e-mail n'est pas encore confirmé : ouvre le lien reçu par mail, puis connecte-toi.",
+    weak_password: 'Mot de passe trop faible : 6 caractères minimum.',
+    email_address_invalid: 'Adresse e-mail invalide.',
+    validation_failed: 'Adresse e-mail ou mot de passe invalide.',
+    over_request_rate_limit: 'Trop de tentatives : réessaie dans quelques minutes.',
+    over_email_send_rate_limit: "Trop d'inscriptions en même temps : réessaie dans une heure.",
+    signup_disabled: 'Les inscriptions sont fermées pour le moment.',
+    refresh_token_not_found: 'Session expirée : reconnecte-toi.',
+    refresh_token_already_used: 'Session expirée : reconnecte-toi.',
+    session_not_found: 'Session expirée : reconnecte-toi.'
+  };
+  async function authCall(path, body, tok) {
+    let r;
+    try {
+      r = await fetch(cloudBase() + '/auth/v1/' + path, {
+        method: 'POST',
+        headers: Object.assign({ apikey: CLOUD.anonKey, 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}),
+        body: JSON.stringify(body || {})
+      });
+    } catch (e) { const er = new Error('Pas de connexion internet.'); er.offline = true; throw er; }
+    let j = {};
+    try { j = await r.json(); } catch (e) { j = {}; }
+    if (!r.ok) {
+      const code = j.error_code || j.code || j.error || '';
+      const er = new Error(AUTH_MSG[code] || (/password/i.test(j.msg || '') ? AUTH_MSG.weak_password : 'Connexion impossible : ' + (j.msg || j.error_description || r.status)));
+      er.status = r.status; throw er;
+    }
+    return j;
+  }
+  function setSession(j) {
+    const exp = j.expires_at ? j.expires_at * 1000 : now() + (j.expires_in || 3600) * 1000;
+    AUTH = Object.assign({}, AUTH || {}, { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: exp, user: { id: j.user.id, email: j.user.email } });
+    saveAuth();
+  }
+  async function token() {
+    if (!AUTH) throw new Error('Non connecté.');
+    if (AUTH.expires_at - now() > 60000) return AUTH.access_token;
+    try { setSession(await authCall('token?grant_type=refresh_token', { refresh_token: AUTH.refresh_token })); }
+    catch (e) {
+      // Session refusée par le serveur : on déconnecte, la progression reste sur l'appareil.
+      if (!e.offline && e.status >= 400 && e.status < 500) { AUTH = null; saveAuth(); refreshAccountUI(); }
+      throw e;
+    }
+    return AUTH.access_token;
+  }
+  async function rest(method, query, body, headers, keepalive) {
+    const t = await token();
+    let r;
+    try {
+      r = await fetch(cloudBase() + '/rest/v1/progression' + query, {
+        method, keepalive: !!keepalive,
+        headers: Object.assign({ apikey: CLOUD.anonKey, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, headers || {}),
+        body: body ? JSON.stringify(body) : undefined
+      });
+    } catch (e) { throw new Error('Pas de connexion internet.'); }
+    if (!r.ok) throw new Error('Synchronisation impossible (erreur ' + r.status + ').');
+    if (r.status === 204 || r.status === 201) return null;
+    try { return await r.json(); } catch (e) { return null; }
+  }
+  const payload = () => ({ v: 1, srs: S.srs, q: S.q, err: S.err, cleared: S.cleared, daily: S.daily, resetAt: S.resetAt || 0, settings: S.settings, settingsAt: S.settingsAt || 0 });
+  const progressSig = () => JSON.stringify([S.srs, S.q, S.err, S.daily, S.settings]);
+  const pushRow = keepalive => rest('POST', '', { user_id: AUTH.user.id, data: payload(), updated_at: new Date().toISOString() }, { Prefer: 'resolution=merge-duplicates,return=minimal' }, keepalive);
+
+  const tsOf = e => (e && (e.last || e.due)) || 0;
+  function mergeProgress(x) {
+    if (!x || typeof x !== 'object') return;
+    const xr = x.resetAt || 0;
+    if (xr > (S.resetAt || 0)) { S.srs = {}; S.q = {}; S.err = {}; S.cleared = {}; S.daily = {}; S.resetAt = xr; }
+    if (xr >= (S.resetAt || 0)) {
+      Object.entries(x.srs || {}).forEach(([id, c]) => {
+        const m = S.srs[id];
+        if (!m || c.reps > m.reps || (c.reps === m.reps && c.due > m.due)) S.srs[id] = c;
+      });
+      Object.entries(x.q || {}).forEach(([id, h]) => {
+        const m = S.q[id];
+        if (!m || h.seen > m.seen || (h.seen === m.seen && (h.last || 0) > (m.last || 0))) S.q[id] = h;
+      });
+      Object.entries(x.cleared || {}).forEach(([id, t]) => { if (!S.cleared[id] || t > S.cleared[id]) S.cleared[id] = t; });
+      Object.entries(x.err || {}).forEach(([id, e]) => {
+        const m = S.err[id];
+        if (!m || (e.count || 0) + (e.hesit || 0) > (m.count || 0) + (m.hesit || 0) || tsOf(e) > tsOf(m)) S.err[id] = e;
+      });
+      // Une erreur retirée (bonne réponse) sur un appareil après sa dernière occurrence ne revient pas.
+      Object.keys(S.err).forEach(id => { if (S.cleared[id] && S.cleared[id] >= tsOf(S.err[id])) delete S.err[id]; });
+      if (x.daily && x.daily.date === today() && S.daily.date === today()) S.daily.newCount = Math.max(S.daily.newCount || 0, x.daily.newCount || 0);
+      else if (x.daily && x.daily.date === today()) S.daily = x.daily;
+    }
+    // Apparence : la modification la plus récente l'emporte.
+    if (x.settings && x.settings.v === 2 && (x.settingsAt || 0) > (S.settingsAt || 0)) { S.settings = x.settings; S.settingsAt = x.settingsAt; }
+  }
+
+  function sync() {
+    if (!CLOUD_ON || !AUTH || tutoActive()) return Promise.resolve();
+    if (syncing) { syncAgain = true; return syncing; }
+    clearTimeout(pushTimer); pushTimer = null;
+    syncing = (async () => {
+      SYNC.state = 'busy'; refreshAccountUI();
+      try {
+        const rows = await rest('GET', '?select=data&user_id=eq.' + encodeURIComponent(AUTH.user.id));
+        const remote = rows && rows[0] && rows[0].data;
+        const before = progressSig();
+        if (remote) {
+          // Première synchro après connexion : la progression déjà faite sur l'appareil est gardée et ajoutée au compte.
+          if (AUTH.fresh) S.resetAt = Math.max(S.resetAt || 0, remote.resetAt || 0);
+          mergeProgress(remote);
+        }
+        if (AUTH) { delete AUTH.fresh; saveAuth(); }
+        const changed = progressSig() !== before;
+        saveQuiet();
+        await pushRow(false);
+        SYNC.state = 'ok'; SYNC.at = now(); SYNC.error = '';
+        if (changed) afterRemoteChange();
+      } catch (e) { SYNC.state = 'error'; SYNC.error = e.message; }
+      finally {
+        syncing = null; refreshAccountUI();
+        if (syncAgain) { syncAgain = false; sync(); }
+      }
+    })();
+    return syncing;
+  }
+  function schedulePush() {
+    if (!CLOUD_ON || !AUTH || tutoActive()) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(sync, 2500);
+  }
+  // L'app passe en arrière-plan avec des changements pas encore envoyés : envoi immédiat.
+  function flushPush() {
+    if (!pushTimer || !AUTH || tutoActive()) return;
+    clearTimeout(pushTimer); pushTimer = null;
+    pushRow(true).then(() => { SYNC.state = 'ok'; SYNC.at = now(); }).catch(() => { pushTimer = setTimeout(sync, 2500); });
+  }
+  function afterRemoteChange() {
+    applyTheme(); applyFont(); updateNav();
+    // On ne recharge pas l'écran au milieu d'une série de cartes ou de questions.
+    if (!document.body.classList.contains('session') && $('#modal').hidden) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+  }
+
+  const syncText = () => {
+    if (SYNC.state === 'busy') return 'Synchronisation…';
+    if (SYNC.state === 'error') return SYNC.error || 'Synchronisation impossible';
+    if (SYNC.at) { const d = new Date(SYNC.at); return 'À jour (' + d.getHours() + ' h ' + String(d.getMinutes()).padStart(2, '0') + ')'; }
+    return 'En attente';
+  };
+  function refreshAccountUI() {
+    const el = $('#sync-st'); if (el) { el.textContent = syncText(); el.classList.toggle('err', SYNC.state === 'error'); }
+  }
+  function accountHTML() {
+    if (!CLOUD_ON) return '';
+    if (!AUTH) return `<div class="section-label" style="margin-top:4px">Mon compte</div>
+      <div class="glass sgroup links">
+        <button class="bl" id="a-signup">Créer un compte</button>
+        <button class="bl" id="a-login">Se connecter</button>
+      </div>
+      <p class="note">Avec un compte, ta progression est enregistrée en ligne : tu la retrouves sur ton téléphone comme sur ton ordinateur.</p>`;
+    return `<div class="section-label" style="margin-top:4px">Mon compte</div>
+      <div class="glass sgroup">
+        <div class="srow"><span class="lbl">Connecté</span><span class="acc-mail">${esc(AUTH.user.email)}</span></div>
+        <div class="srow"><span class="lbl">Synchronisation<span class="acc-st" id="sync-st">${esc(syncText())}</span></span><button class="btn soft sm" id="a-sync">Synchroniser</button></div>
+      </div>
+      <div class="glass sgroup links" style="margin-top:10px"><button class="rd" id="a-out">Se déconnecter</button></div>`;
+  }
+  function bindAccount(v, rerender) {
+    const b = id => $(id, v);
+    if (b('#a-signup')) b('#a-signup').addEventListener('click', () => openAuth('signup', rerender));
+    if (b('#a-login')) b('#a-login').addEventListener('click', () => openAuth('login', rerender));
+    if (b('#a-sync')) b('#a-sync').addEventListener('click', () => sync());
+    if (b('#a-out')) b('#a-out').addEventListener('click', () => {
+      const btn = b('#a-out');
+      if (!btn.dataset.confirm) { btn.dataset.confirm = '1'; btn.textContent = 'Toucher encore pour se déconnecter'; return; }
+      signOut().then(rerender);
+    });
+  }
+  function openAuth(mode, done) {
+    const up = mode === 'signup';
+    openSheet(sheetHead(up ? 'Créer un compte' : 'Se connecter') + `
+      <form class="au" id="au-f" novalidate>
+        <input class="au-in" type="email" id="au-mail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Adresse e-mail">
+        <input class="au-in" type="password" id="au-pw" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="Mot de passe${up ? ' (6 caractères minimum)' : ''}">
+        ${up ? '<input class="au-in" type="password" id="au-pw2" autocomplete="new-password" placeholder="Confirme le mot de passe">' : ''}
+        <p class="au-err" id="au-err" hidden></p>
+        <button class="btn blue block" type="submit" id="au-go">${up ? 'Créer mon compte' : 'Se connecter'}</button>
+      </form>
+      <p class="note">${up ? 'Ta progression actuelle sur cet appareil sera ajoutée à ton compte.' : 'Ta progression de cet appareil sera fusionnée avec celle de ton compte.'}</p>
+      <p class="note"><button class="linkbtn" id="au-switch">${up ? 'Déjà un compte ? Se connecter' : 'Pas encore de compte ? En créer un'}</button></p>
+      ${up ? '' : '<p class="note">Mot de passe oublié : écris au GMZ Group pour qu\'il soit réinitialisé.</p>'}`, sh => {
+      const err = $('#au-err', sh), go = $('#au-go', sh);
+      const fail = m => { err.textContent = m; err.hidden = false; go.disabled = false; go.textContent = up ? 'Créer mon compte' : 'Se connecter'; };
+      $('#au-switch', sh).addEventListener('click', () => openAuth(up ? 'login' : 'signup', done));
+      $('#au-f', sh).addEventListener('submit', async e => {
+        e.preventDefault();
+        const mail = $('#au-mail', sh).value.trim(), pw = $('#au-pw', sh).value;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return fail('Adresse e-mail invalide.');
+        if (pw.length < 6) return fail('Mot de passe trop court : 6 caractères minimum.');
+        if (up && pw !== $('#au-pw2', sh).value) return fail('Les deux mots de passe ne sont pas identiques.');
+        err.hidden = true; go.disabled = true; go.textContent = 'Un instant…';
+        try {
+          const j = up
+            ? await authCall('signup', { email: mail, password: pw })
+            : await authCall('token?grant_type=password', { email: mail, password: pw });
+          if (!j.access_token) {
+            // Confirmation par e-mail activée dans Supabase : il faut d'abord cliquer sur le lien reçu.
+            openSheet(sheetHead('Presque fini') + `<p class="note" style="margin-top:0">Un e-mail de confirmation a été envoyé à <b>${esc(mail)}</b>. Ouvre le lien qu'il contient, puis connecte-toi.</p><div class="au-btns"><button class="btn blue block js-close">OK</button></div>`, null, true);
+            return;
+          }
+          setSession(j); AUTH.fresh = true; saveAuth();
+          closeSheet(); toast(up ? 'Compte créé' : 'Connecté');
+          await sync();
+          if (done) done();
+        } catch (er) { fail(er.message); }
+      });
+      setTimeout(() => { const m = $('#au-mail', sh); if (m) m.focus(); }, 350);
+    }, true);
+  }
+  async function signOut() {
+    let synced = true;
+    if (pushTimer || SYNC.state !== 'ok') { await sync(); synced = SYNC.state === 'ok'; }
+    if (AUTH) authCall('logout', {}, AUTH.access_token).catch(() => {});
+    AUTH = null; saveAuth();
+    SYNC.state = 'idle'; SYNC.at = 0; SYNC.error = '';
+    if (synced) {
+      // Tout est en ligne : on vide cet appareil, pour que la personne suivante parte de zéro.
+      S.srs = {}; S.q = {}; S.err = {}; S.cleared = {}; S.daily = {}; S.resetAt = 0;
+      saveQuiet(); FS = null; QS = null; XR = null; updateNav();
+      toast('Déconnecté');
+    } else toast('Déconnecté. Synchro impossible : la progression reste sur cet appareil.');
+  }
+  // Retour du lien de confirmation par e-mail (#access_token=…).
+  async function checkAuthRedirect() {
+    const h = location.hash;
+    if (!CLOUD_ON || !/(^#|&)(access_token|error)=/.test(h)) return;
+    const p = new URLSearchParams(h.slice(1));
+    history.replaceState(null, '', location.pathname + location.search + '#reglages');
+    if (p.get('error')) { toast('Lien expiré ou déjà utilisé : connecte-toi.'); return; }
+    try {
+      const r = await fetch(cloudBase() + '/auth/v1/user', { headers: { apikey: CLOUD.anonKey, Authorization: 'Bearer ' + p.get('access_token') } });
+      if (!r.ok) throw new Error();
+      const user = await r.json();
+      setSession({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: +p.get('expires_in') || 3600, expires_at: +p.get('expires_at') || 0, user });
+      AUTH.fresh = true; saveAuth();
+      toast('E-mail confirmé : tu es connecté');
+    } catch (e) { toast('Confirmation impossible : connecte-toi.'); }
   }
 
   /* ---------- Tutoriel guidé (premier lancement, relançable depuis Réglages) ----------
@@ -986,11 +1239,11 @@
   const findTarget = sel => $$(sel).find(visible) || null;
   // Le tutoriel ne touche pas à la progression : copie au début, restauration à la fin.
   const TUTO_BACKUP = 'gmz-tuto-sauvegarde';
-  const progressOf = () => JSON.stringify({ srs: S.srs, q: S.q, err: S.err, daily: S.daily });
+  const progressOf = () => JSON.stringify({ srs: S.srs, q: S.q, err: S.err, daily: S.daily, cleared: S.cleared });
   function restoreProgress() {
     let b = null;
     try { b = JSON.parse(localStorage.getItem(TUTO_BACKUP)); } catch (e) { b = null; }
-    if (b) { S.srs = b.srs || {}; S.q = b.q || {}; S.err = b.err || {}; S.daily = b.daily || {}; save(); }
+    if (b) { S.srs = b.srs || {}; S.q = b.q || {}; S.err = b.err || {}; S.daily = b.daily || {}; S.cleared = b.cleared || {}; save(); }
     try { localStorage.removeItem(TUTO_BACKUP); } catch (e) { /* rien */ }
     FS = null; QS = null; XR = null;
   }
@@ -1137,7 +1390,11 @@
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && D.ready && now() - lastCheck > 5 * 60000) checkUpdate(false);
+    if (document.visibilityState === 'visible' && D.ready && AUTH && now() - SYNC.at > 30000) sync();
+    if (document.visibilityState === 'hidden') flushPush();
   });
+  window.addEventListener('pagehide', flushPush);
+  window.addEventListener('online', () => { if (D.ready && AUTH) sync(); });
 
   /* ---------- Routeur ---------- */
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -1184,8 +1441,10 @@
     catch (e) { $('#view').innerHTML = `<div class="glass empty"><h2>Chargement impossible</h2><p>${esc(e.message)}</p></div>`; }
     bar.style.width = '100%';
     setTimeout(() => { const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, Math.max(350, 900 - (now() - t0)));
+    await checkAuthRedirect();
     window.addEventListener('hashchange', route);
     route();
+    if (AUTH) sync();
     if (S.tutoDone !== TUTO_KEY) setTimeout(startTuto, 1100);
     else setTimeout(() => checkUpdate(false), 1500);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {

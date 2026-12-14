@@ -663,3 +663,15 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 
 .fb .hesit { margin: 10px 0 4px; font-size: 15px; padding: 8px 14px; }
 .fb .hesit:disabled { opacity: .75; }
+
+/* Compte */
+.au { display: grid; gap: 10px; }
+.au-in { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--glass-line); background: var(--glass-2); color: var(--ink); font: inherit; font-size: 16px; }
+.au-in:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.au-err { color: var(--red); font-size: 15px; margin: 0 2px; }
+.au .btn { margin-top: 6px; }
+.au-btns { display: grid; gap: 10px; margin-top: 16px; }
+.linkbtn { border: 0; background: none; padding: 0; font: inherit; color: var(--blue-ink); cursor: pointer; text-decoration: underline; }
+.acc-mail { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.acc-st { display: block; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.acc-st.err { color: var(--red); }
