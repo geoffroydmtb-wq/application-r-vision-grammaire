@@ -1,8 +1,7 @@
 {
-  "version": "1.9.0",
+  "version": "1.9.1",
   "date": "2026-12-14",
   "notes": [
-    "Comptes : connecte-toi avec ton e-mail et un mot de passe pour réviser",
-    "Ta progression et ton apparence sont enregistrées en ligne et les mêmes sur ton téléphone et ton ordinateur"
+    "Petit œil pour afficher ou masquer le mot de passe pendant la saisie"
   ]
 }

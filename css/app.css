@@ -668,6 +668,11 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .au { display: grid; gap: 10px; }
 .au-in { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--glass-line); background: var(--glass-2); color: var(--ink); font: inherit; font-size: 16px; }
 .au-in:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.pw-wrap { position: relative; }
+.pw-wrap .au-in { padding-right: 50px; }
+.pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; display: grid; place-items: center; border: 0; background: none; color: var(--ink-2); cursor: pointer; border-radius: 12px; }
+.pw-eye:hover { color: var(--ink); }
+.pw-eye svg.i { width: 21px; height: 21px; }
 .au-err { color: var(--red); font-size: 15px; margin: 0 2px; }
 .au .btn { margin-top: 6px; }
 .au-btns { display: grid; gap: 10px; margin-top: 16px; }

@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.9.0';
+  const APP_VERSION = '1.9.1';
   const APP_DATE = '14 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -29,6 +29,8 @@
     reglages: '<path d="M3 7h11M18 7h3M3 17h5M12 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
     right: '<path d="m9 6 6 6-6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff: '<path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10.4 10.4 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/>',
     zoomin: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>', zoomout: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>', check: '<path d="M5 12.5 10 17 19 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
   };
   const icon = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -1131,13 +1133,14 @@
       signOut().then(() => route());
     });
   }
+  const pwField = (id, ac, ph) => `<div class="pw-wrap"><input class="au-in" type="password" id="${id}" autocomplete="${ac}" autocapitalize="off" spellcheck="false" placeholder="${ph}"><button type="button" class="pw-eye" aria-label="Afficher le mot de passe" aria-pressed="false">${icon('eye')}</button></div>`;
   function openAuth(mode, done) {
     const up = mode === 'signup';
     openSheet(sheetHead(up ? 'Créer un compte' : 'Se connecter') + `
       <form class="au" id="au-f" novalidate>
         <input class="au-in" type="email" id="au-mail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Adresse e-mail">
-        <input class="au-in" type="password" id="au-pw" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="Mot de passe${up ? ' (6 caractères minimum)' : ''}">
-        ${up ? '<input class="au-in" type="password" id="au-pw2" autocomplete="new-password" placeholder="Confirme le mot de passe">' : ''}
+        ${pwField('au-pw', up ? 'new-password' : 'current-password', 'Mot de passe' + (up ? ' (6 caractères minimum)' : ''))}
+        ${up ? pwField('au-pw2', 'new-password', 'Confirme le mot de passe') : ''}
         <p class="au-err" id="au-err" hidden></p>
         <button class="btn blue block" type="submit" id="au-go">${up ? 'Créer mon compte' : 'Se connecter'}</button>
       </form>
@@ -1146,6 +1149,14 @@
       ${up ? '' : '<p class="note">Mot de passe oublié : écris au GMZ Group pour qu\'il soit réinitialisé.</p>'}`, sh => {
       const err = $('#au-err', sh), go = $('#au-go', sh);
       const fail = m => { err.textContent = m; err.hidden = false; go.disabled = false; go.textContent = up ? 'Créer mon compte' : 'Se connecter'; };
+      // Petit œil : afficher ou masquer le mot de passe tapé.
+      $$('.pw-eye', sh).forEach(b => b.addEventListener('click', () => {
+        const inp = b.previousElementSibling, show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        b.innerHTML = icon(show ? 'eyeoff' : 'eye');
+        b.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+        b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      }));
       $('#au-switch', sh).addEventListener('click', () => openAuth(up ? 'login' : 'signup', done));
       $('#au-f', sh).addEventListener('submit', async e => {
         e.preventDefault();
