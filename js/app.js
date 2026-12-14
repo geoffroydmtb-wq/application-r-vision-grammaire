@@ -4,7 +4,7 @@
   'use strict';
 
   /* Version de l'app : à changer avec tools/release.py (met aussi à jour version.json et index.html). */
-  const APP_VERSION = '1.8.1';
+  const APP_VERSION = '1.8.2';
   const APP_DATE = '14 décembre 2026';
 
   /* ---------- Utilitaires ---------- */
@@ -999,7 +999,7 @@
     try { setSession(await authCall('token?grant_type=refresh_token', { refresh_token: AUTH.refresh_token })); }
     catch (e) {
       // Session refusée par le serveur : on déconnecte, la progression reste sur l'appareil.
-      if (!e.offline && e.status >= 400 && e.status < 500) { AUTH = null; saveAuth(); refreshAccountUI(); }
+      if (!e.offline && e.status >= 400 && e.status < 500) { AUTH = null; saveAuth(); toast('Session expirée : reconnecte-toi.'); setTimeout(route, 50); }
       throw e;
     }
     return AUTH.access_token;
@@ -1128,7 +1128,7 @@
     if (b('#a-out')) b('#a-out').addEventListener('click', () => {
       const btn = b('#a-out');
       if (!btn.dataset.confirm) { btn.dataset.confirm = '1'; btn.textContent = 'Toucher encore pour se déconnecter'; return; }
-      signOut().then(rerender);
+      signOut().then(() => route());
     });
   }
   function openAuth(mode, done) {
@@ -1396,12 +1396,39 @@
   window.addEventListener('pagehide', flushPush);
   window.addEventListener('online', () => { if (D.ready && AUTH) sync(); });
 
+  /* ---------- Écran de connexion (compte obligatoire dès que js/config.js est rempli) ---------- */
+  const needsLogin = () => CLOUD_ON && !AUTH;
+  function viewGate(v) {
+    document.body.classList.remove('session');
+    window.scrollTo(0, 0);
+    v.innerHTML = `<div class="gate-box">
+      ${logo(104)}
+      <h1>Grammaire</h1>
+      <div class="sub">anglaise</div>
+      <p class="gate-txt">Crée ton compte pour réviser : ta progression sera enregistrée et la même sur ton téléphone et ton ordinateur.</p>
+      <div class="gate-btns">
+        <button class="btn blue block" id="g-signup">Créer un compte</button>
+        <button class="btn soft block" id="g-login">J'ai déjà un compte</button>
+      </div>
+      <div class="by">GMZ Group</div>
+    </div>`;
+    animateIn(v);
+    $('#g-signup', v).addEventListener('click', () => openAuth('signup', afterLogin));
+    $('#g-login', v).addEventListener('click', () => openAuth('login', afterLogin));
+  }
+  function afterLogin() {
+    if (location.hash === '#fiches') route(); else location.hash = '#fiches';
+    if (S.tutoDone !== TUTO_KEY) setTimeout(startTuto, 900);
+  }
+
   /* ---------- Routeur ---------- */
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
   function route() {
     const v = $('#view');
     if (!D.ready) return;
     closeSheet();
+    document.body.classList.toggle('gate', needsLogin());
+    if (needsLogin()) { stopTimer(); return viewGate(v); }
     if (location.hash !== '#qcm-session') stopTimer();
     const parts = (location.hash.replace(/^#\/?/, '') || 'fiches').split(/[-\/]/);
     const tab = parts[0] === 'fiche' ? 'fiches' : parts[0];
@@ -1445,7 +1472,8 @@
     window.addEventListener('hashchange', route);
     route();
     if (AUTH) sync();
-    if (S.tutoDone !== TUTO_KEY) setTimeout(startTuto, 1100);
+    if (needsLogin()) { /* écran de connexion */ }
+    else if (S.tutoDone !== TUTO_KEY) setTimeout(startTuto, 1100);
     else setTimeout(() => checkUpdate(false), 1500);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignoré */ }

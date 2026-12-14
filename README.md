@@ -13,7 +13,7 @@ Application web de révision de la grammaire anglaise (prépa D2), organisée se
 
 ## Comptes et synchronisation
 
-Sans compte, la progression est enregistrée dans le navigateur de l'appareil. Avec un compte (e-mail et mot de passe, onglet Réglages), elle est aussi enregistrée en ligne et la même sur tous les appareils : à chaque synchronisation, la version en ligne et celle de l'appareil sont fusionnées (pour chaque carte et chaque question, la plus avancée est gardée). L'apparence choisie suit aussi le compte.
+Le compte est obligatoire : sans connexion, l'app affiche un écran « Créer un compte / J'ai déjà un compte ». Avec un compte (e-mail et mot de passe), la progression est enregistrée sur l'appareil et enregistrée en ligne et la même sur tous les appareils : à chaque synchronisation, la version en ligne et celle de l'appareil sont fusionnées (pour chaque carte et chaque question, la plus avancée est gardée). L'apparence choisie suit aussi le compte.
 
 Les comptes passent par un projet Supabase (gratuit). Mise en place, une seule fois :
 
@@ -22,7 +22,7 @@ Les comptes passent par un projet Supabase (gratuit). Mise en place, une seule f
 3. Authentication > Sign In / Providers > Email : désactiver « Confirm email » (le service d'e-mail intégré de Supabase n'envoie que 2 e-mails par heure, et seulement aux membres du projet).
 4. Project Settings > API : recopier l'URL du projet et la clé publique `anon` dans `js/config.js`.
 
-Tant que `js/config.js` est vide, l'app fonctionne sans comptes.
+Tant que `js/config.js` est vide, l'app fonctionne sans comptes (progression sur chaque appareil, pas d'écran de connexion).
 
 Mot de passe oublié : dans Supabase, SQL Editor, exécuter
 `update auth.users set encrypted_password = crypt('NouveauMotDePasse', gen_salt('bf')) where email = 'eleve@exemple.fr';`
